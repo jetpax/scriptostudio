@@ -10,7 +10,13 @@
     "background_color": "#233242",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#d9955b\"/><path d=\"M18 28h24v9a11 11 0 0 1-11 11h-2a11 11 0 0 1-11-11z M42 30h3a5 5 0 0 1 0 10h-3 M25 15v7 M33 15v7\" fill=\"none\" stroke=\"#10202f\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
   },
-  "platform": { "botiq": "2.1.0", "boards": ["caffimax-rev5"] },
+  "platform": { "botiq": "2.2.11", "boards": ["xteink_x4pro", "waveshare_s3_amoled_1in64"] },
+  "hardware": [
+    { "board": "xteink_x4pro", "name": "CaffiMax Display (Xteink X4 Pro)", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
+      "description": "The e-paper display beside the machine" },
+    { "board": "waveshare_s3_amoled_1in64", "name": "CaffiMax Grinder", "chip": "ESP32-S3", "variant": "ESP32_S3_16",
+      "description": "The board in the grinder: Waveshare ESP32-S3 Touch AMOLED 1.64" }
+  ],
   "scriptos": [{ "id": "caffimax" }],
   "app": { "id": "caffimax", "opens": "dashboard" },
   "setup": ["flash", "wifi", "install", "app:machine"],
