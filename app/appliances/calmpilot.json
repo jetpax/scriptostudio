@@ -2,7 +2,7 @@
   "id": "calmpilot",
   "name": "CalmPilot",
   "page_name": "CalmPilot Studio",
-  "release": "0.9.26",
+  "release": "0.9.29",
   "address": "jetpax.github.io/calmpilot-app",
   "languages": ["en", "de", "es", "fr"],
   "look": {
