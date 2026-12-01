@@ -37,5 +37,5 @@
   "scriptos": [{ "id": "calmpilot" }],
   "app": { "id": "calmpilot", "opens": "home" },
   "setup": ["flash", "wifi", "install"],
-  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Reader", "agent": "none" }
+  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Reader", "agent": "none", "board_apps": true }
 }
