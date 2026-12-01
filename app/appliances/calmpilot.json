@@ -5,8 +5,8 @@
   "address": "jetpax.github.io/calmpilot-app",
   "languages": ["en", "de", "es", "fr"],
   "look": {
-    "accent": { "light": "#3f6f86", "dark": "#8cb8cc" },
-    "accent_contrast": { "light": "#ffffff", "dark": "#14202a" },
+    "accent": { "light": "#b8860b", "dark": "#e6b422" },
+    "accent_contrast": { "light": "#1c1505", "dark": "#1c1505" },
     "tokens": {
       "accent-soft": { "light": "#e6dfcf", "dark": "#2f2c26" },
       "action": { "light": "#191816", "dark": "#f2efe7" },
@@ -37,5 +37,5 @@
   "scriptos": [{ "id": "calmpilot" }],
   "app": { "id": "calmpilot", "opens": "home" },
   "setup": ["flash", "wifi", "install"],
-  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Reader", "agent": "none", "board_apps": true }
+  "studio": { "system": ["wifi", "firmware", "settings", "about"], "system_label": "Reader", "agent": "none", "board_apps": true }
 }
