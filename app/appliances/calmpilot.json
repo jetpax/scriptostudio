@@ -1,6 +1,7 @@
 {
   "id": "calmpilot",
   "name": "CalmPilot",
+  "page_name": "CalmPilot Studio",
   "release": "0.9.25",
   "address": "jetpax.github.io/calmpilot-app",
   "languages": ["en", "de", "es", "fr"],
@@ -37,5 +38,5 @@
   "scriptos": [{ "id": "calmpilot" }],
   "app": { "id": "calmpilot", "opens": "home" },
   "setup": ["flash", "wifi", "install"],
-  "studio": { "system": ["wifi", "firmware", "settings", "about"], "system_label": "Reader", "agent": "none", "board_apps": true }
+  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Reader", "page": ["settings"], "page_label": "Studio", "agent": "none", "board_apps": true }
 }
