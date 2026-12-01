@@ -3,6 +3,7 @@
   "name": "CalmPilot",
   "release": "0.9.19",
   "address": "jetpax.github.io/calmpilot-app",
+  "languages": ["en", "de", "fr"],
   "look": {
     "accent": { "light": "#3f6f86", "dark": "#8cb8cc" },
     "accent_contrast": { "light": "#ffffff", "dark": "#14202a" },
