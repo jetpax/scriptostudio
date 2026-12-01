@@ -5,8 +5,8 @@
  * deploy is a new worker with its own cache. A new worker waits until the page tells it to
  * take over, which the page does when the person presses Reload.
  */
-const VERSION = '9988d1e27f9a'
-const FILES = ["./assets/__vite-browser-external-BIHI7g3E.js","./assets/agentFrame-ChdtpzS6.js","./assets/de-DKcDgfEh.js","./assets/editor-CFeRtd8e.js","./assets/favicon-CmaffBQr.svg","./assets/fr-B_2PBvZb.js","./assets/gallery-CDMo3fUp.js","./assets/gallery-DJenDvjh.css","./assets/main-C-ss8OO2.css","./assets/main-CmH6nW_g.js","./assets/menu-BC91MZUb.js","./assets/menu-DaR4d-qW.css","./assets/modulepreload-polyfill-B5Qt9EMX.js","./assets/tasmota-esptool.bundle-CejzY9o0.js","./assets/terminal-BGGhj1af.js","./assets/terminal-DOrYoP_4.css","./assets/tree-sitter-python-BlcJAWGl.wasm","./assets/tree-sitter-python-DxlSE_Ss.js","./assets/tree-sitter-qKYAACSa.wasm","./assets/vendor-DreKZW11.js","./favicon.svg","./index.html","./manifest.json","./media/SS.svg","./media/icon-192.png","./media/icon-512.png","./media/tabler-sprite.svg","./science.png"]
+const VERSION = '71a3cca6b087'
+const FILES = ["./assets/__vite-browser-external-BIHI7g3E.js","./assets/agentFrame-ChdtpzS6.js","./assets/de-DKcDgfEh.js","./assets/editor-CFeRtd8e.js","./assets/es-D5hsB383.js","./assets/favicon-CmaffBQr.svg","./assets/fr-B_2PBvZb.js","./assets/gallery-CDMo3fUp.js","./assets/gallery-DJenDvjh.css","./assets/main-C-ss8OO2.css","./assets/main-DG_0RMHn.js","./assets/menu-BC91MZUb.js","./assets/menu-DaR4d-qW.css","./assets/modulepreload-polyfill-B5Qt9EMX.js","./assets/tasmota-esptool.bundle-CejzY9o0.js","./assets/terminal-BGGhj1af.js","./assets/terminal-DOrYoP_4.css","./assets/tree-sitter-python-BlcJAWGl.wasm","./assets/tree-sitter-python-DxlSE_Ss.js","./assets/tree-sitter-qKYAACSa.wasm","./assets/vendor-DreKZW11.js","./favicon.svg","./index.html","./manifest.json","./media/SS.svg","./media/icon-192.png","./media/icon-512.png","./media/tabler-sprite.svg","./science.png"]
 const CACHE = `studio-${VERSION}`
 
 self.addEventListener('install', (event) => {
