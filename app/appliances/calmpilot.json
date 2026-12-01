@@ -1,7 +1,7 @@
 {
   "id": "calmpilot",
   "name": "CalmPilot",
-  "release": "0.9.12",
+  "release": "0.9.19",
   "address": "jetpax.github.io/calmpilot-app",
   "look": {
     "accent": { "light": "#3f6f86", "dark": "#8cb8cc" },
