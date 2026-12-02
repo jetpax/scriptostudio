@@ -6,6 +6,7 @@
   "address": "studio.calmpilot.ink",
   "counter": "https://calmpilot.goatcounter.com/count",
   "languages": ["en", "de", "es", "fr"],
+  "language_tool": "calmpilot_settings",
   "look": {
     "accent": { "light": "#b8860b", "dark": "#e6b422" },
     "accent_contrast": { "light": "#1c1505", "dark": "#1c1505" },
@@ -37,7 +38,10 @@
       "prepare": "Wake it first. If no port shows for it, turn it off and hold its Left page key as you turn it on." },
     { "board": "onyx_picco", "name": "BOOX Picco", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
       "description": "4-inch screen, touch, slide switch",
-      "prepare": "On a new Picco, hold Power and Up for 10 seconds or more, until its Recovery screen shows. One that has run CalmPilot before needs no keys." }
+      "prepare": "On a new Picco, hold Power and Up for 10 seconds or more, until its Recovery screen shows. One that has run CalmPilot before needs no keys.",
+      "maker": "BOOX",
+      "stock": { "list": "https://en-data.boox.com/api/firmware/nano/list?limit=0&sortBy=createdAt&order=-1", "model": "Picco",
+        "base": "appliances/stock/onyx_picco.bin", "app": 917504, "app_size": 15138816, "recovery": 131072, "clear": [16056320, 720896] } }
   ],
   "scriptos": [{ "id": "calmpilot" }],
   "app": { "id": "calmpilot", "opens": "home" },
