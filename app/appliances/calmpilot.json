@@ -33,9 +33,11 @@
   "which": "Which Reader is this?",
   "hardware": [
     { "board": "xteink_x4pro", "name": "Xteink X4 Pro", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
-      "description": "4.3-inch screen, page keys on the side" },
+      "description": "4.3-inch screen, page keys on the side",
+      "prepare": "Wake it first. If no port shows for it, turn it off and hold its Left page key as you turn it on." },
     { "board": "onyx_picco", "name": "BOOX Picco", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
-      "description": "4-inch screen, touch, slide switch" }
+      "description": "4-inch screen, touch, slide switch",
+      "prepare": "On a new Picco, hold Power and Up for 10 seconds or more, until its Recovery screen shows. One that has run CalmPilot before needs no keys." }
   ],
   "scriptos": [{ "id": "calmpilot" }],
   "app": { "id": "calmpilot", "opens": "home" },
