@@ -4,6 +4,7 @@
   "page_name": "CalmPilot Studio",
   "release": "0.9.47",
   "address": "studio.calmpilot.ink",
+  "counter": "https://calmpilot.goatcounter.com/count",
   "languages": ["en", "de", "es", "fr"],
   "look": {
     "accent": { "light": "#b8860b", "dark": "#e6b422" },
