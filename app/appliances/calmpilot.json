@@ -2,7 +2,7 @@
   "id": "calmpilot",
   "name": "CalmPilot",
   "page_name": "CalmPilot Studio",
-  "release": "0.9.51",
+  "release": "0.9.52",
   "address": "studio.calmpilot.ink",
   "counter": "https://calmpilot.goatcounter.com/count",
   "languages": ["en", "de", "es", "fr"],
