@@ -35,7 +35,9 @@
   "hardware": [
     { "board": "xteink_x4pro", "name": "Xteink X4 Pro", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
       "description": "4.3-inch screen, page keys on the side",
-      "prepare": "Wake it first. If no port shows for it, turn it off and hold its Left page key as you turn it on." },
+      "prepare": "Wake it first. If no port shows for it, turn it off and hold its Left page key as you turn it on.",
+      "maker": "Xteink",
+      "stock": { "project": "xteink_app" } },
     { "board": "onyx_picco", "name": "BOOX Picco", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
       "description": "4-inch screen, touch, slide switch",
       "prepare": "With BOOX's software on it, hold Power and Up for 10 seconds or more, until its Recovery screen shows. With CalmPilot on it, just wake it.",
