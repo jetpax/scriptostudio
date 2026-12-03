@@ -1,17 +1,17 @@
-import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,m as u,b as r,d as R,f as v,j as i,C as p,F as H,R as b,T as z,a as j,i as q,e as Q,l as U,k as x,N as G,g as K}from"./menu-nhHAHZnj.js";import{y as T,Q as Y,d as n}from"./vendor-DreKZW11.js";const J=[{label:"bar",color:"var(--data-1)"},{label:"ml/s",color:"var(--data-2)"},{label:"g",color:"var(--data-3)"},{label:"°C",color:"var(--data-4)",dashed:!0}];function V(){return t`
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as c,B as a,T as u,C as r,D as R,F as v,a as i,b as m,c as H,R as b,d as z,e as j,f as q,g as Q,i as U,t as p,j as x,N as G,k as K}from"./menu-CCurwaLH.js";import{y as T,Q as Y,d as n}from"./vendor-DlHuHX-F.js";const J=[{label:"bar",color:"var(--data-1)"},{label:"ml/s",color:"var(--data-2)"},{label:"g",color:"var(--data-3)"},{label:"°C",color:"var(--data-4)",dashed:!0}];function V(){return t`
     <svg viewBox="0 0 800 260" preserveAspectRatio="none">
       ${[52,104,156,208].map(l=>t`<line x1="0" x2="800" y1=${l} y2=${l} stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />`)}
       <path d="M0,250 C60,250 80,190 140,180 S200,60 280,48 S520,44 800,60" fill="none" stroke="var(--data-1)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
       <path d="M0,250 C40,200 90,170 150,196 S260,170 340,150 S620,132 800,128" fill="none" stroke="var(--data-2)" stroke-width="2" vector-effect="non-scaling-stroke" />
       <path d="M0,255 L170,255 C300,250 500,150 800,36" fill="none" stroke="var(--data-3)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
       <path d="M0,84 C200,80 500,86 800,82" fill="none" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
-    </svg>`}const B=new URLSearchParams(location.search),h=T(B.get("theme")||"device"),k=T(B.get("accent")||"studio"),X={studio:null,caffimax:{"--accent":"light-dark(#b4662a, #d9955b)","--accent-contrast":"light-dark(#ffffff, #10202f)"}};function Z(){const l=document.documentElement;h.value==="device"?delete l.dataset.theme:l.dataset.theme=h.value;for(const o of["--accent","--accent-contrast"])l.style.removeProperty(o);for(const[o,d]of Object.entries(X[k.value]||{}))l.style.setProperty(o,d)}const _=["surface-0","surface-1","surface-2","surface-3","line","line-strong","text","text-muted","text-faint","accent","accent-soft","ok","warn","danger","idle","data-1","data-2","data-3","data-4"],ee=["text-xs","text-s","text-m","text-l","text-xl","text-display"];function s({title:l,note:o,children:d}){return t`<section class="gal-sec"><h2>${l}</h2>${o?t`<p>${o}</p>`:null}${d}</section>`}function ae(){Z();const[l,o]=n("brew"),[d,w]=n("b"),[C,S]=n(!0),[A,P]=n(!1),[D,O]=n("Bloom"),[g,M]=n("140"),[N,I]=n("standby"),[L,E]=n("main"),[F,f]=n(!1),[y,c]=n(null),W=!(Number(g)>=100&&Number(g)<=160);return t`
+    </svg>`}const B=new URLSearchParams(location.search),h=T(B.get("theme")||"device"),k=T(B.get("accent")||"studio"),X={studio:null,caffimax:{"--accent":"light-dark(#b4662a, #d9955b)","--accent-contrast":"light-dark(#ffffff, #10202f)"}};function Z(){const l=document.documentElement;h.value==="device"?delete l.dataset.theme:l.dataset.theme=h.value;for(const o of["--accent","--accent-contrast"])l.style.removeProperty(o);for(const[o,d]of Object.entries(X[k.value]||{}))l.style.setProperty(o,d)}const _=["surface-0","surface-1","surface-2","surface-3","line","line-strong","text","text-muted","text-faint","accent","accent-soft","ok","warn","danger","idle","data-1","data-2","data-3","data-4"],ee=["text-xs","text-s","text-m","text-l","text-xl","text-display"];function s({title:l,note:o,children:d}){return t`<section class="gal-sec"><h2>${l}</h2>${o?t`<p>${o}</p>`:null}${d}</section>`}function ae(){Z();const[l,o]=n("brew"),[d,w]=n("b"),[C,S]=n(!0),[A,P]=n(!1),[D,O]=n("Bloom"),[g,M]=n("140"),[N,I]=n("standby"),[L,E]=n("main"),[F,f]=n(!1),[y,$]=n(null),W=!(Number(g)>=100&&Number(g)<=160);return t`
     <div class="gal">
       <div class="gal-top">
         <h1>Studio 2.0 kit</h1>
-        <${$} label="Theme" value=${h.value} onChange=${e=>{h.value=e}}
+        <${c} label="Theme" value=${h.value} onChange=${e=>{h.value=e}}
           options=${[{value:"device",label:"Device"},{value:"light",label:"Light"},{value:"dark",label:"Dark"}]} />
-        <${$} label="Accent" value=${k.value} onChange=${e=>{k.value=e}}
+        <${c} label="Accent" value=${k.value} onChange=${e=>{k.value=e}}
           options=${[{value:"studio",label:"Studio"},{value:"caffimax",label:"CaffiMax"}]} />
       </div>
 
@@ -25,11 +25,11 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
 
       <${s} title="Button">
         <div class="gal-line">
-          <${a} variant="primary" onClick=${()=>m("Saved")}>Primary<//>
+          <${a} variant="primary" onClick=${()=>p("Saved")}>Primary<//>
           <${a}>Default<//>
           <${a} variant="outline">Outline<//>
           <${a} variant="quiet">Quiet<//>
-          <${a} variant="danger" onClick=${()=>m("The board refused: not during a shot.","error")}>Danger<//>
+          <${a} variant="danger" onClick=${()=>p("The board refused: not during a shot.","error")}>Danger<//>
           <${a} disabled>Disabled<//>
           <${a} variant="primary" size="l">Large<//>
         </div>
@@ -37,9 +37,9 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
 
       <${s} title="Segmented">
         <div class="gal-line">
-          <${$} tone="accent" label="Mode" value=${l} onChange=${o}
+          <${c} tone="accent" label="Mode" value=${l} onChange=${o}
             options=${[{value:"brew",label:"Brew"},{value:"steam",label:"Steam"},{value:"water",label:"Water"},{value:"standby",label:"Standby"}]} />
-          <${$} label="Side" value=${d} onChange=${w} options=${[{value:"a",label:"System"},{value:"b",label:"Apps"}]} />
+          <${c} label="Side" value=${d} onChange=${w} options=${[{value:"a",label:"System"},{value:"b",label:"Apps"}]} />
         </div>
       <//>
 
@@ -78,10 +78,10 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
           <${i} label="Scale" value="0.0" unit="g" />
         </div>
         <div class="gal-two">
-          <${p} title="Last shot" actions=${t`<${a} variant="outline">Ask about this<//>`}>
+          <${m} title="Last shot" actions=${t`<${a} variant="outline">Ask about this<//>`}>
             <${H} items=${[["Profile","Bloom"],["Out","36.2 g in 21 s"],["Peak","6.8 bar"]]} />
           <//>
-          <${p}>
+          <${m}>
             <${b} title="CaffiMax 1.0.1 is ready" detail="Installs in about a minute. The machine restarts."><${a} variant="primary">Update<//><//>
             <${b} title="Wake on a schedule" detail="Heat before the first coffee."><${u} label="Wake on a schedule" checked=${C} onChange=${S} /><//>
             <${b} title="Show all of Studio" detail="The editor, files and terminal for this board."><${a}>Show<//><//>
@@ -96,9 +96,9 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
       <${s} title="Sheet, drawer and toast" note="On a phone the Agent opens as a sheet, and the menu lives in a drawer.">
         <div class="gal-line">
           <${a} onClick=${()=>f(!0)}>Open a sheet<//>
-          <${a} onClick=${()=>c("left")}>Open the left drawer<//>
-          <${a} onClick=${()=>c("right")}>Open the right drawer<//>
-          <${a} onClick=${()=>m("Profile saved")}>Show a toast<//>
+          <${a} onClick=${()=>$("left")}>Open the left drawer<//>
+          <${a} onClick=${()=>$("right")}>Open the right drawer<//>
+          <${a} onClick=${()=>p("Profile saved")}>Show a toast<//>
         </div>
       <//>
 
@@ -109,7 +109,7 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
             <${a} variant="outline">Ask about this<//>
             <${r} tone="ok">Ready <b>93.1</b>°C<//>
           </div>
-          <div><${$} tone="accent" label="Mode" value=${l} onChange=${o}
+          <div><${c} tone="accent" label="Mode" value=${l} onChange=${o}
             options=${[{value:"brew",label:"Brew"},{value:"steam",label:"Steam"},{value:"water",label:"Water"},{value:"standby",label:"Standby"}]} /></div>
           <div class="gal-stats">
             <${i} label="Brew" value="93.1" unit="°C" />
@@ -117,7 +117,7 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
             <${i} label="Flow" value="0.0" unit="ml/s" />
             <${i} label="Scale" value="0.0" unit="g" />
           </div>
-          <${p}><${b} title="Bloom" detail="36 g out · 93 °C"><${a} variant="primary" size="l">Brew<//><//><//>
+          <${m}><${b} title="Bloom" detail="36 g out · 93 °C"><${a} variant="primary" size="l">Brew<//><//><//>
           <${j} title="Live" legend=${J}><${V} /><//>
         </div>
       <//>
@@ -130,10 +130,10 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{h as t,S as $,B as a,t as m,
           <div class="gal-line"><${a} variant="primary">Lengthen pre-infusion<//><${a} onClick=${()=>f(!1)}>Not now<//></div>
         </div>
       <//>
-      <${Q} open=${!!y} side=${y||"left"} onClose=${()=>c(null)} label="Menu">
+      <${Q} open=${!!y} side=${y||"left"} onClose=${()=>$(null)} label="Menu">
         <div class="gal-pad">
-          <${$} label="Side" value=${d} onChange=${w} options=${[{value:"a",label:"System"},{value:"b",label:"Apps"}]} />
-          <${a} variant="quiet" onClick=${()=>c(null)}>Close<//>
+          <${c} label="Side" value=${d} onChange=${w} options=${[{value:"a",label:"System"},{value:"b",label:"Apps"}]} />
+          <${a} variant="quiet" onClick=${()=>$(null)}>Close<//>
         </div>
       <//>
       <${U} />
