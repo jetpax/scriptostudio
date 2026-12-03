@@ -8,7 +8,7 @@
   "languages": ["en", "de", "es", "fr"],
   "language_tool": "calmpilot_settings",
   "look": {
-    "accent": { "light": "#b8860b", "dark": "#e6b422" },
+    "accent": { "light": "#ffd11c", "dark": "#e6b422" },
     "accent_contrast": { "light": "#1c1505", "dark": "#1c1505" },
     "tokens": {
       "accent-soft": { "light": "#e6dfcf", "dark": "#2f2c26" },
