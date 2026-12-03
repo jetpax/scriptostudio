@@ -2,7 +2,7 @@
   "id": "calmpilot",
   "name": "CalmPilot",
   "page_name": "CalmPilot Studio",
-  "release": "0.9.47",
+  "release": "0.9.49",
   "address": "studio.calmpilot.ink",
   "counter": "https://calmpilot.goatcounter.com/count",
   "languages": ["en", "de", "es", "fr"],
@@ -31,6 +31,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#191816\"/><rect x=\"18\" y=\"12\" width=\"28\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#f2efe7\" stroke-width=\"4\"/><path d=\"M25 24h14 M25 32h14 M25 40h8\" stroke=\"#f2efe7\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
   },
   "platform": { "botiq": "2.2.32", "boards": ["xteink_x4pro", "onyx_picco"] },
+  "needs_card": true,
   "which": "Which Reader is this?",
   "hardware": [
     { "board": "xteink_x4pro", "name": "Xteink X4 Pro", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
