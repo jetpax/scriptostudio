@@ -5,8 +5,8 @@
  * deploy is a new worker with its own cache. A new worker waits until the page tells it to
  * take over, which the page does when the person presses Reload.
  */
-const VERSION = '6f6da8af9667'
-const FILES = ["./assets/__vite-browser-external-BIHI7g3E.js","./assets/agentFrame-CIgRGN_s.js","./assets/de-BA4221tY.js","./assets/editor-BzZMz8lp.js","./assets/es-B-ZZ2stU.js","./assets/favicon-CmaffBQr.svg","./assets/fr-Q2QttxVe.js","./assets/gallery-CLc_Md1R.js","./assets/gallery-DJenDvjh.css","./assets/main-BZhHS5cn.css","./assets/main-BuwcH7T7.js","./assets/menu-CCurwaLH.js","./assets/menu-DwLnkIqB.css","./assets/modulepreload-polyfill-B5Qt9EMX.js","./assets/tasmota-esptool.bundle-Clwi00s-.js","./assets/terminal-DOrYoP_4.css","./assets/terminal-DWFexEE4.js","./assets/tree-sitter-python-BlcJAWGl.wasm","./assets/tree-sitter-python-DxlSE_Ss.js","./assets/tree-sitter-qKYAACSa.wasm","./assets/vendor-DlHuHX-F.js","./favicon.svg","./index.html","./manifest.json","./media/SS.svg","./media/icon-192.png","./media/icon-512.png","./media/tabler-sprite.svg","./science.png"]
+const VERSION = '2fdab2ef0b1c'
+const FILES = ["./assets/__vite-browser-external-BIHI7g3E.js","./assets/agentFrame-CIgRGN_s.js","./assets/de-DApfj6gi.js","./assets/editor-BzZMz8lp.js","./assets/es-BsFjER6r.js","./assets/favicon-CmaffBQr.svg","./assets/fr-DEEHbFNV.js","./assets/gallery-CLc_Md1R.js","./assets/gallery-DJenDvjh.css","./assets/main-BYwHiBf4.js","./assets/main-BZhHS5cn.css","./assets/menu-CCurwaLH.js","./assets/menu-DwLnkIqB.css","./assets/modulepreload-polyfill-B5Qt9EMX.js","./assets/tasmota-esptool.bundle-Clwi00s-.js","./assets/terminal-DOrYoP_4.css","./assets/terminal-DWFexEE4.js","./assets/tree-sitter-python-BlcJAWGl.wasm","./assets/tree-sitter-python-DxlSE_Ss.js","./assets/tree-sitter-qKYAACSa.wasm","./assets/vendor-DlHuHX-F.js","./favicon.svg","./index.html","./manifest.json","./media/SS.svg","./media/icon-192.png","./media/icon-512.png","./media/tabler-sprite.svg","./science.png"]
 const CACHE = `studio-${VERSION}`
 
 self.addEventListener('install', (event) => {
