@@ -5,7 +5,10 @@
   "release": "1.0.0",
   "address": "studio.calmpilot.ink",
   "counter": "https://calmpilot.goatcounter.com/count",
-  "community": "https://www.reddit.com/r/CalmPilot/",
+  "communities": [
+    { "name": "Discord", "url": "https://discord.gg/p3m6EVVDy9" },
+    { "name": "Reddit", "url": "https://www.reddit.com/r/CalmPilot/" }
+  ],
   "languages": ["en", "de", "es", "fr"],
   "language_tool": "calmpilot_settings",
   "look": {
