@@ -2818,10 +2818,10 @@ SOFTWARE.
 Sokoban levels
 ==============================================================================
 
-Microban and Sasquatch by David W. Skinner; LOMA, Microcosmos and Minicosmos by Aymeric du Peloux. With the authors' permission.
+Microban by David W. Skinner; LOMA, Microcosmos and Minicosmos by Aymeric du Peloux. With the authors' permission.
 http://www.sokobano.de
 
-Microban and Sasquatch (c) David W. Skinner. LOMA, Microcosmos and Minicosmos (c) Aymeric du Peloux.
+Microban (c) David W. Skinner. LOMA, Microcosmos and Minicosmos (c) Aymeric du Peloux.
 
 Published on sokobano.de with their authors' permission, and shipped in Sokoban as published.
 
