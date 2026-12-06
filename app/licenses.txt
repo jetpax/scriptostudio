@@ -36,8 +36,8 @@ word on what each is used for. An app is under the LICENSE in its own folder.
   libunibreak (zlib)
   Hyphenation patterns (Free, with its notice)
   Lexend Deca (SIL Open Font License)
-  Inter (SIL Open Font License)
-  Poppins (SIL Open Font License)
+  Google Sans (SIL Open Font License)
+  Noto Serif, Noto Serif Hebrew, Noto Naskh Arabic, Noto Serif Telugu (SIL Open Font License)
   Tabler Icons (MIT)
   Material Symbols (Apache-2.0)
   touch-licorice-apps (MIT)
@@ -2522,17 +2522,15 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==============================================================================
-Inter
+Google Sans
 ==============================================================================
 
 Type. SIL Open Font License.
-https://rsms.me/inter/
-
-Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+https://fonts.google.com/specimen/Google+Sans
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+https://openfontlicense.org
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -2622,17 +2620,17 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==============================================================================
-Poppins
+Noto Serif, Noto Serif Hebrew, Noto Naskh Arabic, Noto Serif Telugu
 ==============================================================================
 
 Type. SIL Open Font License.
-https://github.com/itfoundry/Poppins
+https://notofonts.github.io
 
-Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

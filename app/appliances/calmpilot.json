@@ -9,7 +9,7 @@
     { "name": "Discord", "url": "https://discord.gg/p3m6EVVDy9" },
     { "name": "Reddit", "url": "https://www.reddit.com/r/CalmPilot/" }
   ],
-  "languages": ["en", "de", "es", "fr"],
+  "languages": ["en", "de", "es", "fr", "it", "ru"],
   "language_tool": "calmpilot_settings",
   "look": {
     "tokens": {
