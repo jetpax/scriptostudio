@@ -2,7 +2,7 @@
   "id": "caffimax",
   "name": "CaffiMax",
   "release": "1.0.0",
-  "address": "app.caffimax.com",
+  "address": "studio.caffimax.com",
   "look": {
     "accent": { "light": "#b4662a", "dark": "#d9955b" },
     "accent_contrast": { "light": "#ffffff", "dark": "#10202f" },

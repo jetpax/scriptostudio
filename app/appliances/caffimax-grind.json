@@ -1,0 +1,40 @@
+{
+  "id": "caffimax-grind",
+  "name": "CaffiMax GRIND",
+  "page_name": "CaffiMax GRIND Studio",
+  "release": "0.1.0",
+  "address": "studio.caffimax.com",
+  "look": {
+    "accent": { "light": "#a86400", "dark": "#ef9f27" },
+    "accent_contrast": { "light": "#ffffff", "dark": "#0c0c0c" },
+    "tokens": {
+      "action": { "light": "#a86400", "dark": "#ef9f27" },
+      "action-contrast": { "light": "#ffffff", "dark": "#0c0c0c" },
+      "action-hover": { "light": "#8a5200", "dark": "#f5b555" },
+      "accent-soft": { "light": "#f3e6d2", "dark": "#2e2413" },
+      "surface-0": { "light": "#f5f3ef", "dark": "#0c0c0c" },
+      "surface-1": { "light": "#ffffff", "dark": "#000000" },
+      "surface-2": { "light": "#e9e6e0", "dark": "#000000" },
+      "surface-3": { "light": "#ffffff", "dark": "#191919" },
+      "line": { "light": "#dcd8d0", "dark": "#333333" },
+      "line-strong": { "light": "#c2bdb3", "dark": "#4d4d4d" },
+      "text": { "light": "#0c0c0c", "dark": "#f3f0ea" },
+      "text-muted": { "light": "#5e5a53", "dark": "#aaa59c" },
+      "text-faint": { "light": "#77726a", "dark": "#807b73" }
+    },
+    "font": { "family": "Dosis", "src": "appliances/fonts/Dosis.ttf", "weight": "200 800" },
+    "radius": { "s": 10, "m": 16, "l": 22 },
+    "theme_color": "#000000",
+    "background_color": "#000000",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"18\" fill=\"#0c0c0c\"/><path d=\"M20 47c-9-9-6-24 6-30s24 0 21 12-18 27-27 18z\" fill=\"none\" stroke=\"#ef9f27\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M22 45c6-3 3-12 9-15s9-3 12-9\" fill=\"none\" stroke=\"#ef9f27\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></svg>"
+  },
+  "platform": { "botiq": "3.0.1", "boards": ["waveshare_s3_amoled_1in64"] },
+  "hardware": [
+    { "board": "waveshare_s3_amoled_1in64", "name": "CaffiMax GRIND", "chip": "ESP32-S3", "variant": "ESP32_S3_16",
+      "description": "The screen in the grinder: Waveshare ESP32-S3 Touch AMOLED 1.64" }
+  ],
+  "scriptos": [{ "id": "caffimax-grind" }],
+  "app": { "id": "caffimax-grind", "opens": "grind" },
+  "setup": ["flash", "wifi", "install"],
+  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Grinder", "page": ["settings"], "page_label": "Studio", "agent": "none" }
+}

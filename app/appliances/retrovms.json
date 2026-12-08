@@ -1,0 +1,41 @@
+{
+  "id": "retrovms",
+  "name": "RetroVMS",
+  "page_name": "RetroVMS Studio",
+  "release": "0.1.0",
+  "address": "studio.retrovms.com",
+  "look": {
+    "accent": { "light": "#c24a00", "dark": "#ff6a00" },
+    "accent_contrast": { "light": "#ffffff", "dark": "#111315" },
+    "tokens": {
+      "action": { "light": "#c24a00", "dark": "#ff6a00" },
+      "action-contrast": { "light": "#ffffff", "dark": "#111315" },
+      "action-hover": { "light": "#a03d00", "dark": "#ff8c3a" },
+      "accent-soft": { "light": "#f3e3d6", "dark": "#33241a" },
+      "surface-0": { "light": "#f3f4f5", "dark": "#15181b" },
+      "surface-1": { "light": "#ffffff", "dark": "#0f1113" },
+      "surface-2": { "light": "#e6e8ea", "dark": "#0b0c0e" },
+      "surface-3": { "light": "#ffffff", "dark": "#1f2327" },
+      "line": { "light": "#d9dde1", "dark": "#2f353b" },
+      "line-strong": { "light": "#bcc3ca", "dark": "#4a5057" },
+      "text": { "light": "#15181b", "dark": "#eceae4" },
+      "text-muted": { "light": "#555d66", "dark": "#a3a8ad" },
+      "text-faint": { "light": "#6f7780", "dark": "#7d848b" }
+    },
+    "font": { "family": "IBM Plex Sans", "src": "appliances/fonts/IBMPlexSans.ttf", "weight": "100 700" },
+    "radius": { "s": 4, "m": 6, "l": 8 },
+    "theme_color": "#0f1113",
+    "background_color": "#0f1113",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#111315\"/><path d=\"M14 46a22 22 0 1 1 36 0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M32 36l10-13\" stroke=\"#ff6a00\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+  },
+  "platform": { "botiq": "3.0.1", "boards": ["retrovms_mini"] },
+  "hardware": [
+    { "board": "retrovms_mini", "name": "RetroVMS Mini", "chip": "ESP32-S3", "variant": "ESP32_S3_8",
+      "description": "Two CAN buses, 24 inputs, 12 outputs and a 4G modem" }
+  ],
+  "scriptos": [{ "id": "retrovms" }],
+  "app": { "id": "retrovms", "opens": "vehicle" },
+  "setup": ["flash", "wifi", "install", "app:vehicle"],
+  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Board", "page": ["settings"], "page_label": "Studio",
+    "agent": "none", "board_apps": true, "browse": true }
+}
