@@ -1,6 +1,7 @@
 {
   "id": "caffimax",
   "name": "CaffiMax",
+  "summary": "Set up your CaffiMax from your browser: brew, shape profiles, and look back over every shot.",
   "release": "1.0.0",
   "address": "studio.caffimax.com",
   "look": {

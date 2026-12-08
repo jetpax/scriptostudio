@@ -2,6 +2,7 @@
   "id": "calmpilot",
   "name": "CalmPilot",
   "page_name": "CalmPilot Studio",
+  "summary": "Set up your reader from your browser: add books, fonts and apps, arrange its Home, and pick its sleep screen.",
   "release": "1.0.0",
   "address": "studio.calmpilot.ink",
   "counter": "https://calmpilot.goatcounter.com/count",
