@@ -52,5 +52,5 @@
   "scriptos": [{ "id": "calmpilot" }, { "id": "pfc", "once": true }],
   "app": { "id": "calmpilot", "opens": "home" },
   "setup": ["flash", "wifi", "install"],
-  "studio": { "system": ["wifi", "ntp", "settings", "about"], "tabs": { "about": ["firmware"] }, "developer_without": ["vpn", "telephony"], "own_label": "Reader", "system_label": "Settings", "agent": "none", "board_apps": true, "parts": [{ "id": "pfc", "label": "Agent" }] }
+  "studio": { "system": ["wifi", "ntp", "settings", "about"], "tabs": { "about": ["firmware"] }, "developer_without": ["vpn", "telephony"], "developer_settings": ["sdcard"], "own_label": "Reader", "system_label": "Settings", "agent": "none", "board_apps": true, "parts": [{ "id": "pfc", "label": "Agent" }] }
 }
