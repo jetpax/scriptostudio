@@ -52,5 +52,24 @@
   "scriptos": [{ "id": "calmpilot" }, { "id": "pfc", "once": true }],
   "app": { "id": "calmpilot", "opens": "home" },
   "setup": ["flash", "wifi", "install"],
+  "install_slides": [
+    {"img": "appliances/calmpilot-slides/home.png", "kind": "reader", "caption": "Home shows the time, your reading today and the book you're in."},
+    {"img": "appliances/calmpilot-slides/word.png", "kind": "reader", "caption": "Touch and hold a word to look it up."},
+    {"img": "appliances/calmpilot-slides/passage.png", "kind": "reader", "caption": "Select a passage to save it, look it up or have it explained."},
+    {"img": "appliances/calmpilot-slides/agent.png", "kind": "reader", "caption": "The reader's agent explains what you picked out."},
+    {"img": "appliances/calmpilot-slides/studio-home.jpg", "kind": "studio", "caption": "In Studio, put tiles on the reader's Home: tap one, or drag it on."},
+    {"img": "appliances/calmpilot-slides/home-hive.png", "kind": "reader", "caption": "Send it, and the reader's Home changes to match."},
+    {"img": "appliances/calmpilot-slides/library.jpg", "kind": "studio", "caption": "Choose from thousands of free books from Project Gutenberg and Standard Ebooks, and send them to the reader."},
+    {"img": "appliances/calmpilot-slides/send.jpg", "kind": "studio", "caption": "Books go straight from your computer to the reader over your Wi-Fi, encrypted. No cloud, no account."},
+    {"img": "appliances/calmpilot-slides/pdf-drop.jpg", "kind": "studio", "caption": "Drop in a PDF, and Studio makes it ready for the reader by itself."},
+    {"img": "appliances/calmpilot-slides/pdf-page.png", "kind": "reader", "caption": "Its pages fit the screen, with the margins trimmed."},
+    {"img": "appliances/calmpilot-slides/weather.png", "kind": "reader", "caption": "Weather: now, the next hours and the days ahead."},
+    {"img": "appliances/calmpilot-slides/sky.png", "kind": "reader", "caption": "Ink Sky: the night sky over you, worked out on the reader."},
+    {"img": "appliances/calmpilot-slides/chess.png", "kind": "reader", "caption": "Play chess against the reader, or with a friend."},
+    {"img": "appliances/calmpilot-slides/sokoban.png", "kind": "reader", "caption": "Puzzles and games, drawn for e-paper."},
+    {"img": "appliances/calmpilot-slides/stocks.png", "kind": "reader", "caption": "Small apps for every day. Add more from Get apps."},
+    {"img": "appliances/calmpilot-slides/clock.png", "kind": "reader", "caption": "On its stand at night, it can be a large, quiet clock."},
+    {"img": "appliances/calmpilot-slides/asleep.png", "kind": "reader", "caption": "Asleep, it shows a picture you choose, or your own words."}
+  ],
   "studio": { "system": ["wifi", "ntp", "settings", "about"], "tabs": { "about": ["firmware"] }, "developer_without": ["vpn", "telephony"], "developer_settings": ["sdcard"], "own_label": "Reader", "system_label": "Settings", "agent": "none", "board_apps": true, "parts": [{ "id": "pfc", "label": "Agent" }] }
 }
