@@ -1,0 +1,41 @@
+{
+  "id": "niblings",
+  "name": "Niblings",
+  "page_name": "Niblings Studio",
+  "device_name": "Nibling",
+  "release": "0.1.0",
+  "address": "studio.niblings.ai",
+  "look": {
+    "accent": { "light": "#c8500c", "dark": "#ff8a3d" },
+    "accent_contrast": { "light": "#ffffff", "dark": "#14142a" },
+    "tokens": {
+      "action": { "light": "#c8500c", "dark": "#ff8a3d" },
+      "action-contrast": { "light": "#ffffff", "dark": "#14142a" },
+      "action-hover": { "light": "#a8420a", "dark": "#ffa364" },
+      "accent-soft": { "light": "#f8e2d3", "dark": "#3a2418" },
+      "surface-0": { "light": "#f6f1e7", "dark": "#14142a" },
+      "surface-1": { "light": "#ffffff", "dark": "#1c1c38" },
+      "surface-2": { "light": "#ece4d6", "dark": "#0e0e1e" },
+      "surface-3": { "light": "#ffffff", "dark": "#26264a" },
+      "line": { "light": "#e2d8c6", "dark": "#33335a" },
+      "line-strong": { "light": "#c8bba4", "dark": "#4a4a78" },
+      "text": { "light": "#14142a", "dark": "#f3f1fb" },
+      "text-muted": { "light": "#5c5040", "dark": "#c9c6e0" },
+      "text-faint": { "light": "#74685a", "dark": "#9a97b8" }
+    },
+    "font": { "family": "Lexend Deca", "src": "appliances/fonts/LexendDeca.ttf", "weight": "100 900" },
+    "radius": { "s": 10, "m": 16, "l": 22 },
+    "theme_color": "#14142a",
+    "background_color": "#f6f1e7",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"32\" fill=\"#14142a\"/><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4\"/><path d=\"M32 14c3 6 13 13 13 23a13 13 0 0 1-26 0c0-10 10-17 13-23z\" fill=\"#5a7cff\"/><circle cx=\"27\" cy=\"37\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"37\" cy=\"37\" r=\"2.6\" fill=\"#fff\"/></svg>"
+  },
+  "platform": { "botiq": "3.0.1", "boards": ["waveshare_s3_amoled_1in75_c"] },
+  "hardware": [
+    { "board": "waveshare_s3_amoled_1in75_c", "name": "Niblings puck", "chip": "ESP32-S3", "variant": "ESP32_S3_32",
+      "description": "The round puck a Nibling lives on: Waveshare ESP32-S3 Touch AMOLED 1.75C" }
+  ],
+  "scriptos": [{ "id": "niblings" }],
+  "app": { "id": "niblings", "opens": "nibling" },
+  "setup": ["flash", "wifi", "install"],
+  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Puck", "agent": "none" }
+}
