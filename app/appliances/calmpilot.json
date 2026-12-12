@@ -33,7 +33,7 @@
     "background_color": "#191816",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#191816\"/><rect x=\"18\" y=\"12\" width=\"28\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#f2efe7\" stroke-width=\"4\"/><path d=\"M25 24h14 M25 32h14 M25 40h8\" stroke=\"#f2efe7\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
   },
-  "platform": { "botiq": "2.2.36", "boards": ["xteink_x4pro", "onyx_picco"] },
+  "platform": { "botiq": "2.2.36", "boards": ["xteink_x4pro", "onyx_picco", "waveshare_s3_epd_3in97"] },
   "needs_card": true,
   "which": "Which Reader is this?",
   "hardware": [
@@ -47,7 +47,11 @@
       "prepare": "With BOOX's software on it, hold Power and Up for 10 seconds or more, until its Recovery screen shows. With CalmPilot on it, just wake it.",
       "maker": "BOOX",
       "stock": { "list": "https://en-data.boox.com/api/firmware/nano/list?limit=0&sortBy=createdAt&order=-1", "model": "Picco",
-        "base": "appliances/stock/onyx_picco.bin", "app": 917504, "app_size": 15138816, "recovery": 131072, "clear": [16056320, 720896] } }
+        "base": "appliances/stock/onyx_picco.bin", "app": 917504, "app_size": 15138816, "recovery": 131072, "clear": [16056320, 720896] } },
+    { "board": "waveshare_s3_epd_3in97", "name": "Waveshare ePaper 3.97", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
+      "description": "3.97-inch screen, keys on the side, no touch",
+      "prepare": "Wake it first. If no port shows for it, turn it off and hold its BOOT key as you plug it in.",
+      "maker": "Waveshare" }
   ],
   "scriptos": [{ "id": "calmpilot" }, { "id": "pfc", "once": true }],
   "app": { "id": "calmpilot", "opens": "home" },
