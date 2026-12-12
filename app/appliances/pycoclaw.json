@@ -1,0 +1,117 @@
+{
+  "id": "pycoclaw",
+  "name": "PycoClaw",
+  "page_name": "PycoClaw Studio",
+  "device_name": "board",
+  "summary": "Set up PycoClaw from your browser: put PFC, the agent, on a board, give it a model, and talk to it.",
+  "release": "1.0.0",
+  "address": "studio.pycoclaw.com",
+  "communities": [
+    {
+      "name": "Discord",
+      "url": "https://discord.gg/2RnR3Ep2PP"
+    }
+  ],
+  "look": {
+    "accent": {
+      "light": "#007a31",
+      "dark": "#00c853"
+    },
+    "accent_contrast": {
+      "light": "#ffffff",
+      "dark": "#050810"
+    },
+    "tokens": {
+      "action": {
+        "light": "#007a31",
+        "dark": "#00c853"
+      },
+      "action-contrast": {
+        "light": "#ffffff",
+        "dark": "#050810"
+      },
+      "action-hover": {
+        "light": "#006428",
+        "dark": "#2fe07a"
+      },
+      "accent-soft": {
+        "light": "#d9f2e2",
+        "dark": "#0d2a1c"
+      },
+      "surface-0": {
+        "light": "#f4f7fb",
+        "dark": "#0a0f1a"
+      },
+      "surface-1": {
+        "light": "#ffffff",
+        "dark": "#050810"
+      },
+      "surface-2": {
+        "light": "#e8eef6",
+        "dark": "#03050b"
+      },
+      "surface-3": {
+        "light": "#ffffff",
+        "dark": "#111827"
+      },
+      "line": {
+        "light": "#dbe3ee",
+        "dark": "#1c2638"
+      },
+      "line-strong": {
+        "light": "#bcc8d8",
+        "dark": "#2e3b52"
+      },
+      "text": {
+        "light": "#0b1220",
+        "dark": "#f0f4ff"
+      },
+      "text-muted": {
+        "light": "#44546e",
+        "dark": "#8892b0"
+      },
+      "text-faint": {
+        "light": "#5f7290",
+        "dark": "#66718f"
+      }
+    },
+    "radius": {
+      "s": 8,
+      "m": 12,
+      "l": 16
+    },
+    "theme_color": "#050810",
+    "background_color": "#050810",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#050810\"/><g fill=\"#00c853\"><rect x=\"22\" y=\"9\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"30\" y=\"9\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"9\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"22\" y=\"45\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"30\" y=\"45\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"45\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"9\" y=\"22\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"9\" y=\"30\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"9\" y=\"38\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"45\" y=\"22\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"45\" y=\"30\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"45\" y=\"38\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"17\" y=\"17\" width=\"30\" height=\"30\" rx=\"6\"/></g><rect x=\"24\" y=\"24\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#050810\"/><circle cx=\"32\" cy=\"32\" r=\"3.5\" fill=\"#00e5cc\"/></svg>"
+  },
+  "platform": {
+    "botiq": "3.0.14"
+  },
+  "scriptos": [
+    {
+      "id": "pfc"
+    }
+  ],
+  "app": {
+    "id": "pfc",
+    "opens": "setup"
+  },
+  "setup": [
+    "flash",
+    "wifi",
+    "install"
+  ],
+  "studio": {
+    "system": [
+      "wifi",
+      "firmware",
+      "about"
+    ],
+    "system_label": "Board",
+    "own_label": "Agent",
+    "agent": "optional",
+    "board_apps": true,
+    "browse": true,
+    "developer": true
+  }
+}
