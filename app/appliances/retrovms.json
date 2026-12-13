@@ -36,6 +36,6 @@
   "scriptos": [{ "id": "retrovms" }],
   "app": { "id": "retrovms", "opens": "vehicle" },
   "setup": ["flash", "wifi", "install", "app:vehicle"],
-  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Board", "page": ["settings"], "page_label": "Studio",
+  "studio": { "system": ["wifi", "about"], "system_label": "Board", "page": ["settings"], "page_label": "Studio",
     "agent": "none", "board_apps": true, "browse": true }
 }

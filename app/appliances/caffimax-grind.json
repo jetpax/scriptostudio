@@ -36,5 +36,5 @@
   "scriptos": [{ "id": "caffimax-grind" }],
   "app": { "id": "caffimax-grind", "opens": "grind" },
   "setup": ["flash", "wifi", "install"],
-  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Grinder", "page": ["settings"], "page_label": "Studio", "agent": "none" }
+  "studio": { "system": ["wifi", "about"], "system_label": "Grinder", "page": ["settings"], "page_label": "Studio", "agent": "none" }
 }

@@ -104,7 +104,6 @@
   "studio": {
     "system": [
       "wifi",
-      "firmware",
       "about"
     ],
     "system_label": "Board",

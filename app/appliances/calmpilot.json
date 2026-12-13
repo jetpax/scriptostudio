@@ -75,5 +75,5 @@
     {"img": "appliances/calmpilot-slides/clock.png", "kind": "reader", "caption": "On its stand at night, it can be a large, quiet clock."},
     {"img": "appliances/calmpilot-slides/asleep.png", "kind": "reader", "caption": "Asleep, it shows a picture you choose, or your own words."}
   ],
-  "studio": { "system": ["wifi", "ntp", "settings", "about"], "tabs": { "about": ["firmware"] }, "developer_without": ["vpn", "telephony"], "developer_settings": ["sdcard"], "own_label": "Reader", "system_label": "Settings", "agent": "none", "board_apps": true, "parts": [{ "id": "pfc", "label": "Agent" }] }
+  "studio": { "system": ["wifi", "ntp", "settings", "about"], "developer_without": ["vpn", "telephony"], "developer_settings": ["sdcard"], "own_label": "Reader", "system_label": "Settings", "agent": "none", "board_apps": true, "parts": [{ "id": "pfc", "label": "Agent" }] }
 }

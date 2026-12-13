@@ -37,5 +37,5 @@
   "scriptos": [{ "id": "niblings" }],
   "app": { "id": "niblings", "opens": "nibling" },
   "setup": ["flash", "wifi", "install"],
-  "studio": { "system": ["wifi", "firmware", "about"], "system_label": "Puck", "agent": "none" }
+  "studio": { "system": ["wifi", "about"], "system_label": "Puck", "agent": "none" }
 }
