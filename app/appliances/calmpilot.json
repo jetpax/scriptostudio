@@ -3,6 +3,7 @@
   "name": "CalmPilot",
   "page_name": "CalmPilot Studio",
   "summary": "Set up your reader from your browser: add books, fonts and apps, arrange its Home, and pick its sleep screen.",
+  "store": { "hosts": ["apps.calmpilot.ink"], "kinds": ["Apps", "Agents"], "get": "https://studio.calmpilot.ink/?get={slug}", "on_device": "On your reader: Apps, then Get Apps", "featured": ["weather", "chess", "sky"] },
   "release": "1.0.0",
   "address": "studio.calmpilot.ink",
   "counter": "https://calmpilot.goatcounter.com/count",
@@ -54,8 +55,9 @@
       "maker": "Waveshare" }
   ],
   "scriptos": [{ "id": "calmpilot" }, { "id": "pfc", "once": true }],
-  "app": { "id": "calmpilot", "opens": "home" },
+  "app": { "id": "calmpilot", "opens": "home", "gets": "getapps" },
   "setup": ["flash", "wifi", "install"],
+  "pairing": "device",
   "install_slides": [
     {"img": "appliances/calmpilot-slides/home.png", "kind": "reader", "caption": "Home shows the time, your reading today and the book you're in."},
     {"img": "appliances/calmpilot-slides/word.png", "kind": "reader", "caption": "Touch and hold a word to look it up."},
