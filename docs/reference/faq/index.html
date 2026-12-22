@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1882,14 +1854,14 @@
 <h1 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h1>
 <h2 id="general">General<a class="headerlink" href="#general" title="Permanent link">&para;</a></h2>
 <p><strong>What boards does it run on?</strong>
-ESP32 boards running Studio's firmware. <strong>Settings &gt; Firmware</strong> lists what can be flashed, and <a href="../../device-setup/board-configurations/">Board Configurations</a> describes the board manifests.</p>
+ESP32-S3, ESP32-P4 and ESP32-S31 boards running Studio's firmware. <a href="../../device-setup/flashing-firmware/">Setting Up a Board</a> lists them, and <a href="../../device-setup/board-configurations/">Board Configurations</a> describes the board manifests.</p>
 <p><strong>Which browser do I need?</strong>
-Any modern browser can connect to a board. Flashing firmware over USB needs Chrome or Edge, because it uses Web Serial.</p>
+Setting up a board over USB needs Chrome or Edge, because it uses Web Serial. That browser is then paired with the board. Any modern browser can connect with the board's access password. See <a href="../../device-setup/provisioning/">Pairing and Security</a>.</p>
 <p><strong>Does a board need Studio to keep running?</strong>
 No. A ScriptO keeps running with nobody connected, and one set to start at boot runs even with no network.</p>
 <h2 id="agents">Agents<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h2>
 <p><strong>Do I need an API key?</strong>
-For Studio's agent, yes, an OpenRouter key. For an outside agent like Claude Code, no: it uses its own account.</p>
+For Studio's agent, yes, an OpenRouter key. For an outside agent like Claude Code, no: it uses its own account, and the board's access password, set under <strong>Agent access</strong>.</p>
 <p><strong>What does it cost?</strong>
 Studio's agent is billed to your OpenRouter account. OpenRouter has free models with daily limits. Every round of tool calls sends the chat so far, so long chats cost more, and Studio summarises them to keep that down.</p>
 <p><strong>Which model should I use?</strong>
@@ -1904,7 +1876,7 @@ The key stays in the browser you entered it in, so add it again there.</p>
 <p><strong>What's the difference?</strong>
 A ScriptO is MicroPython on the board. An App has a browser side as well. See <a href="../../apps/">Apps</a>.</p>
 <p><strong>Where is a ScriptO's code?</strong>
-In <code>/lib/ext/&lt;folder&gt;/main.py</code>. <strong>Code</strong> on its row opens it.</p>
+In <code>/lib/ext/&lt;folder&gt;/main.py</code>. Click its row in Files, or choose <strong>Open the code</strong> from its menu.</p>
 <p><strong>I changed the code and nothing happened.</strong>
 A running ScriptO keeps running the old code. Stop it and Start it.</p>
 <h2 id="connecting">Connecting<a class="headerlink" href="#connecting" title="Permanent link">&para;</a></h2>

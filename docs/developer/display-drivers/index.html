@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1996,11 +1968,32 @@
 <td>CO5300</td>
 </tr>
 <tr>
+<td>QSPI</td>
+<td><code>st77922.py</code></td>
+<td>LCD</td>
+<td>320×480</td>
+<td>ST77922</td>
+</tr>
+<tr>
 <td>SPI</td>
 <td><code>st77xx.py</code></td>
-<td>Rectangular LCD</td>
-<td>240×320, and other sizes by board</td>
+<td>LCD</td>
+<td>240×320</td>
 <td>ST7789</td>
+</tr>
+<tr>
+<td>EPD</td>
+<td><code>epd_freeink.py</code></td>
+<td>E-paper, through the firmware's <code>freeink</code> module</td>
+<td>800×480</td>
+<td>SSD1677, UC8279 and others</td>
+</tr>
+<tr>
+<td>EPD</td>
+<td><code>epd_uc8279.py</code></td>
+<td>E-paper</td>
+<td>800×480</td>
+<td>UC8279</td>
 </tr>
 <tr>
 <td>EPD</td>
@@ -2011,35 +2004,39 @@
 </tr>
 </tbody>
 </table>
-<p>The manifest's <code>devices.display.interface</code> chooses the path: <code>qspi</code>, <code>spi</code> or <code>epd</code>. For QSPI, the <code>driver</code> field chooses between <code>spd2010</code> (the default) and <code>co5300</code>.</p>
+<p>The manifest's <code>devices.display.interface</code> chooses the path: <code>qspi</code>, <code>spi</code> or <code>epd</code>, and <code>spi</code> when it names none. Its <code>driver</code> field chooses within it:</p>
+<ul>
+<li><strong>QSPI</strong>: <code>co5300</code>, <code>st77922</code>, or <code>spd2010</code> by default.</li>
+<li><strong>EPD</strong>: <code>freeink</code>, <code>epd_uc8279</code>, or the SSD1677 driver by default.</li>
+</ul>
+<p><code>freeink</code> needs a firmware built with the <code>freeink</code> module, which <code>ESP32_S3_16_INK</code> is. The manifest's <code>freeink_board</code> names the board's profile in it: <code>xteink_x4_pro</code>, <code>picco</code> or <code>ws397</code>. The X4 Classic's profile, <code>xteink_x4_classic</code>, is only in <code>ESP32_S3_16_INK_X4C</code>, which is built locally, not in CI. FreeInk sets up the panel's bus and pins itself. An e-paper board's frontlight, in <code>devices.frontlight</code>, is driven by PWM or an LM3630A, in <code>frontlight.py</code>.</p>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│                  display_manager.py                 │
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   init_display() reads the board manifest, then     │
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   qspi -&gt; spd2010 or co5300                         │
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   spi  -&gt; st77xx                                    │
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   epd  -&gt; epd_3in97_lvgl                            │
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├────────────┬───────────┬───────────┬────────────────┤
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│ spd2010.py │ co5300.py │ st77xx.py │ epd_3in97.py   │
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│            │           │           │ epd_3in97_lvgl │
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├────────────┴───────────┼───────────┼────────────────┤
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│ qspi_lcd.Bus (C module)│machine.SPI│  machine.SPI   │
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├────────────────────────┴───────────┴────────────────┤
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│                 ESP-IDF SPI driver                  │
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>└─────────────────────────────────────────────────────┘
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>┌──────────────────────────────────────────────────────────────────┐
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│                        display_manager.py                        │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   init_display() reads the board manifest, then                  │
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   qspi -&gt; spd2010, co5300 or st77922                             │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   spi  -&gt; st77xx                                                 │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   epd  -&gt; epd_freeink, epd_uc8279 or epd_3in97_lvgl              │
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├──────────────────────────────┬───────────┬───────────────────────┤
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│ spd2010 · co5300 · st77922   │ st77xx    │ uc8279 · 3in97_lvgl   │ epd_freeink
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├──────────────────────────────┼───────────┼───────────────────────┤
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│ qspi_lcd.Bus (C module)      │machine.SPI│ machine.SPI           │ freeink (C)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├──────────────────────────────┴───────────┴───────────────────────┤
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│                       ESP-IDF SPI driver                         │
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>└──────────────────────────────────────────────────────────────────┘
 </code></pre></div>
 <h2 id="boot-sequence">Boot Sequence<a class="headerlink" href="#boot-sequence" title="Permanent link">&para;</a></h2>
-<p><code>boot.py</code> calls <code>init_display()</code> on boards with a QSPI or SPI display. On a board with an e-paper display, <code>boot.py</code> calls <code>lib.calmos.init()</code> instead, and that calls <code>init_display()</code>. For a QSPI or SPI display, <code>init_display()</code>:</p>
+<p><code>boot.py</code> calls <code>init_display()</code> on any board whose manifest has a display. For a QSPI or SPI display, <code>init_display()</code>:</p>
 <ol>
 <li>Reads the manifest with <code>board.device("display")</code> to get the interface.</li>
 <li>Resets the panel through the I2C GPIO expander, if it's wired that way (QSPI).</li>
 <li>Creates the QSPI or SPI bus with the manifest's pins.</li>
 <li>Runs the driver's register init sequence.</li>
 <li>Clears the screen to black before turning the display on, to avoid a flash.</li>
-<li>Draws the 128×128 boot logo from <code>splash.bin</code> in the centre.</li>
+<li>Draws the boot logo in the centre, the largest that fits: <code>splash224.bin</code> (224×224) where it fills at most 85% of the panel's short side, otherwise <code>splash.bin</code> (128×128). On a board that is a product, the product's logo comes first, from its App's folder <code>/lib/ext/&lt;product&gt;/</code> or the board's ROMFS (<code>/rom/</code>), and it may be a full-screen <code>splash440.bin</code> (440×440) where the panel is that big.</li>
 <li>Turns the display on and sets the brightness.</li>
 </ol>
-<p>For e-paper, <code>init_display()</code> powers the panel through the AXP2101, creates the SPI bus, and initializes the EPD and its LVGL backend.</p>
+<p>For e-paper, <code>init_display()</code> powers the panel through the AXP2101 on boards whose PMU is one, then starts the driver and the frontlight. FreeInk's driver draws no LVGL; the others create the SPI bus and an LVGL backend. The panel keeps the picture it had.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lib.sys.display.display_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_display</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">lcd</span> <span class="o">=</span> <span class="n">init_display</span><span class="p">(</span><span class="n">brightness</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
 </code></pre></div>
@@ -2093,16 +2090,22 @@ driver and just create widgets:</p>
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">lv</span><span class="o">.</span><span class="n">screen_load</span><span class="p">(</span><span class="n">scr</span><span class="p">)</span>
 </code></pre></div>
+<p>On a board with FreeInk's driver there's no LVGL. Draw into the panel's frame from <code>get_display().frame()</code> and show it with <code>show()</code>.</p>
 <h2 id="file-layout">File layout<a class="headerlink" href="#file-layout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>lib/sys/display/
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>├── display_manager.py   # Init from the manifest, splash, singleton
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>├── spd2010.py           # SPD2010 QSPI LCD driver
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>├── co5300.py            # CO5300 QSPI AMOLED driver
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>├── st77xx.py            # ST7789 SPI LCD driver
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>├── epd_3in97.py         # 3.97" e-paper driver (SSD1677)
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>├── epd_3in97_lvgl.py    # LVGL backend for the e-paper display
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>├── lv_utils.py          # LVGL event loop helper
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>└── splash.bin           # 128×128 RGB565 boot logo
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>├── st77922.py           # ST77922 QSPI LCD driver
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>├── st77xx.py            # ST7789 SPI LCD driver
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>├── epd_freeink.py       # E-paper through the firmware's freeink module, no LVGL
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>├── epd_uc8279.py        # UC8279 e-paper driver, with LVGL
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>├── epd_3in97.py         # 3.97" e-paper driver (SSD1677)
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>├── epd_3in97_lvgl.py    # LVGL backend for the SSD1677 e-paper display
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>├── frontlight.py        # E-paper frontlight, PWM or LM3630A
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>├── lv_utils.py          # LVGL event loop helper
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>├── splash.bin           # 128×128 RGB565 boot logo
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>└── splash224.bin        # 224×224 RGB565 boot logo
 </code></pre></div>
 
 

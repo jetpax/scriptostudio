@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1836,7 +1808,7 @@
 
 
 <h1 id="about">About<a class="headerlink" href="#about" title="Permanent link">&para;</a></h1>
-<p><strong>Settings &gt; About</strong> shows what the connected board is. Without a board connected, it says to connect one.</p>
+<p><strong>About</strong>, under <strong>Settings</strong>, shows what the connected board is. Without a board connected, it says to connect one.</p>
 <table>
 <thead>
 <tr>
@@ -1872,9 +1844,10 @@
 </tbody>
 </table>
 <p>See <a href="../../device-setup/board-configurations/">Board Configurations</a>.</p>
-<p>About also offers what Studio can do next: a newer Studio to reload into, installing Studio as an app, or a newer botIQ for the board.</p>
+<p>Beneath it are <strong>Install Studio as an app</strong>, where this browser can install it, and Studio's version, with <strong>Reload</strong> once a newer one is ready. <strong>Licenses</strong> shows what Studio is made with.</p>
+<p>A newer botIQ for the board is in <strong>Firmware</strong>. See <a href="../../device-setup/flashing-firmware/#updates">Updates</a>.</p>
 <h2 id="status-bar">Status bar<a class="headerlink" href="#status-bar" title="Permanent link">&para;</a></h2>
-<p>The bar at the bottom of Studio shows live readings:</p>
+<p>The bar at the bottom of Studio shows the board's address and its live readings:</p>
 <table>
 <thead>
 <tr>
@@ -1883,10 +1856,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>RAM</strong></td>
-<td>Memory in use.</td>
-</tr>
 <tr>
 <td><strong>TEMP</strong></td>
 <td>Chip temperature.</td>
@@ -1897,7 +1866,7 @@
 </tr>
 <tr>
 <td><strong>RSSI</strong></td>
-<td>WiFi signal strength.</td>
+<td>Wi-Fi signal strength.</td>
 </tr>
 </tbody>
 </table>

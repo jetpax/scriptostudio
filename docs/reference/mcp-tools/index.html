@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -2034,12 +2006,17 @@
 <tr>
 <td>Wi-Fi, a person's only</td>
 <td><code>wifi_status</code>, <code>wifi_scan</code>, <code>wifi_join</code>, <code>wifi_forget</code></td>
-<td>Put a board on another network, over any carrier. See below</td>
+<td>Put a board on another network, over any held connection. See below</td>
+</tr>
+<tr>
+<td>For apps</td>
+<td><code>fs_read</code>, <code>fs_write</code>, <code>repl_input</code>, <code>repl_complete</code>, <code>stream_open</code>, <code>stream_status</code>, <code>stream_close</code></td>
+<td>Studio's and apps' own, for files in chunks and the terminal. They're listed for agents too, marked for apps only (<code>_meta.ui.visibility</code>), so a client that honours the mark, such as Claude Code, hides them</td>
 </tr>
 <tr>
 <td>Built in, where the board has the hardware</td>
-<td><code>can_capture</code></td>
-<td>Finds a CAN signal from what changes</td>
+<td><code>battery</code>, <code>imu</code>, <code>can_capture</code></td>
+<td>The battery's charge, the accelerometer, and finding a CAN signal from what changes</td>
 </tr>
 <tr>
 <td>From what's installed</td>
@@ -2146,7 +2123,7 @@
 <p>The function returns <code>None</code> when now is safe, or why not. It's asked before the update starts, before every flash write and before the restart, and the update waits while any app says no.</p>
 <p>A release may write only botIQ's files: <code>main.py</code> and <code>lib/</code>, except <code>lib/ext/</code> (apps) and <code>lib/wired/</code>. Settings, certificates and data are never touched.</p>
 <h3 id="wi-fi">Wi-Fi<a class="headerlink" href="#wi-fi" title="Permanent link">&para;</a></h3>
-<p>These put a board on a new network: after a move, or a new router. CaffiPod uses them over Bluetooth, so a board with no Wi-Fi at all can be given some, and Studio can use them over any carrier. The code is <code>lib/sys/network/wifi.py</code>.</p>
+<p>These put a board on a new network: after a move, or a new router. CaffiPod uses them over Bluetooth, so a board with no Wi-Fi at all can be given some. The code is <code>lib/sys/network/wifi.py</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2182,20 +2159,47 @@
 <li><strong>Over Wi-Fi itself</strong>, a join drops the connection as the board leaves its network. The join carries on; read its outcome with <code>wifi_status</code> once back.</li>
 </ul>
 <h2 id="connecting">Connecting<a class="headerlink" href="#connecting" title="Permanent link">&para;</a></h2>
+<p>A board takes MCP over four carriers, and accepts a connection from any origin.</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>WebSocket, <code>wss</code> or <code>ws</code></th>
-<th>Plain HTTP POST</th>
+<th>Carrier</th>
+<th>Used by</th>
+<th>Held</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Used by</strong></td>
-<td>Studio, Studio's agent, <code>ss-relay</code></td>
-<td>Claude Code, other HTTP clients</td>
+<td><strong>WebRTC direct</strong></td>
+<td>Studio, in a browser paired with the board</td>
+<td>Yes</td>
 </tr>
+<tr>
+<td><strong>WebSocket</strong>, <code>wss</code> or <code>ws</code></td>
+<td>Studio's agent, Studio with the access password, <code>ss-relay</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Plain HTTP POST</strong></td>
+<td>Claude Code, other HTTP clients</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Bluetooth LE</strong></td>
+<td>CaffiPod, on a phone</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Held connection</th>
+<th>Plain HTTP POST</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>Streams and push notifications</strong></td>
 <td>Yes</td>
@@ -2218,14 +2222,20 @@
 </tr>
 <tr>
 <td><strong>Encryption</strong></td>
-<td>With <code>wss</code></td>
+<td>WebRTC, <code>wss</code> and Bluetooth, yes; <code>ws</code>, no</td>
 <td>None</td>
 </tr>
 </tbody>
 </table>
-<p>A board holds three WebSockets. A fourth client is refused with a close frame saying why, and nobody is pushed off.</p>
+<p>A board keeps one WebRTC direct connection, and the page that connects last takes it. It holds three WebSockets. A fourth client is refused with a close frame saying why, and nobody is pushed off.</p>
 <h2 id="tokens">Tokens<a class="headerlink" href="#tokens" title="Permanent link">&para;</a></h2>
-<p>There are two roles, and both come from the board's password. Each token is the first 32 hex characters of <code>sha256("ss-&lt;role&gt;:&lt;password&gt;")</code>, with the role <code>human</code> or <code>agent</code>.</p>
+<p>There are two roles, <code>human</code> and <code>agent</code>. A token comes from one of three places:</p>
+<ul>
+<li><strong>A paired browser's own.</strong> The board gives it to a browser as it pairs, for the <code>human</code> role, and keeps one for each paired browser.</li>
+<li><strong>From the access password.</strong> The password set under <strong>Agent access</strong> gives a token for each role: the first 32 hex characters of <code>sha256("ss-&lt;role&gt;:&lt;password&gt;")</code>.</li>
+<li><strong>From the code on the board's label.</strong> A board made with a code on its label has that code's token hashes from the factory, and Studio's install keeps them. They let in whoever has the code until an access password is set.</li>
+</ul>
+<p>The board keeps only the tokens' SHA-256. A board set up over USB has no access password, so only its paired browsers get in until one is set, unless it has a code on its label.</p>
 <p>An HTTP client sends <code>Authorization: Bearer &lt;token&gt;</code>. A WebSocket client offers the subprotocols <code>mcp</code> and <code>ss.&lt;token&gt;</code>.</p>
 <table>
 <thead>

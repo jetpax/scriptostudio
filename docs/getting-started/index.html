@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -423,10 +423,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-ask-for-something" class="md-nav__link">
+  <a href="#5-let-the-agent-in" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Ask for something
+        5. Let the agent in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ask-for-something" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ask for something
       
     </span>
   </a>
@@ -816,34 +827,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1148,7 +1131,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1176,7 +1159,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1871,10 +1854,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-ask-for-something" class="md-nav__link">
+  <a href="#5-let-the-agent-in" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Ask for something
+        5. Let the agent in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ask-for-something" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ask for something
       
     </span>
   </a>
@@ -1902,26 +1896,22 @@
 
 
 <h1 id="set-up-a-board-and-connect">Set Up a Board and Connect<a class="headerlink" href="#set-up-a-board-and-connect" title="Permanent link">&para;</a></h1>
-<p>You need an ESP32 board, a USB cable, and Chrome or Edge, because flashing uses Web Serial. Once a board is set up, it connects over your network from any browser.</p>
+<p>You need an ESP32-S3, ESP32-P4 or ESP32-S31 board (other ESP32 chips have no firmware), a USB cable that carries data, and Chrome or Edge, because setup uses Web Serial. Setup pairs your browser with the board, so it connects over your network with no password.</p>
 <h2 id="1-open-studio">1. Open Studio<a class="headerlink" href="#1-open-studio" title="Permanent link">&para;</a></h2>
-<p>Go to <a href="https://scriptostudio.com/app/">scriptostudio.com/app</a>. You can install it as an app from your browser's menu.</p>
+<p>Go to <a href="https://scriptostudio.com/app/">scriptostudio.com/app</a>. To install it as an app, use <strong>Install Studio as an app</strong> in <strong>About</strong>, or your browser's menu.</p>
 <h2 id="2-set-up-a-new-board">2. Set up a new board<a class="headerlink" href="#2-set-up-a-new-board" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Plug the board in with USB.</li>
-<li>Click the gear at the top of the sidebar, then <strong>Firmware</strong>.</li>
-<li>Follow the steps to flash the firmware and give the board your WiFi details. Its certificate is generated for you.</li>
-<li>Choose the board's password at <code>https://&lt;host&gt;.local/setup</code>. Your browser warns about the board's certificate the first time, because the board signed it itself. That's expected, so proceed to it.</li>
-<li>The board sends you back to Studio with its address filled in.</li>
+<li>Click <strong>Set up a new board</strong> in the sidebar. Studio opens <strong>Firmware</strong>, and the browser asks which port the board is on.</li>
+<li>Studio reads the chip and picks the firmware for it. Choose your board under <strong>Board</strong>, click <strong>Install the firmware</strong>, then <strong>Go ahead</strong>. This erases the board.</li>
+<li>Click <strong>Give it Wi-Fi</strong>, choose your network and type its password.</li>
+<li>Studio restarts the board, pairs this browser with it over the cable, and connects to it over Wi-Fi in the same tab.</li>
 </ol>
-<p>See <a href="../device-setup/flashing-firmware/">Flashing Firmware</a> and <a href="../device-setup/provisioning/">Provisioning</a> for the details.</p>
+<p>See <a href="../device-setup/flashing-firmware/">Setting Up a Board</a> for the details.</p>
 <h2 id="3-connect">3. Connect<a class="headerlink" href="#3-connect" title="Permanent link">&para;</a></h2>
-<p>Click <strong>Connect a board</strong> at the top of the sidebar. A board you've used before is listed beneath it; click it to connect again.</p>
-<p><img alt="The connection dialog" src="../assets/connect-dialog.png" /></p>
-<ul>
-<li><strong>Address</strong> is the board's name on your network, such as <code>botiq-6014.local</code>.</li>
-<li><strong>Password</strong> is the one you chose during setup. This browser keeps it for that board, so next time it's filled in.</li>
-</ul>
-<p>The board then shows at the top of the sidebar, with what it is and what it has, such as CAN or Bluetooth. Its ScriptOs are in <a href="../user-guide/file-manager/">Files</a>.</p>
+<p>The board shows at the top of the sidebar: its name on your network, such as <code>botiq-6014.local</code>, and what board it is. Its ScriptOs are in <a href="../user-guide/file-manager/">Files</a>.</p>
+<p>When you open Studio again, it connects to the board by itself. Boards you've used are listed under <strong>Boards you've used</strong>; click one to connect again.</p>
+<p>Only this browser is paired. For a phone or another computer, see <a href="../device-setup/provisioning/">Pairing and Security</a>.</p>
 <h2 id="4-add-an-api-key">4. Add an API key<a class="headerlink" href="#4-add-an-api-key" title="Permanent link">&para;</a></h2>
 <p>Studio's agent runs in your browser and uses models through <a href="https://openrouter.ai">OpenRouter</a>, on your own account.</p>
 <ol>
@@ -1930,8 +1920,14 @@
 </ol>
 <p>The key stays in this browser, in a separate frame that Studio's pages and Apps can't read.</p>
 <p>If you'd rather use Claude Code or another agent, see <a href="../agent/other-agents/">Other Agents</a>. You don't need a key for that.</p>
-<h2 id="5-ask-for-something">5. Ask for something<a class="headerlink" href="#5-ask-for-something" title="Permanent link">&para;</a></h2>
-<p><img alt="Studio, ready for a request" src="../assets/home-start.png" /></p>
+<h2 id="5-let-the-agent-in">5. Let the agent in<a class="headerlink" href="#5-let-the-agent-in" title="Permanent link">&para;</a></h2>
+<p>Studio's agent opens a connection of its own to the board, over <code>wss</code>. Once for each board:</p>
+<ol>
+<li>Open <strong>Agent access</strong>, under <strong>Settings</strong>. Click <strong>Let agents access…</strong> and choose a password.</li>
+<li>Open <code>https://botiq-6014.local/</code>, with your board's name, and proceed past your browser's warning. The board signed its certificate itself, so the warning is expected. The page says <strong>Certificate accepted</strong>.</li>
+</ol>
+<p>Until then, the agent says what's missing beside the message box, with a button for it.</p>
+<h2 id="6-ask-for-something">6. Ask for something<a class="headerlink" href="#6-ask-for-something" title="Permanent link">&para;</a></h2>
 <p>In the Agent, type what the board should do, or pick a suggestion. Suggestions come from what the board says it has.</p>
 <p>Next: <a href="first-scripto/">Your First ScriptO</a>.</p>
 

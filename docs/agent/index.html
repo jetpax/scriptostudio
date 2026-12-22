@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -805,34 +805,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1137,7 +1109,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1165,7 +1137,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1961,7 +1933,7 @@
 </tbody>
 </table>
 <h2 id="what-keeps-it-safe">What keeps it safe<a class="headerlink" href="#what-keeps-it-safe" title="Permanent link">&para;</a></h2>
-<p>Connecting takes a password, and an agent gets less than a person does. Its <code>exec</code> stops after 4 seconds where a person's can run for 60, it can only break its own call, and it can't arm CAN transmit.</p>
+<p>Connecting takes a token, a paired browser's own or one from the board's access password, and an agent gets less than a person does. Its <code>exec</code> stops after 4 seconds where a person's can run for 60, it can only break its own call, and it can't arm CAN transmit.</p>
 <p>That protects against accidents. It isn't a sandbox, because <code>exec</code> runs any Python. Don't give an agent a board you wouldn't trust it with, and don't connect a board to anything it could damage without someone watching.</p>
 <p>All the tools are listed in the <a href="../reference/mcp-tools/">MCP tools reference</a>.</p>
 <h2 id="compared-with-a-bridge-on-your-computer">Compared with a bridge on your computer<a class="headerlink" href="#compared-with-a-bridge-on-your-computer" title="Permanent link">&para;</a></h2>

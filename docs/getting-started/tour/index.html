@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -435,10 +435,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-menu-on-the-left" class="md-nav__link">
+  <a href="#the-sidebar-on-the-left" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The menu, on the left
+        The sidebar, on the left
       
     </span>
   </a>
@@ -805,34 +805,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1137,7 +1109,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1165,7 +1137,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1816,10 +1788,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-menu-on-the-left" class="md-nav__link">
+  <a href="#the-sidebar-on-the-left" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The menu, on the left
+        The sidebar, on the left
       
     </span>
   </a>
@@ -1880,31 +1852,26 @@
 
 
 <h1 id="a-tour-of-studio">A Tour of Studio<a class="headerlink" href="#a-tour-of-studio" title="Permanent link">&para;</a></h1>
-<p>Studio has three columns: the menu on the left, what you picked in the centre, and the Agent on the right. A bar along the bottom shows the board's live readings.</p>
-<h2 id="the-menu-on-the-left">The menu, on the left<a class="headerlink" href="#the-menu-on-the-left" title="Permanent link">&para;</a></h2>
-<p>The bolt at the top is the way to a board: grey with none connected, green with one. Click it to connect, or to show the board you're connected to.</p>
-<p>Below it are the Apps:</p>
+<p>Studio has three columns: the sidebar on the left, what you picked in the centre, and the Agent on the right. A bar along the bottom shows the board's live readings.</p>
+<h2 id="the-sidebar-on-the-left">The sidebar, on the left<a class="headerlink" href="#the-sidebar-on-the-left" title="Permanent link">&para;</a></h2>
+<p>At the top are the bolt and two buttons. The bolt is grey with no board connected and green with one. Click it to connect, or, with a board connected, to open the Agent.</p>
+<p>The two buttons say what the sidebar shows, and the one showing is lit. The house shows the list below. The folder shows <strong>Files</strong> in its place, in three parts: the board's <strong>ScriptOs</strong>, the <strong>Board</strong>'s files, and <strong>This computer</strong>, a folder on your computer. Whatever is in the centre stays there, and opening a file brings Studio forward. Drag the sidebar's right edge to make it wider. See <a href="../../user-guide/file-manager/">Files</a>.</p>
+<p>Beneath them is the board: its name on your network and what board it is, with <strong>Disconnect</strong>. With none connected, it offers <strong>Connect a board</strong>, <strong>Set up a new board</strong> and the boards you've used.</p>
+<p>Then the list:</p>
 <ul>
-<li><strong>Studio</strong> is where you work on the board: the editor, the debugger, the terminal and the log. See <a href="../../user-guide/editor-features/">Editor</a>.</li>
-<li>Each App you've installed, with its own pages beneath it. An App whose ScriptO the connected board doesn't have is left out; <strong>Browse</strong> offers it for that board.</li>
-<li><strong>Browse</strong> finds more Apps and ScriptOs for the connected board.</li>
+<li><strong>Apps</strong>: <strong>Studio</strong>, where you work on the board: the editor, the debugger, the terminal and the log. See <a href="../../user-guide/editor-features/">Editor</a>. The Apps you've installed are here too, and one with several pages has a heading of its own. An App whose ScriptO the connected board doesn't have is left out.</li>
+<li><strong>Settings</strong>: Wi-Fi, Time, SD card, Appearance, About, Agent access, Firmware and Monitor. See <a href="../../user-guide/settings/">Settings</a>.</li>
+<li><strong>Networks</strong>: the other network panels: VPN, MQTT and Telephony, and Ethernet, Mobile data and CAN where the board has them.</li>
 </ul>
-<p>Three buttons at the top say what the menu shows, and the one showing is lit. The house shows the Apps.</p>
-<ul>
-<li>The folder shows <strong>Files</strong>, in three parts: the board's <strong>ScriptOs</strong>, the <strong>Board</strong>'s files, and <strong>This computer</strong>, a folder on your computer. Whatever is in the centre stays there, and opening a file brings Studio forward. Drag the menu's right edge to make it wider. See <a href="../../user-guide/file-manager/">Files</a>.</li>
-<li>The gear opens <strong>Settings</strong>: About, Appearance, Agent, Firmware, and the network panels the board's hardware calls for.</li>
-</ul>
-<p>Each ScriptO shows whether it's running. Hover over one for its start or stop button, and click it to open its code. Right-click it, or click its <strong>⋯</strong>, for <strong>Run at startup</strong>, <strong>Open the code</strong>, <strong>Ask about the crash</strong> when it has crashed, and <strong>Remove</strong>. Click the <strong>ScriptOs</strong> heading to fold the list away.</p>
+<p><strong>Browse</strong>, at the foot, finds more Apps and ScriptOs for the connected board.</p>
+<p>Each ScriptO in Files shows whether it's running. Hover over one for its start or stop button, and click it to open its code. Right-click it, or click its <strong>⋯</strong>, for <strong>Run at startup</strong>, <strong>Open the code</strong>, <strong>Ask about the crash</strong> when it has crashed, and <strong>Remove</strong>. Click the <strong>ScriptOs</strong> heading to fold the list away.</p>
 <h2 id="studio-in-the-centre">Studio, in the centre<a class="headerlink" href="#studio-in-the-centre" title="Permanent link">&para;</a></h2>
 <p>The editor fills the top. <strong>Debug</strong> in its toolbar shows the debugger beside the code; while it shows, <strong>Run</strong> runs the file in it, a line at a time. See <a href="../../user-guide/debugging/">Debugging</a>.</p>
 <p>Beneath the editor are the <strong>Terminal</strong>, the board's REPL, and the <strong>Log</strong>. <strong>Log</strong> in the terminal's bar shows or hides the Log. See <a href="../../user-guide/terminal/">Terminal</a>.</p>
 <p>Drag any divider to resize. Studio remembers all of it.</p>
 <h2 id="the-agent-on-the-right">The Agent, on the right<a class="headerlink" href="#the-agent-on-the-right" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>The board</strong>: its name on your network, what it is, the agent's model, and the hardware it has. With none connected, the boards you've used.</li>
-<li><strong>The chat</strong> with the agent. See <a href="../../agent/studio-agent/">Studio's Agent</a>.</li>
-</ul>
-<p>It starts as wide as the centre. Drag its left edge to change that; it keeps its share as the window changes size. Close it with its <strong>×</strong> to leave a strip with its name, and click the strip to open it again.</p>
+<p>Its bar shows the agent's model. Beneath it is the chat with the agent. See <a href="../../agent/studio-agent/">Studio's Agent</a>.</p>
+<p>It starts as wide as the centre. Drag its left edge to change that; it keeps its share as the window changes size. The button beside the model opens it over the centre. Close it with its <strong>×</strong> to leave a strip with its name, and click the strip to open it again.</p>
 <h2 id="stopping-things">Stopping things<a class="headerlink" href="#stopping-things" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Stop</strong> in the chat ends the agent's turn and its call, and leaves everything else running.</li>

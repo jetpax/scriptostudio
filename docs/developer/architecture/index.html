@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1936,7 +1908,7 @@
 <tbody>
 <tr>
 <td><code>pyDirect</code></td>
-<td>Firmware: C modules on MicroPython v1.29 and ESP-IDF 5.5.1</td>
+<td>Firmware: C modules on a MicroPython 1.30 preview and ESP-IDF v6.1.1</td>
 </tr>
 <tr>
 <td><code>botiq</code></td>
@@ -1962,12 +1934,12 @@
 </table>
 <h2 id="the-board">The board<a class="headerlink" href="#the-board" title="Permanent link">&para;</a></h2>
 <p>Every message lands in one dispatcher, <code>lib/sys/mcp.py</code>, whichever carrier brought it. See the <a href="../../reference/mcp-tools/">MCP tools reference</a> for the tools, carriers and tokens.</p>
-<p>All Python runs on one interpreter thread, and that shapes the rest. A blocking call holds up every client and ScriptO, so anything that must work while Python is blocked is in C (<code>mcplink</code>, <code>wsserver</code>, <code>httpserver</code>): token checks, breaking a call, the output rings and CAN capture. Tools, ScriptOs and policy are Python, so they update without a reflash.</p>
-<p><code>events.py</code> tells sockets holding a human token about every agent call and file write, and that's how Studio shows what an agent is doing. Its Stop button sends a control frame that C acts on at once.</p>
+<p>All Python runs on one interpreter thread, and that shapes the rest. A blocking call holds up every client and ScriptO, so anything that must work while Python is blocked is in C (<code>mcplink</code>, <code>httpserver</code>, <code>webrtc</code>, <code>mcpble</code>): token checks, breaking a call, the output rings and CAN capture. Tools, ScriptOs and policy are Python, so they update without a reflash.</p>
+<p><code>events.py</code> tells held connections with a human token about every agent call and file write, and that's how Studio shows what an agent is doing. Its Stop button sends a control frame that C acts on at once.</p>
 <h2 id="studio">Studio<a class="headerlink" href="#studio" title="Permanent link">&para;</a></h2>
-<p>Studio is a browser app with no server of its own, written in strict ES modules on choo and nanohtml and built with Vite. It holds its own socket to the board with the human token.</p>
+<p>Studio is a browser app with no server of its own, written in strict ES modules on Preact, htm and Preact signals, and built with Vite. In a browser paired with the board, it connects over WebRTC direct with the token the board gave it. A browser that isn't paired connects over <code>wss</code> with the access password's human token.</p>
 <h2 id="studios-agent">Studio's agent<a class="headerlink" href="#studios-agent" title="Permanent link">&para;</a></h2>
-<p>The agent is a tool loop in the page. It lists the board's tools, sends them to the model with the board's own instructions, runs each call on its own socket with the agent token, and repeats until the model stops calling tools.</p>
+<p>The agent is a tool loop in the page. It lists the board's tools, sends them to the model with the board's own instructions, runs each call on its own <code>wss</code> connection with the agent token, which comes from the board's access password, and repeats until the model stops calling tools.</p>
 <p><strong>The key is kept apart.</strong> Model calls go through an iframe on another origin, which holds the OpenRouter key, because Apps run in Studio's page and could read anything stored there. Studio can ask that frame for a reply, but can't read the key or choose where it's sent.</p>
 <p><strong>Everything is an event.</strong> Each request, reply, call, result, answer and note is appended to a log in IndexedDB, with one chat per board. One function applies an event both as it happens and when a reload replays it. A tab holds a Web Lock on a board's log, so two tabs can't interleave their events.</p>
 <p><strong>History only grows.</strong> On recent Claude models, each block of reasoning is bound to the system prompt, the tools and every message before it, so changing any of them makes later reasoning invalid. So:</p>
@@ -1981,6 +1953,7 @@
 <p><code>/lib/ext/registry.json</code> is the record of what's installed, and it's on the board so that any client gets the same answer. See <a href="../../scriptos/">ScriptOs</a>. Every way a ScriptO ends is recorded and shown on its row.</p>
 <h2 id="limits-to-design-around">Limits to design around<a class="headerlink" href="#limits-to-design-around" title="Permanent link">&para;</a></h2>
 <ul>
+<li>A board keeps one WebRTC direct connection, and the page that connects last takes it.</li>
 <li>A board holds three WebSockets, and nothing is evicted.</li>
 <li>Plain HTTP has no encryption or live progress.</li>
 <li>A board is reached on its own network. There's no remote path from Studio.</li>

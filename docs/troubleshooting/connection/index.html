@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1557,10 +1529,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cant-connect-to-the-board" class="md-nav__link">
+  <a href="#studio-cant-reach-the-board" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Can't connect to the board
+        Studio can't reach the board
       
     </span>
   </a>
@@ -1568,10 +1540,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#this-board-doesnt-accept-connections-from" class="md-nav__link">
+  <a href="#connecting-with-the-access-password" class="md-nav__link">
     <span class="md-ellipsis">
       
-        "This board doesn't accept connections from..."
+        Connecting with the access password
       
     </span>
   </a>
@@ -1590,10 +1562,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#forgot-the-password" class="md-nav__link">
+  <a href="#lost-the-password" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Forgot the password
+        Lost the password
       
     </span>
   </a>
@@ -1838,10 +1810,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cant-connect-to-the-board" class="md-nav__link">
+  <a href="#studio-cant-reach-the-board" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Can't connect to the board
+        Studio can't reach the board
       
     </span>
   </a>
@@ -1849,10 +1821,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#this-board-doesnt-accept-connections-from" class="md-nav__link">
+  <a href="#connecting-with-the-access-password" class="md-nav__link">
     <span class="md-ellipsis">
       
-        "This board doesn't accept connections from..."
+        Connecting with the access password
       
     </span>
   </a>
@@ -1871,10 +1843,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#forgot-the-password" class="md-nav__link">
+  <a href="#lost-the-password" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Forgot the password
+        Lost the password
       
     </span>
   </a>
@@ -1924,27 +1896,34 @@
 
 
 <h1 id="connection-issues">Connection Issues<a class="headerlink" href="#connection-issues" title="Permanent link">&para;</a></h1>
-<h2 id="cant-connect-to-the-board">Can't connect to the board<a class="headerlink" href="#cant-connect-to-the-board" title="Permanent link">&para;</a></h2>
+<h2 id="studio-cant-reach-the-board">Studio can't reach the board<a class="headerlink" href="#studio-cant-reach-the-board" title="Permanent link">&para;</a></h2>
 <p>Check these in order:</p>
 <ol>
-<li><strong>The address.</strong> It should look like <code>wss://botiq-6014.local/mcp</code>. Studio adds <code>/mcp</code> for you.</li>
-<li><strong>The network.</strong> The board and your computer need to be on the same network. If the <code>.local</code> name doesn't resolve, try the board's IP address.</li>
-<li><strong>The certificate.</strong> The board signs its own certificate, so your browser refuses it until you've accepted it once. Open <code>https://&lt;host&gt;/</code> in a tab, proceed past the warning, then try again. The connection dialog offers a link to this.</li>
-<li><strong>The password.</strong> It's the one you chose at setup.</li>
+<li><strong>The network.</strong> The board and this computer need to be on the same network.</li>
+<li><strong>Another page.</strong> A board keeps one direct connection, and the page that connects last takes it. If Studio is open in another tab or on another computer, close it there, then try again.</li>
+<li><strong>The board.</strong> After a restart, give it a few seconds to join Wi-Fi.</li>
+<li><strong>This browser.</strong> Only paired browsers connect without a password. See <a href="../../device-setup/provisioning/">Pairing and Security</a>.</li>
 </ol>
-<h2 id="this-board-doesnt-accept-connections-from">"This board doesn't accept connections from..."<a class="headerlink" href="#this-board-doesnt-accept-connections-from" title="Permanent link">&para;</a></h2>
-<p>The board only accepts WebSockets from Studio's own addresses. If you're running Studio from somewhere else, add that address to the board's <code>server.allowed_origins</code> setting.</p>
+<h2 id="connecting-with-the-access-password">Connecting with the access password<a class="headerlink" href="#connecting-with-the-access-password" title="Permanent link">&para;</a></h2>
+<p>A browser that isn't paired connects over <code>wss</code>, with the board's access password.</p>
+<ol>
+<li><strong>The address</strong> is the board's name on your network, such as <code>botiq-6014.local</code>. Studio adds <code>wss://</code> and <code>/mcp</code> for you.</li>
+<li><strong>The certificate.</strong> The board signs its own, so your browser refuses it until you've accepted it once. Open <code>https://&lt;name&gt;/</code> in a tab, proceed past the warning, then try again. The connection dialog offers a link to this.</li>
+<li><strong>The password</strong> is the one set under <strong>Agent access</strong>.</li>
+</ol>
 <h2 id="the-board-refuses-another-client">The board refuses another client<a class="headerlink" href="#the-board-refuses-another-client" title="Permanent link">&para;</a></h2>
-<p>A board holds three WebSockets. A fourth client is refused with a message saying why, and nobody is pushed off. Studio holds one, and a second once its agent has run, until you press Stop or start a New chat. Close another client on your computer, or use plain HTTP for it, which holds none between calls.</p>
-<h2 id="forgot-the-password">Forgot the password<a class="headerlink" href="#forgot-the-password" title="Permanent link">&para;</a></h2>
-<p>Connect the board by USB and open <strong>Settings &gt; Firmware</strong>. <strong>Re-provision</strong> gives the board new certificates and a new password, and keeps its WiFi settings. <strong>Change WiFi</strong> changes only the network. See <a href="../../device-setup/provisioning/">Provisioning</a>.</p>
+<p>A board holds three WebSockets. A fourth client is refused with a message saying why, and nobody is pushed off. Studio in a paired browser holds none, and its agent holds one once it has run, until you press <strong>Stop</strong> in the chat. Close another client on your computer, or use plain HTTP for it, which holds none between calls.</p>
+<h2 id="lost-the-password">Lost the password<a class="headerlink" href="#lost-the-password" title="Permanent link">&para;</a></h2>
+<p>Connect the board by USB and open <strong>Firmware</strong>. Under <strong>Over USB</strong>, <strong>Start its security afresh</strong> clears the access password, unpairs every browser, pairs this one and keeps the Wi-Fi. <strong>Change its Wi-Fi</strong> changes only the network. See <a href="../../device-setup/provisioning/">Pairing and Security</a>.</p>
 <h2 id="studios-agent">Studio's agent<a class="headerlink" href="#studios-agent" title="Permanent link">&para;</a></h2>
+<p><strong>It says the board has no access password yet.</strong> Open <strong>Agent access</strong>, click <strong>Let agents access…</strong> and choose one, then send again.</p>
+<p><strong>It says it couldn't open its own connection.</strong> Open the board's address in this browser and accept its certificate, then send again. The button beside the message opens it.</p>
 <p><strong>It says it needs a key.</strong> Click <strong>Add an API key</strong> under the message box.</p>
 <p><strong>"Your OpenRouter account is out of credits."</strong> Add credit at OpenRouter, or pick a free model.</p>
 <p><strong>A free model stops with a rate limit.</strong> Free models have daily limits. Wait, or choose another model.</p>
 <p><strong>"Connect a board, and an agent can get to work on it."</strong> Studio needs a board connected before the agent can start. A saved chat still shows while you're disconnected.</p>
 <h2 id="an-outside-agent">An outside agent<a class="headerlink" href="#an-outside-agent" title="Permanent link">&para;</a></h2>
-<p><strong>It can't reach the board.</strong> Check that the address and token match <strong>Settings &gt; Agent</strong>. They change if you change the board's password.</p>
+<p><strong>It can't reach the board.</strong> Check that the address and token match <strong>Agent access</strong>. They change if you change the access password.</p>
 <p><strong>A tool is missing or "Unknown tool".</strong> A session can keep the tool list it started with. Start a new session.</p>
 <p><strong>It connected to the wrong board.</strong> Each <code>claude mcp add</code> line names one board. See what's configured with <code>claude mcp list</code>.</p>
 

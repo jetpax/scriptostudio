@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://scriptostudio.com/docs/apps/">
       
       
-        <link rel="prev" href="../scriptos/ui-plugin-hello-world/">
+        <link rel="prev" href="../scriptos/vm-sharing/">
       
       
         <link rel="next" href="available-apps/">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -881,10 +853,54 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installing-an-app" class="md-nav__link">
     <span class="md-ellipsis">
       
         Installing an App
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-an-apps-panels-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where an App's panels are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-an-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing an App
       
     </span>
   </a>
@@ -1137,7 +1153,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1165,7 +1181,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1827,10 +1843,54 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installing-an-app" class="md-nav__link">
     <span class="md-ellipsis">
       
         Installing an App
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-an-apps-panels-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where an App's panels are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-an-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing an App
       
     </span>
   </a>
@@ -1880,7 +1940,7 @@
 
 
 <h1 id="apps">Apps<a class="headerlink" href="#apps" title="Permanent link">&para;</a></h1>
-<p>An App is a <a href="../scriptos/">ScriptO</a> with a browser side. The board half is MicroPython in <code>/lib/ext/&lt;folder&gt;/</code>, like any ScriptO. The browser half is JavaScript that adds panels to Studio's menu, under Apps, so you can configure the board and watch what it's doing.</p>
+<p>An App adds panels to Studio for something on the board: a reader, a coffee machine, an agent. It has two sides. Its browser side is JavaScript that draws the panels. Its board side is MicroPython in <code>/lib/ext/&lt;folder&gt;/</code>, the same as a <a href="../scriptos/">ScriptO</a>: code that runs on its own, tools for agents, or both.</p>
 <h2 id="apps-and-scriptos">Apps and ScriptOs<a class="headerlink" href="#apps-and-scriptos" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1898,40 +1958,62 @@
 </tr>
 <tr>
 <td>Made by</td>
-<td>An agent, with <code>scripto_create</code></td>
+<td>An agent, with <code>scripto_create</code>, or you</td>
 <td>A developer, published to ScriptoHub</td>
 </tr>
 <tr>
 <td>Where you see it</td>
-<td>In the sidebar's list of ScriptOs</td>
-<td>As panels under Apps in the menu</td>
+<td>At the top of <strong>Files</strong> in the sidebar</td>
+<td>As panels in the sidebar</td>
 </tr>
 <tr>
-<td>Installed from</td>
-<td>Nothing to install: it's on the board</td>
-<td>ScriptoHub, from Studio</td>
+<td>Where it comes from</td>
+<td>The board, or <strong>Browse</strong> › <strong>ScriptOs</strong></td>
+<td><strong>Browse</strong> › <strong>Apps</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Both live on the board. The panels only exist while Studio is open. If the App has a <code>main.py</code> or tools for agents, those keep working with no browser connected.</p>
+<p>Both live on the board. The panels exist only while Studio is open. An App's own work and its tools for agents keep going with no browser connected.</p>
+<h2 id="browse">Browse<a class="headerlink" href="#browse" title="Permanent link">&para;</a></h2>
+<p><strong>Browse</strong> sits at the foot of the sidebar's list. If the sidebar shows files, click the <strong>Home</strong> button at its top first. Choose <strong>Apps</strong> at the top of the page. The line beside it names the connected board, its botIQ version and what it has.</p>
+<p>The Apps are in groups:</p>
+<ul>
+<li><strong>In this browser</strong>: the Apps installed here.</li>
+<li><strong>On ScriptoHub</strong>: the Apps you can install.</li>
+<li><strong>Written for an earlier Studio</strong>: Apps this Studio can't run. Their cards say <strong>Not yet for Studio 2</strong> and have no buttons.</li>
+</ul>
+<p>Type in <strong>Search</strong> to narrow the list by name and description. On a phone there is no Search box. <a href="available-apps/">Available Apps</a> lists what's there now.</p>
 <h2 id="installing-an-app">Installing an App<a class="headerlink" href="#installing-an-app" title="Permanent link">&para;</a></h2>
-<p>Click the <strong>+</strong> beside <strong>Apps</strong> in the menu. The library lists what's available and what's installed, with Update and Uninstall for installed ones. You can also click <strong>Browse apps</strong> on Home to look through ScriptoHub at <a href="https://scriptohub.ai/extensions">scriptohub.ai/extensions</a>.</p>
-<p>Studio keeps the downloaded bundle in your browser's IndexedDB. When the App has an <code>onInstall</code> hook, Studio runs it with the board connected, and the hook writes the App's device files. The board records the install in <code>/lib/ext/registry.json</code>, so any browser or agent connecting later sees the same list.</p>
-<p>If you install while no board is connected, Studio saves the bundle and finishes the device install when you connect and open the App.</p>
-<p>Uninstalling removes the App's code from the board. Its data stays.</p>
+<p>Click <strong>Install</strong> on its card. A dialog shows each step as it happens.</p>
+<ol>
+<li>Studio checks the App against the connected board: the botIQ version it needs, and what the board must have. If the board lacks something the App needs, the install stops with <strong>This board can't run it.</strong> If it lacks something the App only uses for part of its work, the dialog says what won't work, and the install goes on.</li>
+<li>Studio fetches the App from ScriptoHub and keeps it in this browser, so its panels are there on your next visit.</li>
+<li>If the App has a board side and a board is connected, Studio puts it on the board. It checks there's room first, so a board is never left with half an App. It writes the files, records the App in <code>/lib/ext/registry.json</code> on the board, and starts the App's own work. An App that asks to run at startup is set to.</li>
+</ol>
+<p>Studio also leaves a copy of the App's browser side on the board: on its SD card if it has one, else in the App's folder. A browser that connects to the board later loads the App from there, so you install it once per board, not once per browser.</p>
+<p>With no board connected, the App goes in this browser only. When you connect a board, the App's card says <strong>In this browser, not on this board</strong>. Click <strong>Install on this board</strong>.</p>
+<p>If the board has an App this browser can't get from it, Browse says so at the top. Click <strong>Get it</strong>.</p>
+<h2 id="where-an-apps-panels-are">Where an App's panels are<a class="headerlink" href="#where-an-apps-panels-are" title="Permanent link">&para;</a></h2>
+<p>An App with one panel is listed under <strong>Apps</strong> in the sidebar. An App with several has a heading of its own, with its panels beneath it.</p>
+<p>An App with a board side is listed only while a board that has it is connected. With no board, or a board without it, its panels have nothing to talk to.</p>
+<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
+<p>As Studio starts, it replaces each App in this browser that ScriptoHub has a newer version of. A version published while Studio is open shows once Studio fetches the list again: when it is reloaded, or when you click <strong>Check again</strong> in <strong>Software update</strong>. The App's card then shows it, as in <strong>1.5.27 is ready</strong>, with an <strong>Update</strong> button.</p>
+<p>The board keeps its own version until you update it. When the board's is older than this browser's, the card says so, as in <strong>This board has 1.5.26</strong>. Click <strong>Update the board</strong>.</p>
+<h2 id="removing-an-app">Removing an App<a class="headerlink" href="#removing-an-app" title="Permanent link">&para;</a></h2>
+<p>Click <strong>Remove</strong> on its card. A card offering <strong>Update the board</strong> has no Remove: update the board first. If the App is on the board too, choose <strong>From this browser only</strong> or <strong>From both</strong>. Removing it from the board takes away its folder in <code>/lib/ext/</code> and its record there. Its data elsewhere on the board stays.</p>
 <h2 id="what-an-app-can-add">What an App can add<a class="headerlink" href="#what-an-app-can-add" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Panels in the menu, drawn by a JavaScript class.</li>
-<li>MicroPython libraries, in <code>/lib/ext/&lt;folder&gt;/</code>.</li>
-<li>A <code>main.py</code> with <code>async def run()</code> that runs on the board, and can start at every boot.</li>
-<li>Tools for agents, as files in <code>tools/</code>. They appear as <code>&lt;app&gt;_&lt;tool&gt;</code>.</li>
+<li>Panels in the sidebar, drawn from Studio's own parts.</li>
+<li>MicroPython modules in <code>/lib/ext/&lt;folder&gt;/</code>.</li>
+<li>A <code>main.py</code> with <code>async def run()</code>, which runs on the board and can start at every boot.</li>
+<li>Tools for agents, as files in <code>tools/</code>. An agent sees them as <code>&lt;app&gt;_&lt;tool&gt;</code>.</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
+<li><a href="available-apps/">Available Apps</a></li>
 <li><a href="writing-apps/">Writing Apps</a></li>
 <li><a href="app-api/">App API</a></li>
 <li><a href="device-libraries/">Device libraries</a></li>
-<li><a href="available-apps/">Available Apps</a></li>
 <li><a href="versioning/">Versioning</a></li>
 </ul>
 

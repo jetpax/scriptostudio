@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -954,10 +926,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#constructor-arguments" class="md-nav__link">
+  <a href="#the-view-library" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Constructor arguments
+        The view library
       
     </span>
   </a>
@@ -965,66 +937,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#device-api" class="md-nav__link">
+  <a href="#panel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device API
+        Panel
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Device API">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-kit-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The kit: ui
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The kit: ui">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#executecode" class="md-nav__link">
+  <a href="#icons" class="md-nav__link">
     <span class="md-ellipsis">
       
-        execute(code)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#savefilepath-content" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        saveFile(path, content)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mkdirpath" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        mkdir(path)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#subscribetype-handler-and-unsubscribetype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        subscribe(type, handler) and unsubscribe(type)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#opencanstream-ack-onframes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openCanStream({ ack, onFrames })
+        Icons
       
     </span>
   </a>
@@ -1037,22 +976,132 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#state-object" class="md-nav__link">
+  <a href="#toasttext-kind" class="md-nav__link">
     <span class="md-ellipsis">
       
-        State Object
+        toast(text, kind)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="State Object">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showpanelid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        show(panelId)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        asked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-and-setlanguagecode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        language and setLanguage(code)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        device
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="device">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#state-properties" class="md-nav__link">
+  <a href="#callname-args-timeoutms" class="md-nav__link">
     <span class="md-ellipsis">
       
-        State properties
+        call(name, args, timeoutMs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exec(code)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listenname-ondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        listen(name, onData)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#savefilepath-data-onprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        saveFile(path, data, onProgress)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loadfilepath-onprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        loadFile(path, onProgress)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hasid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        has(id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#putonboardonprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        putOnBoard(onProgress)
       
     </span>
   </a>
@@ -1065,10 +1114,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#emit-function" class="md-nav__link">
+  <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Emit Function
+        agent
       
     </span>
   </a>
@@ -1076,88 +1125,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#html-template" class="md-nav__link">
+  <a href="#styles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        HTML Template
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="HTML Template">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#event-handlers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Event Handlers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#conditionals" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Conditionals
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#lifecycle-hooks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lifecycle Hooks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Lifecycle Hooks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#oninstall" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        onInstall()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#getmenuitems" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        getMenuItems()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#css-classes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CSS Classes
+        Styles
       
     </span>
   </a>
@@ -1304,7 +1275,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1332,7 +1303,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1983,10 +1954,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#constructor-arguments" class="md-nav__link">
+  <a href="#the-view-library" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Constructor arguments
+        The view library
       
     </span>
   </a>
@@ -1994,66 +1965,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#device-api" class="md-nav__link">
+  <a href="#panel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device API
+        Panel
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Device API">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-kit-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The kit: ui
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The kit: ui">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#executecode" class="md-nav__link">
+  <a href="#icons" class="md-nav__link">
     <span class="md-ellipsis">
       
-        execute(code)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#savefilepath-content" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        saveFile(path, content)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mkdirpath" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        mkdir(path)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#subscribetype-handler-and-unsubscribetype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        subscribe(type, handler) and unsubscribe(type)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#opencanstream-ack-onframes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openCanStream({ ack, onFrames })
+        Icons
       
     </span>
   </a>
@@ -2066,22 +2004,132 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#state-object" class="md-nav__link">
+  <a href="#toasttext-kind" class="md-nav__link">
     <span class="md-ellipsis">
       
-        State Object
+        toast(text, kind)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="State Object">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showpanelid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        show(panelId)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        asked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-and-setlanguagecode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        language and setLanguage(code)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        device
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="device">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#state-properties" class="md-nav__link">
+  <a href="#callname-args-timeoutms" class="md-nav__link">
     <span class="md-ellipsis">
       
-        State properties
+        call(name, args, timeoutMs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exec(code)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listenname-ondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        listen(name, onData)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#savefilepath-data-onprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        saveFile(path, data, onProgress)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loadfilepath-onprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        loadFile(path, onProgress)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hasid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        has(id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#putonboardonprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        putOnBoard(onProgress)
       
     </span>
   </a>
@@ -2094,10 +2142,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#emit-function" class="md-nav__link">
+  <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Emit Function
+        agent
       
     </span>
   </a>
@@ -2105,88 +2153,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#html-template" class="md-nav__link">
+  <a href="#styles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        HTML Template
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="HTML Template">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#event-handlers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Event Handlers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#conditionals" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Conditionals
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#lifecycle-hooks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lifecycle Hooks
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Lifecycle Hooks">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#oninstall" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        onInstall()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#getmenuitems" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        getMenuItems()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#css-classes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CSS Classes
+        Styles
       
     </span>
   </a>
@@ -2214,178 +2184,289 @@
 
 
 <h1 id="app-api">App API<a class="headerlink" href="#app-api" title="Permanent link">&para;</a></h1>
-<p>What the browser side of an App can use.</p>
-<h2 id="constructor-arguments">Constructor arguments<a class="headerlink" href="#constructor-arguments" title="Permanent link">&para;</a></h2>
-<p>Your App's class receives four arguments:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">constructor</span><span class="p">(</span><span class="nx">deviceAPI</span><span class="p">,</span><span class="w"> </span><span class="nx">emit</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">html</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">deviceAPI</span><span class="w">  </span><span class="c1">// Device communication</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">emit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">emit</span><span class="w">         </span><span class="c1">// Event emitter</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="w">       </span><span class="c1">// Shared state</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">html</span><span class="w">         </span><span class="c1">// Template renderer</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+<p><code>App(studio)</code> gets one object, <code>studio</code>. This page lists everything on it. <a href="../writing-apps/">Writing Apps</a> shows it in use.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">(</span><span class="nx">studio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">html</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="p">,</span><span class="w"> </span><span class="nx">device</span><span class="p">,</span><span class="w"> </span><span class="nx">ui</span><span class="p">,</span><span class="w"> </span><span class="nx">Panel</span><span class="p">,</span><span class="w"> </span><span class="nx">toast</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">studio</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="c1">// …</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
 </code></pre></div>
-<h2 id="device-api">Device API<a class="headerlink" href="#device-api" title="Permanent link">&para;</a></h2>
-<p>The <code>deviceAPI</code> object provides device communication:</p>
-<h3 id="executecode">execute(code)<a class="headerlink" href="#executecode" title="Permanent link">&para;</a></h3>
-<p>Execute Python code on the device. Returns output as a string.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">'print(1 + 1)'</span><span class="p">)</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">// result = "2"</span>
-</code></pre></div>
-<h3 id="savefilepath-content">saveFile(path, content)<a class="headerlink" href="#savefilepath-content" title="Permanent link">&para;</a></h3>
-<p>Write a file to the device filesystem.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">saveFile</span><span class="p">(</span><span class="s1">'/lib/my_module.py'</span><span class="p">,</span><span class="w"> </span><span class="s1">'print("hello")'</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="mkdirpath">mkdir(path)<a class="headerlink" href="#mkdirpath" title="Permanent link">&para;</a></h3>
-<p>Create a directory. Succeeds silently if directory exists.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">mkdir</span><span class="p">(</span><span class="s1">'/lib/ext/my_app'</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="subscribetype-handler-and-unsubscribetype">subscribe(type, handler) and unsubscribe(type)<a class="headerlink" href="#subscribetype-handler-and-unsubscribetype" title="Permanent link">&para;</a></h3>
-<p>Listen for an event the board sends. <code>type</code> is a key in the event, and <code>handler</code> gets that key's value. There is one handler per type, so subscribing again replaces it.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="s1">'my_event'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">value</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">myApp</span><span class="p">.</span><span class="nx">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">value</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s1">'render'</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">})</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1">// later</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">(</span><span class="s1">'my_event'</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="opencanstream-ack-onframes">openCanStream({ ack, onFrames })<a class="headerlink" href="#opencanstream-ack-onframes" title="Permanent link">&para;</a></h3>
-<p>Receive every frame the CAN bus gets. <code>onFrames(payload, lost)</code> is called with whole 20-byte records, laid out as <code>lib/sys/streams.py</code> on the board says, and with how many frames were lost just before them. It returns a promise of <code>{ status(), close() }</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">openCanStream</span><span class="p">({</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nx">onFrames</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">payload</span><span class="p">,</span><span class="w"> </span><span class="nx">lost</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">handleFrames</span><span class="p">(</span><span class="nx">payload</span><span class="p">,</span><span class="w"> </span><span class="nx">lost</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">})</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1">// later</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">await</span><span class="w"> </span><span class="nx">stream</span><span class="p">.</span><span class="nx">close</span><span class="p">()</span>
-</code></pre></div>
-<h2 id="state-object">State Object<a class="headerlink" href="#state-object" title="Permanent link">&para;</a></h2>
-<p>The <code>state</code> object is shared by all Apps and Studio:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// Read connection status</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">isConnected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="c1">// Device is connected</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">}</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1">// Store your App's data</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">myApp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">myApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">config</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">}</span>
-</code></pre></div>
-<h3 id="state-properties">State properties<a class="headerlink" href="#state-properties" title="Permanent link">&para;</a></h3>
+<h2 id="the-view-library">The view library<a class="headerlink" href="#the-view-library" title="Permanent link">&para;</a></h2>
+<p>Studio is built with Preact, htm and Preact's signals. An App draws with the same ones.</p>
 <table>
 <thead>
 <tr>
-<th>Property</th>
-<th>Type</th>
-<th>Description</th>
+<th>Name</th>
+<th>What it is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>isConnected</code></td>
-<td>boolean</td>
-<td>A board is connected</td>
+<td><code>html</code></td>
+<td>Tagged templates for Preact: <code>html`&lt;${ui.Card} title="Live"&gt;…&lt;//&gt;`</code></td>
+</tr>
+<tr>
+<td><code>cx(...names)</code></td>
+<td>Class names joined with spaces, the empty ones left out.</td>
+</tr>
+<tr>
+<td><code>signal(value)</code></td>
+<td>State. A component that reads its <code>.value</code> draws again when it changes.</td>
+</tr>
+<tr>
+<td><code>computed(fn)</code></td>
+<td>A signal worked out from others.</td>
+</tr>
+<tr>
+<td><code>effect(fn)</code></td>
+<td>Runs <code>fn</code> now, and again whenever a signal it read changes. Returns a function that stops it. Studio stops it too when the App is replaced or removed.</td>
+</tr>
+<tr>
+<td><code>batch(fn)</code></td>
+<td>Several signal changes, counted as one.</td>
+</tr>
+<tr>
+<td><code>useState</code>, <code>useEffect</code>, <code>useRef</code></td>
+<td>Preact's hooks, for use inside a panel's component.</td>
+</tr>
+<tr>
+<td><code>useSignal(value)</code></td>
+<td>A signal that belongs to one component.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="emit-function">Emit Function<a class="headerlink" href="#emit-function" title="Permanent link">&para;</a></h2>
-<p>Trigger events in the application:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// Re-render the current panel</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">this</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s1">'render'</span><span class="p">)</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1">// Refresh the file listing</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">this</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s1">'refresh-files'</span><span class="p">)</span>
+<p>In <code>html</code>, close a void tag (<code>&lt;input /&gt;</code>), and write entities as the characters themselves, since htm doesn't decode them. Preact doesn't add <code>px</code> to a number in a style: write <code>`${n}px`</code>.</p>
+<h2 id="panel">Panel<a class="headerlink" href="#panel" title="Permanent link">&para;</a></h2>
+<p>Each panel draws itself inside <code>Panel</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">html</span><span class="sb">`&lt;</span><span class="si">${</span><span class="nx">Panel</span><span class="si">}</span><span class="sb"> title="Profiles" tools=</span><span class="si">${</span><span class="nx">html</span><span class="sb">`&lt;</span><span class="si">${</span><span class="nx">ui</span><span class="p">.</span><span class="nx">Button</span><span class="si">}</span><span class="sb"> onClick=</span><span class="si">${</span><span class="nx">add</span><span class="si">}</span><span class="sb">&gt;Add&lt;//&gt;`</span><span class="si">}</span><span class="sb">&gt;…&lt;//&gt;`</span>
 </code></pre></div>
-<h2 id="html-template">HTML Template<a class="headerlink" href="#html-template" title="Permanent link">&para;</a></h2>
-<p>The <code>html</code> function is a tagged template literal for rendering:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">renderMyPanel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'A'</span><span class="p">,</span><span class="w"> </span><span class="s1">'B'</span><span class="p">,</span><span class="w"> </span><span class="s1">'C'</span><span class="p">]</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="sb">`</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="sb">    &lt;div class="system-panel"&gt;</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="sb">      &lt;div class="panel-header"&gt;</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="sb">        &lt;h2&gt;My Panel&lt;/h2&gt;</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sb">      &lt;/div&gt;</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="sb">      &lt;ul&gt;</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="sb">        </span><span class="si">${</span><span class="nx">items</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">item</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="sb">`&lt;li&gt;</span><span class="si">${</span><span class="nx">item</span><span class="si">}</span><span class="sb">&lt;/li&gt;`</span><span class="p">)</span><span class="si">}</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="sb">      &lt;/ul&gt;</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="sb">    &lt;/div&gt;</span>
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="sb">  `</span>
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="p">}</span>
-</code></pre></div>
-<h3 id="event-handlers">Event Handlers<a class="headerlink" href="#event-handlers" title="Permanent link">&para;</a></h3>
-<p>Use <code>onclick</code>, <code>onchange</code>, etc. with arrow functions:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="sb">`</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="sb">  &lt;button onclick=</span><span class="si">${</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">handleClick</span><span class="p">()</span><span class="si">}</span><span class="sb">&gt;</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="sb">    Click Me</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="sb">  &lt;/button&gt;</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="sb">  &lt;input </span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="sb">    type="text" </span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="sb">    value=</span><span class="si">${</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">myApp</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="sb">    oninput=</span><span class="si">${</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">handleInput</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">)</span><span class="si">}</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="sb">  /&gt;</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="sb">`</span>
-</code></pre></div>
-<h3 id="conditionals">Conditionals<a class="headerlink" href="#conditionals" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="sb">`</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="sb">  </span><span class="si">${</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">isConnected</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="o">?</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="sb">`&lt;p&gt;Connected!&lt;/p&gt;`</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">html</span><span class="sb">`&lt;p&gt;Not connected&lt;/p&gt;`</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="si">}</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="sb">`</span>
-</code></pre></div>
-<h2 id="lifecycle-hooks">Lifecycle Hooks<a class="headerlink" href="#lifecycle-hooks" title="Permanent link">&para;</a></h2>
-<h3 id="oninstall">onInstall()<a class="headerlink" href="#oninstall" title="Permanent link">&para;</a></h3>
-<p>Called when the user installs the App with a board connected:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">onInstall</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="c1">// this.deviceFiles is injected by the loader</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">deviceFiles</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">device</span><span class="p">.</span><span class="nx">saveFile</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="p">)</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="w">  </span><span class="c1">// Return false to indicate failure</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">}</span>
-</code></pre></div>
-<h3 id="getmenuitems">getMenuItems()<a class="headerlink" href="#getmenuitems" title="Permanent link">&para;</a></h3>
-<p>Optional. Return dynamic menu items:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">getMenuItems</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'main'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Main'</span><span class="w"> </span><span class="p">}]</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="c1">// Add items based on state</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">devices</span><span class="o">?</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">devices</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">d</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">      </span><span class="nx">items</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="sb">`device-</span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="p">})</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="p">})</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">items</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">}</span>
-</code></pre></div>
-<h2 id="css-classes">CSS Classes<a class="headerlink" href="#css-classes" title="Permanent link">&para;</a></h2>
-<p>Use these system classes for consistent styling:</p>
 <table>
 <thead>
 <tr>
-<th>Class</th>
-<th>Description</th>
+<th>Prop</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>.system-panel</code></td>
-<td>Standard panel container</td>
+<td><code>title</code></td>
+<td>The title in its head.</td>
 </tr>
 <tr>
-<td><code>.panel-header</code></td>
-<td>Panel header with h2 and actions</td>
+<td><code>tools</code></td>
+<td>Buttons on the right of its head. A phone has no room for them, so put what they do in the body too.</td>
 </tr>
 <tr>
-<td><code>.panel-message</code></td>
-<td>Centered message text</td>
+<td><code>state</code></td>
+<td>A chip that stays at every width, such as a machine's state.</td>
+</tr>
+<tr>
+<td><code>flush</code></td>
+<td>No padding round the body, for an editor or a chart that fills it.</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>More class names for the panel.</td>
 </tr>
 </tbody>
 </table>
-<p>Define your App's styles in <code>extension.json</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">"styles"</span><span class="p">:</span><span class="w"> </span><span class="s2">".my-btn { background: var(--scheme-primary); }"</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">}</span>
+<h2 id="the-kit-ui">The kit: <code>ui</code><a class="headerlink" href="#the-kit-ui" title="Permanent link">&para;</a></h2>
+<p>The parts Studio is built from. Each takes <code>class</code>, except <code>Row</code>, <code>Stat</code>, <code>Facts</code>, <code>Dot</code>, <code>Legend</code> and <code>Menu</code>. <code>Button</code>, <code>TextInput</code>, <code>NumberInput</code>, <code>Select</code>, <code>Card</code> and <code>Chip</code> pass any other props on to their element, such as <code>onClick</code> and <code>disabled</code> on a <code>Button</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Props</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Button</code></td>
+<td><code>variant</code>: <code>'default'</code>, <code>'primary'</code>, <code>'outline'</code>, <code>'quiet'</code> or <code>'danger'</code>. <code>size</code>: <code>'m'</code> or <code>'l'</code>.</td>
+</tr>
+<tr>
+<td><code>Icon</code></td>
+<td><code>name</code>, <code>size</code> (18 unless you say), <code>svg</code>: an SVG's text, in place of a named icon.</td>
+</tr>
+<tr>
+<td><code>Segmented</code></td>
+<td>One choice of a few, all shown. <code>options</code>: <code>[{ value, label, disabled }]</code>, <code>value</code>, <code>onChange(value)</code>, <code>tone</code>: <code>'plain'</code> or <code>'accent'</code>, <code>label</code>.</td>
+</tr>
+<tr>
+<td><code>Toggle</code></td>
+<td>On or off. <code>checked</code>, <code>onChange(on)</code>, <code>label</code>, <code>disabled</code>.</td>
+</tr>
+<tr>
+<td><code>Field</code></td>
+<td>A labelled control. <code>label</code>, <code>hint</code>, <code>error</code>. Its child is a function of the control's id: <code>${id =&gt; html`&lt;${ui.TextInput} id=${id} /&gt;`}</code>.</td>
+</tr>
+<tr>
+<td><code>TextInput</code></td>
+<td><code>value</code>, <code>onInput(text)</code>.</td>
+</tr>
+<tr>
+<td><code>NumberInput</code></td>
+<td><code>value</code>, <code>onInput(text)</code>, <code>unit</code>. The value stays text until you read it as a number.</td>
+</tr>
+<tr>
+<td><code>Select</code></td>
+<td><code>value</code>, <code>onChange(value)</code>, <code>options</code>: <code>[{ value, label }]</code>.</td>
+</tr>
+<tr>
+<td><code>Card</code></td>
+<td>Groups related things. <code>title</code>, <code>actions</code>.</td>
+</tr>
+<tr>
+<td><code>Row</code></td>
+<td>One line in a card. <code>title</code>, <code>detail</code>, and its control as its child.</td>
+</tr>
+<tr>
+<td><code>Stat</code></td>
+<td>A reading. <code>label</code>, <code>value</code>, <code>unit</code>.</td>
+</tr>
+<tr>
+<td><code>Facts</code></td>
+<td>Names and values, aligned. <code>items</code>: <code>[[name, value]]</code>.</td>
+</tr>
+<tr>
+<td><code>Chip</code></td>
+<td>A small label. <code>tone</code> gives it a state light.</td>
+</tr>
+<tr>
+<td><code>Dot</code></td>
+<td>A state light. <code>tone</code>: <code>'ok'</code>, <code>'warn'</code>, <code>'danger'</code>, <code>'accent'</code> or <code>'idle'</code>. <code>pulse</code>.</td>
+</tr>
+<tr>
+<td><code>Tabs</code></td>
+<td><code>tabs</code>: <code>[{ value, label }]</code>, <code>value</code>, <code>onChange(value)</code>.</td>
+</tr>
+<tr>
+<td><code>Dialog</code></td>
+<td>A question or short form. <code>open</code>, <code>onClose</code>, <code>title</code>, <code>actions</code> (the one that goes ahead last), <code>firm</code>: a click beside it doesn't close it.</td>
+</tr>
+<tr>
+<td><code>Sheet</code></td>
+<td>A panel that rises from the foot of the screen. <code>open</code>, <code>onClose</code>, <code>label</code>.</td>
+</tr>
+<tr>
+<td><code>Drawer</code></td>
+<td>A panel that slides in. <code>side</code>: <code>'left'</code> or <code>'right'</code>, <code>open</code>, <code>onClose</code>, <code>label</code>.</td>
+</tr>
+<tr>
+<td><code>ChartFrame</code></td>
+<td>A card for a chart. <code>title</code>, <code>legend</code>, <code>actions</code>. Its plot area fills what's left.</td>
+</tr>
+<tr>
+<td><code>Legend</code></td>
+<td><code>items</code>: <code>[{ label, color, dashed }]</code>.</td>
+</tr>
+<tr>
+<td><code>Split</code></td>
+<td>Two panes with a divider that drags. <code>dir</code>: <code>'row'</code> or <code>'column'</code>, <code>id</code> (what its size is kept under), <code>size</code>, <code>min</code>, <code>max</code>, <code>open</code>.</td>
+</tr>
+<tr>
+<td><code>Menu</code></td>
+<td>A menu at a point, as a right-click gives. <code>at</code>: <code>{ x, y }</code>, <code>items</code>: <code>[{ icon, label, hint, tone, disabled, onPick }]</code>, with <code>'-'</code> for a dividing line and <code>tone: 'danger'</code> for a red item, <code>onClose</code>.</td>
+</tr>
+<tr>
+<td><code>toast</code></td>
+<td>The same as <code>studio.toast</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="icons">Icons<a class="headerlink" href="#icons" title="Permanent link">&para;</a></h3>
+<p><code>Icon</code>, an App's <code>icon</code> and a menu entry's <code>icon</code> take one of these names:</p>
+<p><code>activity</code>, <code>adjustments-alt</code>, <code>alert-triangle</code>, <code>apps</code>, <code>arrow-back-up</code>, <code>arrow-down</code>, <code>arrow-left</code>, <code>arrow-right</code>, <code>bluetooth</code>, <code>board</code>, <code>bolt</code>, <code>book</code>, <code>bug</code>, <code>bulb</code>, <code>car</code>, <code>car-crash</code>, <code>cell</code>, <code>chart-line</code>, <code>check</code>, <code>chevron-down</code>, <code>chevron-right</code>, <code>chevron-up</code>, <code>circle</code>, <code>clipboard</code>, <code>clock-cog</code>, <code>cloud-network</code>, <code>code</code>, <code>continue</code>, <code>copy</code>, <code>cpu</code>, <code>cup</code>, <code>cursor-text</code>, <code>dashboard</code>, <code>device-desktop</code>, <code>device-floppy</code>, <code>device-sd-card</code>, <code>dots</code>, <code>download</code>, <code>edit</code>, <code>external-link</code>, <code>file</code>, <code>file-download</code>, <code>file-plus</code>, <code>file-text</code>, <code>file-upload</code>, <code>filter</code>, <code>folder</code>, <code>folder-open</code>, <code>folder-plus</code>, <code>gps</code>, <code>hand-click</code>, <code>hash</code>, <code>home</code>, <code>info-circle</code>, <code>key</code>, <code>language</code>, <code>layout-bottombar-collapse</code>, <code>layout-navbar-collapse</code>, <code>layout-sidebar-left-collapse</code>, <code>link</code>, <code>list</code>, <code>lock</code>, <code>maximize</code>, <code>menu</code>, <code>message</code>, <code>message-2</code>, <code>minimize</code>, <code>moon</code>, <code>network</code>, <code>packages</code>, <code>pen</code>, <code>phone</code>, <code>pin</code>, <code>player-play</code>, <code>player-skip-forward</code>, <code>player-stop</code>, <code>player-track-next</code>, <code>plug-connected</code>, <code>plus</code>, <code>refresh</code>, <code>refresh-alert</code>, <code>reset</code>, <code>robot</code>, <code>robot-face</code>, <code>run</code>, <code>save</code>, <code>scale</code>, <code>script</code>, <code>settings</code>, <code>shield-chevron</code>, <code>sidebar-right</code>, <code>signal-4g</code>, <code>sliders</code>, <code>square</code>, <code>step</code>, <code>step-in</code>, <code>step-into</code>, <code>step-out</code>, <code>stop</code>, <code>terminal</code>, <code>topology-bus</code>, <code>trash</code>, <code>unlink</code>, <code>upload</code>, <code>usb</code>, <code>wifi</code>, <code>x</code>.</p>
+<p>For any other icon, give its SVG: <code>iconSvg</code> in <code>__EXTENSION_META__</code>, or <code>svg</code> on <code>Icon</code>.</p>
+<h2 id="toasttext-kind">toast(text, kind)<a class="headerlink" href="#toasttext-kind" title="Permanent link">&para;</a></h2>
+<p>Says something briefly at the foot of the screen. <code>kind</code> is <code>'ok'</code>, or <code>'error'</code>, which stays longer.</p>
+<h2 id="showpanelid">show(panelId)<a class="headerlink" href="#showpanelid" title="Permanent link">&para;</a></h2>
+<p>Shows another of this App's panels.</p>
+<h2 id="asked">asked<a class="headerlink" href="#asked" title="Permanent link">&para;</a></h2>
+<p>For an appliance's store page. When the page was opened to get an App, as in <code>?get=&lt;slug&gt;</code> from the store's <strong>Get it</strong>, <code>asked</code> is a signal holding that ScriptoHub slug; otherwise it holds <code>null</code>. Studio opens the panel the appliance's record names as <code>app.gets</code>. The App offers the asked-for thing there, and sets <code>asked</code> to <code>null</code> once it's done with it.</p>
+<h2 id="language-and-setlanguagecode">language and setLanguage(code)<a class="headerlink" href="#language-and-setlanguagecode" title="Permanent link">&para;</a></h2>
+<p><code>language</code> is a signal: the code of the language Studio's words are in, such as <code>'en'</code>. <code>setLanguage(code)</code> fetches Studio's words in that language and switches to it. It settles <code>true</code>, or <code>false</code> if Studio has none in that language. An App for a device that has a language of its own sets Studio's to match.</p>
+<h2 id="device">device<a class="headerlink" href="#device" title="Permanent link">&para;</a></h2>
+<p>The connected board.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connected</code></td>
+<td>Whether a board is connected.</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td><code>'off'</code>, <code>'connecting'</code>, <code>'on'</code> or <code>'reconnecting'</code>.</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>What the board's <code>device_info</code> tool says: its board, chip, identity, capabilities, firmware and platform.</td>
+</tr>
+<tr>
+<td><code>scriptos</code></td>
+<td>What its <code>scriptos_list</code> tool says: a row for each ScriptO and each App's board side, with <code>id</code>, <code>version</code>, <code>folder</code> and <code>tools</code>, and for one with a <code>main.py</code>, <code>state</code>, <code>run_at_boot</code>, <code>restarts</code> and <code>error</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="callname-args-timeoutms">call(name, args, timeoutMs)<a class="headerlink" href="#callname-args-timeoutms" title="Permanent link">&para;</a></h3>
+<p>Calls one of the board's tools and returns its answer: parsed if it's JSON, as text if not. If the board refuses the call or the tool fails, it throws, with the board's words as the message. <code>args</code> is <code>{}</code> unless you give it. It gives up after 30 seconds unless you give <code>timeoutMs</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">device</span><span class="p">.</span><span class="nx">call</span><span class="p">(</span><span class="s1">'hello_board_greet'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Ada'</span><span class="w"> </span><span class="p">})</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nx">said</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">answer</span><span class="p">.</span><span class="nx">text</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nx">toast</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">message</span><span class="p">,</span><span class="w"> </span><span class="s1">'error'</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
 </code></pre></div>
+<p>A tool that prints adds what it printed after its answer, which then comes back as text.</p>
+<h3 id="execcode">exec(code)<a class="headerlink" href="#execcode" title="Permanent link">&para;</a></h3>
+<p>Runs Python at the board's prompt and returns what it printed: parsed if it's JSON, as text if not, <code>null</code> if nothing. An error throws, with the last line of its traceback. It gives up after 30 seconds. Its output doesn't go to Studio's terminal.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">free</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">device</span><span class="p">.</span><span class="nx">exec</span><span class="p">(</span><span class="s1">'import os\ns = os.statvfs("/")\nprint(s[0] * s[3])'</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="listenname-ondata">listen(name, onData)<a class="headerlink" href="#listenname-ondata" title="Permanent link">&para;</a></h3>
+<p>Hears what the board's code sends on the stream called <code>name</code>, with <code>streams.app_write(name, data)</code> (<a href="../device-libraries/#streaming-to-a-panel">Device libraries</a>). Returns a function that stops listening.</p>
+<p><code>onData(bytes, lost)</code> gets each frame as a <code>Uint8Array</code>, and how many bytes the board dropped just before it. The stream is lossy: when the link can't keep up, the board drops the oldest bytes rather than wait. A frame may hold several writes, or part of one, so send records of a fixed size, or lines.</p>
+<p>It opens while a board is connected, and again after the board reconnects. Studio stops it when the App is replaced or removed. To listen only while a panel shows, call it in a <code>useEffect</code> and return what it returns, as <a href="../writing-apps/#a-whole-app">Hello Board</a> does:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">device</span><span class="p">.</span><span class="nx">listen</span><span class="p">(</span><span class="s1">'hello-board'</span><span class="p">,</span><span class="w"> </span><span class="nx">onData</span><span class="p">),</span><span class="w"> </span><span class="p">[])</span>
+</code></pre></div>
+<h3 id="savefilepath-data-onprogress">saveFile(path, data, onProgress)<a class="headerlink" href="#savefilepath-data-onprogress" title="Permanent link">&para;</a></h3>
+<p>Writes a file on the board through its file stream: binary, with flow control, and far quicker than a tool call. <code>data</code> is text or a <code>Uint8Array</code>. <code>onProgress(percent)</code> is optional, given 0 to 100. It settles when the board has the whole file, which replaces the old one in one step.</p>
+<h3 id="loadfilepath-onprogress">loadFile(path, onProgress)<a class="headerlink" href="#loadfilepath-onprogress" title="Permanent link">&para;</a></h3>
+<p>Reads a file off the board through the same stream, as a <code>Uint8Array</code>. For text, <code>new TextDecoder().decode(bytes)</code>.</p>
+<h3 id="hasid">has(id)<a class="headerlink" href="#hasid" title="Permanent link">&para;</a></h3>
+<p>Whether the board has the ScriptO, or the App's board side, called <code>id</code>. A component that asks draws again when the answer changes.</p>
+<h3 id="putonboardonprogress">putOnBoard(onProgress)<a class="headerlink" href="#putonboardonprogress" title="Permanent link">&para;</a></h3>
+<p>Puts this App's board side, as this browser has it, on the connected board: the same as <strong>Update the board</strong> in Browse. Use it in a panel that finds the board without its board side, or with an older one. <code>onProgress(line)</code> is optional, given a line such as <code>"24%"</code>. It settles once the board side is running there, and throws why if it couldn't be put on.</p>
+<p>Once an App is replaced by a newer copy or removed, the old copy's <code>call</code>, <code>exec</code>, <code>saveFile</code>, <code>loadFile</code> and <code>putOnBoard</code> are refused.</p>
+<h2 id="agent">agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h2>
+<p>The Agent beside the App. Nothing is sent until the person sends it.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attach({ label, text })</code></td>
+<td>Puts something with the person's next question. <code>label</code> is what they see, <code>text</code> what the agent reads.</td>
+</tr>
+<tr>
+<td><code>ask(question, attached)</code></td>
+<td>Opens the Agent with <code>question</code> written in its box. <code>attached</code>, <code>{ label, text }</code>, is optional.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">agent</span><span class="p">.</span><span class="nx">ask</span><span class="p">(</span><span class="s1">'Why did this shot run fast?'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Shot 12'</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">shot</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div>
+<h2 id="styles">Styles<a class="headerlink" href="#styles" title="Permanent link">&para;</a></h2>
+<p><code>styles</code> in <code>__EXTENSION_META__</code> is CSS, added after the kit's and the shell's. Use the theme's custom properties, so the App follows light and dark and a product's colours: <code>--surface-0</code> to <code>--surface-3</code>, <code>--line</code>, <code>--text</code>, <code>--text-muted</code>, <code>--accent</code>, <code>--action</code>, <code>--ok</code>, <code>--warn</code>, <code>--danger</code>, <code>--space-1</code> to <code>--space-6</code>, <code>--radius-s</code>, <code>--radius-m</code>, <code>--radius-l</code>, <code>--font-sans</code>, <code>--font-mono</code>, and <code>--text-xs</code> to <code>--text-xl</code>.</p>
+<p>Start your class names with a prefix of your own, as PFC's start with <code>pfc-</code>, so they don't meet Studio's or another App's.</p>
 
 
 

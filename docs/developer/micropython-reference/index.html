@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -712,34 +712,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1044,7 +1016,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1072,7 +1044,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -2331,7 +2303,7 @@
 <h2 id="project-specific-notes">Project-Specific Notes<a class="headerlink" href="#project-specific-notes" title="Permanent link">&para;</a></h2>
 <h3 id="esp32-port-specifics">ESP32 port specifics<a class="headerlink" href="#esp32-port-specifics" title="Permanent link">&para;</a></h3>
 <ul>
-<li>MicroPython v1.29 on ESP-IDF 5.5.1</li>
+<li>A MicroPython 1.30 preview on ESP-IDF v6.1.1</li>
 <li>Has hardware-specific modules (<code>machine</code>, <code>network</code>, etc.)</li>
 <li>Every image has ulab: <code>from ulab import numpy as np</code> gives numpy-style arrays and <code>np.fft</code>, and <code>from ulab import scipy</code> gives <code>scipy.signal.sosfilt</code> for filtering.</li>
 </ul>
@@ -2339,7 +2311,7 @@
 <ul>
 <li>ScriptOs and Apps run as MicroPython on the board.</li>
 <li>Agents and Studio reach the board through MCP tools over <code>/mcp</code>. See the <a href="../../reference/mcp-tools/">MCP tools reference</a>.</li>
-<li><code>lib.sys.events.notify({"key": value})</code> sends an event to every connected client. An App's browser side hears it with <code>subscribe</code>.</li>
+<li><code>lib.sys.streams.app_write(name, data)</code> sends live data to every App listening for <code>name</code>. An App's browser side hears it with <code>device.listen(name, onData)</code>.</li>
 <li>The <code>exec</code> tool runs code in <code>__main__</code> and returns what it prints.</li>
 </ul>
 

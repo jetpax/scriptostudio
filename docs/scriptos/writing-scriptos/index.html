@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -816,34 +816,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1148,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1176,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1930,7 +1902,7 @@
 </code></pre></div>
 <p>An id is lowercase letters, digits and hyphens. The code is compiled before anything is written, so a mistake can't replace what's working.</p>
 <h2 id="changing-one">Changing one<a class="headerlink" href="#changing-one" title="Permanent link">&para;</a></h2>
-<p>Click <strong>Code</strong> on its row, edit it and save. A running ScriptO keeps running the old code until you <strong>Stop</strong> and <strong>Start</strong> it.</p>
+<p>Click its row in Files, or choose <strong>Open the code</strong> from its menu, edit it and save. A running ScriptO keeps running the old code until you <strong>Stop</strong> and <strong>Start</strong> it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Leave <code>/main.py</code> alone</p>
 <p>The board's own <code>/main.py</code> and <code>/boot.py</code> start its server. If you break them, you can't connect. A ScriptO's code goes in its own folder under <code>/lib/ext/</code>.</p>

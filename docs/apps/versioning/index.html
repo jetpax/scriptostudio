@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1126,7 +1098,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1154,7 +1126,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1858,7 +1830,7 @@
 
 
 <h1 id="app-versioning">App versioning<a class="headerlink" href="#app-versioning" title="Permanent link">&para;</a></h1>
-<p>Bump the version in an App's <code>extension.json</code> whenever you change it. ScriptoHub and Studio use it to decide whether an update is available.</p>
+<p>Bump <code>version</code> in your App's <code>__EXTENSION_META__</code> (its <code>extension.json</code>, if you build from one) whenever you change it. ScriptoHub, Studio and the board use it to decide whether an update is available.</p>
 <h2 id="format">Format<a class="headerlink" href="#format" title="Permanent link">&para;</a></h2>
 <p>A version is an array of three numbers, <code>[major, minor, patch]</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span>
@@ -1872,9 +1844,9 @@
 <p>Use a patch bump for a fix and a minor bump for a feature.</p>
 <h2 id="why-it-matters">Why it matters<a class="headerlink" href="#why-it-matters" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The App library shows <strong>Update available</strong> when ScriptoHub has a newer version than the one installed.</li>
-<li>The board records the installed version in <code>/lib/ext/registry.json</code>.</li>
-<li>Without a bump, browsers keep running the code they've already stored.</li>
+<li>As Studio starts, it replaces an App kept in the browser when ScriptoHub has a newer version. One published while Studio is open shows <strong>Update</strong> in <strong>Browse</strong> once Studio fetches the list again: when it is reloaded, or with <strong>Check again</strong> in <strong>Software update</strong>.</li>
+<li>The board records the installed version in <code>/lib/ext/registry.json</code>. Browse offers <strong>Update the board</strong> only when the browser's version is newer than the board's, and an install leaves a board that already has the version alone.</li>
+<li>Without a bump, browsers keep running the code they've already stored, and boards keep their files.</li>
 </ul>
 
 

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -708,10 +708,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#in-the-sidebar" class="md-nav__link">
+  <a href="#in-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        In the sidebar
+        In Files
       
     </span>
   </a>
@@ -803,34 +803,6 @@
     
   
     Sharing the Interpreter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
   
 
     
@@ -1148,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1176,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1838,10 +1810,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#in-the-sidebar" class="md-nav__link">
+  <a href="#in-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        In the sidebar
+        In Files
       
     </span>
   </a>
@@ -1903,7 +1875,6 @@
 
 <h1 id="scriptos">ScriptOs<a class="headerlink" href="#scriptos" title="Permanent link">&para;</a></h1>
 <p>A ScriptO is MicroPython left on the board to stay. It runs with nobody connected and can start at boot, and it's what an agent leaves behind.</p>
-<p><img alt="A ScriptO's row in the sidebar, with the code it runs" src="../assets/editor.png" /></p>
 <h2 id="what-one-is-made-of">What one is made of<a class="headerlink" href="#what-one-is-made-of" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1932,17 +1903,16 @@
 </tbody>
 </table>
 <p>A ScriptO needs at least one of <code>main.py</code> or a tool. See <a href="writing-scriptos/">Writing ScriptOs</a>.</p>
-<h2 id="in-the-sidebar">In the sidebar<a class="headerlink" href="#in-the-sidebar" title="Permanent link">&para;</a></h2>
-<p>Each ScriptO has a row with its state: <strong>Running</strong>, <strong>Stopped</strong>, <strong>Not started</strong> or <strong>Crashed</strong>, and why it stopped.</p>
+<h2 id="in-files">In Files<a class="headerlink" href="#in-files" title="Permanent link">&para;</a></h2>
+<p>Each ScriptO has a row under <strong>ScriptOs</strong> in <a href="../user-guide/file-manager/">Files</a>, with <strong>Running</strong> or <strong>Crashed</strong> when it is either. Hover over it for the rest: <strong>Stopped</strong> or <strong>Not started</strong>, why it stopped, and its start or stop button, and click it to open its code. Right-click it, or click its <strong>⋯</strong>, for:</p>
 <ul>
-<li><strong>Start</strong> and <strong>Stop</strong></li>
-<li><strong>At startup</strong> to run it at boot</li>
-<li><strong>Code</strong> to open it in the Editor</li>
+<li><strong>Run at startup</strong> to run it at boot</li>
+<li><strong>Open the code</strong> to open it in the Editor</li>
+<li><strong>Ask about the crash</strong>, when it has crashed, to attach the error to your next message</li>
 <li><strong>Remove</strong> to delete its code. Its data stays.</li>
-<li><strong>Ask agent</strong>, when it has crashed, to attach the error to your next message</li>
 </ul>
 <h2 id="at-boot">At boot<a class="headerlink" href="#at-boot" title="Permanent link">&para;</a></h2>
-<p>The board starts its boot ScriptOs before it brings up the network or the servers, so one still runs where there's no WiFi.</p>
+<p>The board starts its boot ScriptOs before it brings up the network or the servers, so one still runs where there's no Wi-Fi.</p>
 <h2 id="what-bad-code-can-do">What bad code can do<a class="headerlink" href="#what-bad-code-can-do" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

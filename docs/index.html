@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="stylesheets/extra.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -792,34 +792,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1124,7 +1096,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1152,7 +1124,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1857,7 +1829,6 @@
 
 <h1 id="scripto-studio">ScriptO Studio<a class="headerlink" href="#scripto-studio" title="Permanent link">&para;</a></h1>
 <p>Tell your board what to do. An agent writes the MicroPython, tries it on your real hardware and leaves it running on the board. You watch every call, and you can stop it at any moment.</p>
-<p><img alt="Studio's agent working on a board" src="assets/home.png" /></p>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="getting-started/">Set up a board and connect</a></li>
@@ -1874,7 +1845,7 @@
 <dt><strong>ScriptO</strong></dt>
 <dd>MicroPython left on the board to stay. It keeps running with nobody connected and can start at boot. It's what an agent leaves behind. See <a href="scriptos/">ScriptOs</a>.</dd>
 <dt><strong>App</strong></dt>
-<dd>A ScriptO with a browser side as well, for tools that need a screen, like OpenInverter. See <a href="apps/">Apps</a>.</dd>
+<dd>A ScriptO with a browser side as well, for tools that need a screen, like PFC. See <a href="apps/">Apps</a>.</dd>
 <dt><strong>MCP</strong></dt>
 <dd>The Model Context Protocol, the open standard that agents use to call tools. It's the board's only protocol, and Studio uses it too.</dd>
 </dl>

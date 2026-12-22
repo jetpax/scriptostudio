@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1250,10 +1222,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-pick-it-under-settings-firmware" class="md-nav__link">
+  <a href="#4-choose-it-at-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Pick it under Settings &gt; Firmware
+        4. Choose it at setup
       
     </span>
   </a>
@@ -2088,10 +2060,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-pick-it-under-settings-firmware" class="md-nav__link">
+  <a href="#4-choose-it-at-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Pick it under Settings &gt; Firmware
+        4. Choose it at setup
       
     </span>
   </a>
@@ -2295,10 +2267,10 @@ the hardware of a specific ESP32 board: its display, pin assignments, buses,
 sensors, and capabilities. The firmware uses this to set up peripherals
 without hardcoded board-specific code, so the same firmware binary can drive
 many different boards.</p>
-<p>Studio downloads the manifest for the board you pick during setup and writes
-it to <code>/settings/board.json</code> on the device. Whenever it connects, it replaces
-that copy if the published manifest has a later <code>identity.revision</code>. Python
-code reads it via <code>lib.sys.board</code>:</p>
+<p>Studio writes the manifest for the board you choose under <strong>Board</strong> during
+setup to <code>/settings/board.json</code> on the device. <strong>Start its security afresh</strong>
+writes it again, from the newest release. Python code reads it via
+<code>lib.sys.board</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lib.sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">board</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">if</span> <span class="n">board</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"display"</span><span class="p">):</span>
@@ -2311,7 +2283,7 @@ code reads it via <code>lib.sys.board</code>:</p>
 <h2 id="when-do-i-need-a-custom-configuration">When do I need a custom configuration?<a class="headerlink" href="#when-do-i-need-a-custom-configuration" title="Permanent link">&para;</a></h2>
 <p>Use an existing board config when:</p>
 <ul>
-<li>Your board is in the list under <strong>Settings &gt; Firmware</strong>. Pick it.</li>
+<li>Your board is listed under <strong>Board</strong> when you set it up. Choose it.</li>
 </ul>
 <p>Create a custom config when:</p>
 <ul>
@@ -2329,7 +2301,7 @@ code reads it via <code>lib.sys.board</code>:</p>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>├── waveshare_s3_amoled_1in75.json
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>└── ...
 </code></pre></div>
-<p><code>index.json</code> names the boards Studio offers in its board dropdown. A manifest
+<p><code>index.json</code> names the boards Studio offers under <strong>Board</strong>. A manifest
 left out of it is still published with each release, and Studio doesn't list it.</p>
 <h2 id="adding-a-custom-board-step-by-step">Adding a custom board, step by step<a class="headerlink" href="#adding-a-custom-board-step-by-step" title="Permanent link">&para;</a></h2>
 <p>We'll walk through adding a fictional <strong>"Acme ESP32-S3 Widget Board"</strong> with
@@ -2443,11 +2415,10 @@ Studio lists the ones in the release it installs. To add a board to the
 public list, submit a pull request against
 <a href="https://github.com/jetpax/botiq">jetpax/botiq</a>. It appears with the next
 release.</p>
-<h3 id="4-pick-it-under-settings-firmware">4. Pick it under Settings &gt; Firmware<a class="headerlink" href="#4-pick-it-under-settings-firmware" title="Permanent link">&para;</a></h3>
-<p>After the next release, the board appears in the
-<strong>Board Configuration</strong> dropdown on the firmware panel when a matching chip
-is connected. Selecting it causes Studio to write the manifest to
-<code>/settings/board.json</code> on the device during provisioning.</p>
+<h3 id="4-choose-it-at-setup">4. Choose it at setup<a class="headerlink" href="#4-choose-it-at-setup" title="Permanent link">&para;</a></h3>
+<p>After the next release, the board appears under <strong>Board</strong> when you set up a
+board with a matching chip. Studio writes its manifest to
+<code>/settings/board.json</code> on the device as it sets the board up.</p>
 <h2 id="manifest-reference">Manifest reference<a class="headerlink" href="#manifest-reference" title="Permanent link">&para;</a></h2>
 <h3 id="top-level-sections">Top-level sections<a class="headerlink" href="#top-level-sections" title="Permanent link">&para;</a></h3>
 <table>
@@ -2467,7 +2438,7 @@ is connected. Selecting it causes Studio to write the manifest to
 <tr>
 <td><code>network</code></td>
 <td>no</td>
-<td>mDNS and AP defaults</td>
+<td>mDNS and AP defaults (informational)</td>
 </tr>
 <tr>
 <td><code>capabilities</code></td>
@@ -2494,16 +2465,16 @@ is connected. Selecting it causes Studio to write the manifest to
 <h3 id="identity"><code>identity</code><a class="headerlink" href="#identity" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">"identity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme_widget_s3"</span><span class="p">,</span><span class="w">     </span><span class="c1">// must match filename and index.json id</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme Widget"</span><span class="p">,</span><span class="w">      </span><span class="c1">// shown in the dropdown</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme Widget"</span><span class="p">,</span><span class="w">      </span><span class="c1">// shown under Board</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"chip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ESP32-S3"</span><span class="p">,</span><span class="w">         </span><span class="c1">// ESP32, ESP32-S3, ESP32-P4</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"chip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ESP32-S3"</span><span class="p">,</span><span class="w">         </span><span class="c1">// ESP32-S3, ESP32-P4, ESP32-S31</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"revision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"One-line summary shown under the dropdown"</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"One-line summary shown under Board"</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
 </code></pre></div>
-<p>Raise <code>revision</code> whenever you change a published manifest. Studio compares it
-with the copy on each board it connects to and replaces an older copy, so
-boards set up earlier get the change, along with any edits made to that copy.</p>
+<p>Raise <code>revision</code> whenever you change a published manifest. A board set up
+earlier gets the change when it's set up again, or when <strong>Start its security
+afresh</strong> writes its manifest again.</p>
 <h3 id="capabilities"><code>capabilities</code><a class="headerlink" href="#capabilities" title="Permanent link">&para;</a></h3>
 <p>Boolean flags queried by firmware code via <code>board.has("name")</code>. Common keys:</p>
 <table>
@@ -2516,7 +2487,7 @@ boards set up earlier get the change, along with any edits made to that copy.</p
 <tbody>
 <tr>
 <td><code>wifi</code></td>
-<td>Has WiFi hardware</td>
+<td>Has Wi-Fi hardware</td>
 </tr>
 <tr>
 <td><code>bluetooth</code></td>
@@ -2640,13 +2611,13 @@ under <code>spi</code>).</p>
 <p>Higher-level peripherals. Each entry names a driver and references the bus
 it's connected to. The most important device entries are shown below.</p>
 <h4 id="display"><code>display</code><a class="headerlink" href="#display" title="Permanent link">&para;</a></h4>
-<p>The <code>interface</code> field dispatches to the correct init path at boot, and it must
-be set or the display silently fails to initialize.</p>
+<p>The <code>interface</code> field dispatches to the correct init path at boot. Without
+it, the display is taken to be SPI.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ST7789"</span><span class="p">,</span><span class="w">            </span><span class="c1">// hardware marking</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"driver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"st7789"</span><span class="p">,</span><span class="w">          </span><span class="c1">// firmware driver module: st7789, spd2010, co5300, epd</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"driver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"st7789"</span><span class="p">,</span><span class="w">          </span><span class="c1">// driver within the interface, see below</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">"bus"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spi.lcd"</span><span class="p">,</span><span class="w">            </span><span class="c1">// which bus instance from resources.*</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">"interface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spi"</span><span class="p">,</span><span class="w">          </span><span class="c1">// spi | qspi | epd, REQUIRED, selects init path</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">"interface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spi"</span><span class="p">,</span><span class="w">          </span><span class="c1">// spi | qspi | epd, selects the init path</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span>
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span>
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="nt">"offset_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// origin offset in the controller's RAM</span>
@@ -2662,8 +2633,16 @@ be set or the display silently fails to initialize.</p>
 <a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3\" 240x240 IPS LCD"</span>
 <a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="p">}</span>
 </code></pre></div>
-<p>Supported driver values: <code>st7789</code> (SPI IPS LCDs), <code>spd2010</code> (QSPI
-round LCDs with touch), <code>co5300</code> (1.75" QSPI AMOLED), <code>epd</code> (e-paper).</p>
+<p>Supported driver values, by interface:</p>
+<ul>
+<li><code>qspi</code>: <code>spd2010</code> (round LCDs with touch, the default), <code>co5300</code>
+  (AMOLEDs), <code>st77922</code> (3.5" LCD).</li>
+<li><code>spi</code>: always the ST7789 driver, at 240×320.</li>
+<li><code>epd</code>: <code>freeink</code> (FreeInk's driver in the <code>ESP32_S3_16_INK</code> firmware, with
+  <code>freeink_board</code> naming its profile), <code>epd_uc8279</code>, or the SSD1677 driver by
+  default.</li>
+</ul>
+<p>See <a href="../../developer/display-drivers/">Display Drivers</a>.</p>
 <p>Agents read each device's <code>description</code>, so a display's should say how to
 draw on it. On the QSPI boards, boot starts LVGL on the panel, and their
 descriptions tell agents to use it.</p>
@@ -2706,7 +2685,7 @@ Python driver module:</p>
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">}</span>
 </code></pre></div>
 <h3 id="memory"><code>memory</code><a class="headerlink" href="#memory" title="Permanent link">&para;</a></h3>
-<p>Purely informational: Studio uses this to pick the right firmware variant:</p>
+<p>Purely informational. Studio picks the firmware variant from the chip it reads over USB:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">"memory"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"flash_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"16MB"</span><span class="p">,</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">"psram_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8MB"</span><span class="p">,</span>
@@ -2718,21 +2697,21 @@ Python driver module:</p>
 <li><strong>Pin conflicts:</strong> the firmware doesn't check for conflicts between
   buses and devices; a wrong pin is usually a silent failure. Cross-check
   against the board's schematic.</li>
-<li><strong>Missing <code>interface</code>:</strong> the display init path depends on this field
-  being present; without it the boot splash is silently skipped (see
+<li><strong>Missing <code>interface</code>:</strong> without it, the display is started as an SPI
+  ST7789, which a QSPI or e-paper panel won't answer (see
   <a href="https://github.com/jetpax/botiq/blob/main/device-scripts/lib/sys/display/display_manager.py"><code>lib/sys/display/display_manager.py</code></a>).</li>
 <li><strong>Testing locally:</strong> you can drop a manifest straight into
   <code>/settings/board.json</code> on the device with the Files view and reboot to try it
-  without committing the file. Keep its <code>identity.revision</code> at or above the
-  published one, or Studio replaces it the next time it connects.</li>
+  without committing the file. Setting the board up again, or <strong>Start its
+  security afresh</strong>, puts the published one back.</li>
 <li><strong>Boot log:</strong> <code>boot.py</code> logs display and peripheral init errors. If
   something isn't working, connect to the REPL and check for
   <code>Display init skipped: …</code> or similar messages.</li>
 </ul>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../flashing-firmware/">Flashing Firmware</a></li>
-<li><a href="../provisioning/">Provisioning</a></li>
+<li><a href="../flashing-firmware/">Setting Up a Board</a></li>
+<li><a href="../provisioning/">Pairing and Security</a></li>
 <li><a href="../../developer/display-drivers/">Display Drivers</a></li>
 <li><a href="../../developer/micropython-reference/">MicroPython Reference</a></li>
 </ul>

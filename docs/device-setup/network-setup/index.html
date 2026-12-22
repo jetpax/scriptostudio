@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1046,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1074,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1155,10 +1127,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#change-wifi-over-usb" class="md-nav__link">
+  <a href="#change-its-wi-fi-over-usb" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Change WiFi over USB
+        Change its Wi-Fi over USB
       
     </span>
   </a>
@@ -1166,10 +1138,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#networks-wifi" class="md-nav__link">
+  <a href="#wi-fi-in-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Networks &gt; WiFi
+        Wi-Fi in Settings
       
     </span>
   </a>
@@ -1816,10 +1788,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#change-wifi-over-usb" class="md-nav__link">
+  <a href="#change-its-wi-fi-over-usb" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Change WiFi over USB
+        Change its Wi-Fi over USB
       
     </span>
   </a>
@@ -1827,10 +1799,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#networks-wifi" class="md-nav__link">
+  <a href="#wi-fi-in-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Networks &gt; WiFi
+        Wi-Fi in Settings
       
     </span>
   </a>
@@ -1880,34 +1852,35 @@
 
 
 <h1 id="network-setup">Network Setup<a class="headerlink" href="#network-setup" title="Permanent link">&para;</a></h1>
-<p>Set the WiFi network a board joins, and see its network state.</p>
-<h2 id="change-wifi-over-usb">Change WiFi over USB<a class="headerlink" href="#change-wifi-over-usb" title="Permanent link">&para;</a></h2>
+<p>Set the Wi-Fi network a board joins, and see its network state.</p>
+<h2 id="change-its-wi-fi-over-usb">Change its Wi-Fi over USB<a class="headerlink" href="#change-its-wi-fi-over-usb" title="Permanent link">&para;</a></h2>
+<p>For a board that can't reach its network, after a move or a new router:</p>
 <ol>
-<li>Click the gear at the top of the sidebar, then <strong>Firmware</strong>.</li>
-<li>Plug the board in over USB and click <strong>Connect Device</strong>.</li>
-<li>Choose <strong>Change WiFi</strong>.</li>
-<li>Studio scans and lists the networks it finds.</li>
-<li>Pick your network and enter the password.</li>
-<li>The board connects and saves the settings, and Studio returns to the options screen.</li>
+<li>Plug the board in over USB.</li>
+<li>In <strong>Firmware</strong>, under <strong>Over USB</strong>, choose <strong>Change its Wi-Fi</strong>, then the board's port.</li>
+<li>Studio scans and lists the networks the board can see. Choose yours and type its password.</li>
+<li>The board joins the network and saves it. It also takes its first name, <code>botiq-xxxx</code>, again.</li>
+<li>Click <strong>Unplug and finish</strong>. The board restarts on the new network.</li>
 </ol>
-<p>Changing WiFi only updates the network settings. Run <strong>Re-provision</strong> if you also want a new certificate. See <a href="../provisioning/">Provisioning</a>.</p>
-<p>The list shows each network's name (SSID), its signal strength in dBm, and a lock for networks that need a password. About -50 dBm is excellent, -70 is fair and -90 is weak.</p>
-<h2 id="networks-wifi">Networks &gt; WiFi<a class="headerlink" href="#networks-wifi" title="Permanent link">&para;</a></h2>
-<p>With a board connected, open <strong>Networks &gt; WiFi</strong> to see its WiFi state:</p>
+<p>Each network in the list shows its signal in dBm, and <strong>Secured</strong> if it needs a password. About -50 dBm is excellent, -70 is fair and -90 is weak.</p>
+<h2 id="wi-fi-in-settings">Wi-Fi in Settings<a class="headerlink" href="#wi-fi-in-settings" title="Permanent link">&para;</a></h2>
+<p>With a board connected, <strong>Wi-Fi</strong>, under <strong>Settings</strong>, shows its connection now: the network, its address, subnet mask, gateway, DNS, signal and MAC. Beneath that you can change:</p>
 <ul>
-<li><strong>Wi-Fi Client Interface</strong>: active or inactive, with MAC address, SSID, IP address, subnet mask, gateway, DNS server and signal strength.</li>
-<li><strong>Wi-Fi Access Point Interface</strong>: active or inactive, with MAC address, SSID, IP address, subnet mask, gateway, DNS server and connected clients.</li>
+<li><strong>Use Wi-Fi</strong></li>
+<li><strong>Network name</strong> and <strong>Password</strong>, the network it joins</li>
+<li><strong>Name on the network</strong>: the board answers at this name followed by <code>.local</code></li>
 </ul>
-<p>Other panels under <strong>Networks</strong> cover Ethernet, VPN, Bluetooth LE, WWAN, MQTT, Telephony, NTP and CAN. See <a href="../../user-guide/settings/">Settings</a>.</p>
+<p>Click <strong>Save</strong>. A new network or name takes effect the next time the board starts. The board's certificate is for the name it had; <strong>Start its security afresh</strong> over USB makes one for the new name. See <a href="../provisioning/">Pairing and Security</a>.</p>
+<p><strong>Networks</strong>, below Settings, has the other network panels: Ethernet, Mobile data and CAN where the board's hardware calls for them, and VPN, MQTT and Telephony on every board. See <a href="../../user-guide/settings/">Settings</a>.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <p><strong>The network doesn't appear</strong></p>
 <ul>
 <li>The network must broadcast its name. Hidden networks aren't listed.</li>
 <li>Move the board closer to the router.</li>
-<li>Go back and choose <strong>Change WiFi</strong> again to rescan.</li>
+<li>Go back and choose <strong>Change its Wi-Fi</strong> again to scan again.</li>
 </ul>
 <p><strong>The connection fails</strong></p>
-<p>The status log says why, as the board reported it: the network refused it, it can't see the network, it lost the signal, or nothing answered in time.</p>
+<p>Studio says why, as the board reported it: the network refused it, it can't see the network, it lost the signal, or nothing answered in time.</p>
 <ul>
 <li>Check the password.</li>
 <li>Check for MAC filtering on your router.</li>
@@ -1915,12 +1888,12 @@
 <li>If the board joins only while your finger is on its antenna, lower its transmit power. Some cheap boards need this. In the terminal, run <code>from lib.sys import settings; settings.set("wifi.txpower", 8.5); settings.save()</code>, then reset the board. It takes 2 to 20 dBm, and <code>None</code> puts back the default of 20.</li>
 </ul>
 <p><strong>The wrong network was saved</strong></p>
-<p>Run <strong>Change WiFi</strong> again and pick another network.</p>
+<p>Run <strong>Change its Wi-Fi</strong> again and choose another network.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../provisioning/">Provisioning</a></li>
-<li><a href="../flashing-firmware/">Flashing Firmware</a></li>
-<li><a href="../../troubleshooting/connection/">Connection troubleshooting</a></li>
+<li><a href="../provisioning/">Pairing and Security</a></li>
+<li><a href="../flashing-firmware/">Setting Up a Board</a></li>
+<li><a href="../../troubleshooting/connection/">Connection Issues</a></li>
 </ul>
 
 

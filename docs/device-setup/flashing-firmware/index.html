@@ -25,11 +25,11 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>Flashing Firmware - ScriptO Studio Docs</title>
+        <title>Setting Up a Board - ScriptO Studio Docs</title>
       
     
     
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#flashing-firmware" class="md-skip">
+        <a href="#setting-up-a-board" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Flashing Firmware
+              Setting Up a Board
             
           </span>
         </div>
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1055,7 +1027,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1073,7 +1045,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1099,6 +1071,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#set-up-a-new-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up a new board
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#supported-chips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1110,10 +1093,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#flash-a-board" class="md-nav__link">
+  <a href="#boards" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Flash a board
+        Boards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-things-over-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other things over USB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
       
     </span>
   </a>
@@ -1165,7 +1170,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1816,6 +1821,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#set-up-a-new-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up a new board
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#supported-chips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1827,10 +1843,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#flash-a-board" class="md-nav__link">
+  <a href="#boards" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Flash a board
+        Boards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-things-over-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other things over USB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
       
     </span>
   </a>
@@ -1879,10 +1917,21 @@
   
 
 
-<h1 id="flashing-firmware">Flashing Firmware<a class="headerlink" href="#flashing-firmware" title="Permanent link">&para;</a></h1>
-<p>Put ScriptO Studio's firmware on a board over USB. You do this from <strong>Settings &gt; Firmware</strong>: the gear at the top of the sidebar, then <strong>Firmware</strong>.</p>
+<h1 id="setting-up-a-board">Setting Up a Board<a class="headerlink" href="#setting-up-a-board" title="Permanent link">&para;</a></h1>
+<p>Studio sets a board up over USB: it installs the firmware, gives the board your Wi-Fi, and pairs this browser with it. You need Chrome or Edge, which provide Web Serial, and a USB cable that carries data.</p>
+<h2 id="set-up-a-new-board">Set up a new board<a class="headerlink" href="#set-up-a-new-board" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Plug the board in.</li>
+<li>Click <strong>Set up a new board</strong> in the sidebar. Studio opens <strong>Firmware</strong>, under <strong>Settings</strong>, and the browser asks for the board's port.</li>
+<li>Studio reads the chip, its flash and its PSRAM, and shows the firmware it picked: the build, and the botIQ release it comes from.</li>
+<li>Choose your board under <strong>Board</strong>. The generic board for the chip is chosen to start with.</li>
+<li>Click <strong>Install the firmware</strong>, then <strong>Go ahead</strong>. This erases everything on the board, its scripts, settings and certificates too.</li>
+<li>When the install is done, click <strong>Give it Wi-Fi</strong>. Choose your network from the list and type its password.</li>
+</ol>
+<p>Studio then names the board <code>botiq-xxxx</code>, from the end of its MAC address, makes its certificate and writes its board manifest. It restarts the board, pairs this browser with it over the cable, and connects to it over Wi-Fi in the same tab. There's no password to choose and no certificate page.</p>
+<p>The firmware comes from the newest platform release on ScriptoHub. Studio checks every part against the release's signature before it writes anything.</p>
 <h2 id="supported-chips">Supported chips<a class="headerlink" href="#supported-chips" title="Permanent link">&para;</a></h2>
-<p>The Firmware panel flashes boards with an ESP32-S3 or an ESP32-P4. It reads the chip, the flash size and, on the S3, the in-package PSRAM, then picks the build for you:</p>
+<p>Studio reads the chip, the flash size and, on the S3, the in-package PSRAM, then picks the build:</p>
 <table>
 <thead>
 <tr>
@@ -1899,10 +1948,15 @@
 <td>ESP32-P4</td>
 <td><code>ESP32_P4_16</code>, <code>ESP32_P4_32</code></td>
 </tr>
+<tr>
+<td>ESP32-S31</td>
+<td><code>ESP32_S31_32</code></td>
+</tr>
 </tbody>
 </table>
 <p>The 16 MB and 32 MB S3 builds need octal PSRAM. A quad PSRAM part gets <code>ESP32_S3_8</code>, even on larger flash.</p>
-<p>After you pick the build, a <strong>Board Configuration</strong> menu lists the board manifests for your chip, with the generic board for that chip selected. Choose your board if it's listed. These are the boards offered:</p>
+<h2 id="boards">Boards<a class="headerlink" href="#boards" title="Permanent link">&para;</a></h2>
+<p><strong>Board</strong> lists the boards for your chip:</p>
 <table>
 <thead>
 <tr>
@@ -1913,46 +1967,51 @@
 <tbody>
 <tr>
 <td>ESP32-S3</td>
-<td>Generic ESP32-S3, RetroVMS Mini, Seeed XIAO ESP32-S3, Waveshare ESP32-S3 Touch LCD 1.46, Touch LCD 1.69, LCD 1.47, ESP32-S3-RLCD-4.2, ePaper 3.97, Touch AMOLED 1.64, 1.75 and 1.75C</td>
+<td>Generic ESP32-S3, RetroVMS Mini, Seeed XIAO ESP32-S3, Waveshare ESP32-S3 Touch LCD 1.46, Touch LCD 1.69, LCD 1.47, ESP32-S3-RLCD-4.2, Touch AMOLED 1.64, 1.75 and 1.75C, Xteink X4 Pro, Onyx BOOX Picco, LCDWiki ESP32-S3 3.5" Display (ES3C35P)</td>
 </tr>
 <tr>
 <td>ESP32-P4</td>
 <td>Generic ESP32-P4, Scripto P4+C6, Waveshare ESP32-P4-WIFI6, ESP32-P4-WIFI6-POE-ETH</td>
 </tr>
+<tr>
+<td>ESP32-S31</td>
+<td>Generic ESP32-S31, Waveshare ESP32-S31-Zero</td>
+</tr>
 </tbody>
 </table>
+<p>The Xteink X4 Pro and Onyx BOOX Picco need the e-reader build, <code>ESP32_S3_16_INK</code>, which drives their screens. Studio here picks a build from the chip's flash and PSRAM alone, so it installs <code>ESP32_S3_16</code> and their screens stay blank. Set them up from CalmPilot Studio, at <a href="https://studio.calmpilot.ink/">studio.calmpilot.ink</a>, which installs the e-reader build.</p>
 <p>See <a href="../board-configurations/">Board Configurations</a> for what a manifest holds.</p>
-<h2 id="flash-a-board">Flash a board<a class="headerlink" href="#flash-a-board" title="Permanent link">&para;</a></h2>
-<p>You need Chrome or Edge, which provide Web Serial.</p>
-<ol>
-<li>Click the gear at the top of the sidebar, then <strong>Firmware</strong>.</li>
-<li>Plug the board in over USB and click <strong>Connect Device</strong>. Pick the port in the browser's chooser.</li>
-<li>Studio shows the chip, MAC address and flash size under <strong>Device Information</strong>, then offers four options:<ul>
-<li><strong>Flash Device</strong>: flash fresh firmware onto a blank ESP32.</li>
-<li><strong>Forgot Credentials</strong>: see the saved hostname and WiFi network. See <a href="../provisioning/">Provisioning</a>.</li>
-<li><strong>Change WiFi</strong>: update network settings on a board that's already set up. See <a href="../network-setup/">Network Setup</a>.</li>
-<li><strong>Re-provision</strong>: fresh start with new certificates. See <a href="../provisioning/">Provisioning</a>.</li>
+<h2 id="other-things-over-usb">Other things over USB<a class="headerlink" href="#other-things-over-usb" title="Permanent link">&para;</a></h2>
+<p><strong>Over USB</strong>, in <strong>Firmware</strong>, has the rest. Each asks for the board's port first:</p>
+<ul>
+<li><strong>Set up a new board</strong>, as above.</li>
+<li><strong>Find its name</strong>: the board's name on your network, and the Wi-Fi network it joins.</li>
+<li><strong>Change its Wi-Fi</strong>: see <a href="../network-setup/">Network Setup</a>.</li>
+<li><strong>Start its security afresh</strong>: see <a href="../provisioning/">Pairing and Security</a>.</li>
 </ul>
-</li>
-<li>Click <strong>Flash Device</strong>. Check the firmware and board shown, then click <strong>Flash Firmware</strong> and confirm. The flash erases everything on the board.</li>
-<li>When <strong>Flash Complete</strong> appears, click <strong>Configure WiFi</strong>. Pick your network and enter its password.</li>
-</ol>
-<p>Studio then generates a certificate and restarts the board into setup mode. The rest is in <a href="../provisioning/">Provisioning</a>.</p>
+<p>While a board is connected, <strong>Over USB</strong> is folded away, since updates need no cable. Click <strong>Show</strong> to open it. With no board connected, <strong>Over USB: change its Wi-Fi, find its name</strong> in the sidebar opens it too.</p>
+<p>A product's own Studio also offers <strong>Go back to its maker's software</strong>, for hardware that came with other software.</p>
+<h2 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h2>
+<p>With a board connected, <strong>Firmware</strong> shows its variant, installed release, firmware build and app slots, and checks ScriptoHub for a newer platform release. <strong>Update</strong> installs it over Wi-Fi, and the board restarts on it. A board with one app slot takes its firmware over USB, from the same panel. See <a href="../../reference/mcp-tools/#updates">Updates</a> for how a board takes a release.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
-<p><strong>The board doesn't connect</strong></p>
+<p><strong>The board isn't in the browser's list of ports</strong></p>
 <ul>
 <li>Use a USB cable that carries data, not a charge-only cable.</li>
 <li>Try another USB port.</li>
 </ul>
-<p><strong>The board doesn't boot after a flash</strong></p>
+<p><strong>The board doesn't start after the install</strong></p>
 <ul>
-<li>Check that you picked the right build and board.</li>
-<li>Flash again. The flash erases the board first.</li>
-<li>Check that the PSRAM type matches the build.</li>
+<li>Check that you chose the right board.</li>
+<li>Install again. The install erases the board first.</li>
+</ul>
+<p><strong>"Couldn't connect to it over Wi-Fi"</strong></p>
+<ul>
+<li>Check that this computer is on the same network as the board.</li>
+<li>Choose <strong>Start its security afresh</strong>, which pairs this browser again.</li>
 </ul>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../provisioning/">Provisioning</a></li>
+<li><a href="../provisioning/">Pairing and Security</a></li>
 <li><a href="../network-setup/">Network Setup</a></li>
 <li><a href="../board-configurations/">Board Configurations</a></li>
 </ul>

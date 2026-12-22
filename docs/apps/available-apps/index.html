@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -714,34 +714,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../scriptos/ui-plugin-hello-world/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UI Plugin Example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1056,7 +1028,7 @@
   <span class="md-ellipsis">
     
   
-    Flashing Firmware
+    Setting Up a Board
   
 
     
@@ -1084,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-    Provisioning
+    Pairing and Security
   
 
     
@@ -1747,64 +1719,56 @@
 
 
 <h1 id="available-apps">Available Apps<a class="headerlink" href="#available-apps" title="Permanent link">&para;</a></h1>
-<p>These Apps are on ScriptoHub. Install them from the <strong>+</strong> beside <strong>Apps</strong> in the menu. See <a href="../">Apps</a>.</p>
+<p>These Apps are on ScriptoHub and run in this Studio. Install them from <strong>Browse</strong>, at the foot of the sidebar. See <a href="../">Apps</a>.</p>
 <table>
 <thead>
 <tr>
 <th>App</th>
 <th>ID</th>
 <th>What it does</th>
+<th>What it needs</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>CAN Monitor</strong></td>
-<td><code>can-monitor</code></td>
-<td>Watches a CAN bus live: frame rates, bus load, anything lost, and the busiest identifiers.</td>
+<td><strong>Browser</strong></td>
+<td><code>browser</code></td>
+<td>Lets an agent on the board, such as PFC, work on tabs of your own Chrome through the OpenClaw extension: read a page, fill in a form, post.</td>
+<td>botIQ later than 2.2.9</td>
 </tr>
 <tr>
-<td><strong>CCS</strong></td>
-<td><code>ccs</code></td>
-<td>CCS/NACS DC fast charging: an EVSE emulator for contactor closure.</td>
+<td><strong>CaffiMax</strong></td>
+<td><code>cmg</code></td>
+<td>Your espresso machine: brew, steam and hot water, profiles, shot history and the machine's settings. With a grinder on the board, it grinds by weight too.</td>
+<td>botIQ 2.1.1 or later. It uses Bluetooth and a display where the board has them.</td>
 </tr>
 <tr>
-<td><strong>DBE</strong></td>
-<td><code>dbe</code></td>
-<td>Dala The Great's Battery Emulator: a CAN-to-RS485 bridge for battery management systems. Bridges EV battery packs to solar inverters.</td>
+<td><strong>CalmPilot</strong></td>
+<td><code>calmpilot</code></td>
+<td>An e-reader on an e-paper board. You set it up here: books and fonts, dictionaries, pictures for its sleep screen, clippings, reading sync, and the notes your agents leave you.</td>
+<td>botIQ 3.0.21 or later, and a display</td>
 </tr>
 <tr>
-<td><strong>DTC</strong></td>
-<td><code>dtc</code></td>
-<td>Reads, displays and clears diagnostic trouble codes from vehicle ECUs via UDS/OBD2. Includes 12,000+ code descriptions.</td>
-</tr>
-<tr>
-<td><strong>GVRET</strong></td>
-<td><code>gvret</code></td>
-<td>A GVRET implementation for MicroPython. Lets SavvyCAN connect over TCP/IP for vehicle network analysis.</td>
-</tr>
-<tr>
-<td><strong>OpenInverter</strong></td>
-<td><code>openinverter</code></td>
-<td>Configures OpenInverter motor controllers: parameters, CAN message mapping, spot values and real-time signal plots.</td>
-</tr>
-<tr>
-<td><strong>OVMS</strong></td>
-<td><code>ovms</code></td>
-<td>Pushes vehicle metrics to an OVMS v2 server for remote monitoring.</td>
+<td><strong>Niblings</strong></td>
+<td><code>niblings</code></td>
+<td>Sets up a Niblings puck: the persona's name, personality and scene, its colourway and face.</td>
+<td>botIQ 3.0.23 or later. It uses a display where the board has one.</td>
 </tr>
 <tr>
 <td><strong>PFC</strong></td>
 <td><code>pfc</code></td>
-<td>Prefrontal Cortex: an agent orchestrator for ESP32. Chat with an LLM that can read and write files and run Python on the board.</td>
+<td>The agent that runs on the board itself. Chat with it, set up its model, and schedule the jobs it does on its own, such as a morning briefing.</td>
+<td>botIQ later than 2.2.9</td>
 </tr>
 <tr>
 <td><strong>SmartGBW</strong></td>
 <td><code>smart-gbw</code></td>
-<td>A grind-by-weight coffee grinder controller with a predictive grinding algorithm. The touch UI runs on the board (ESP32-S3 AMOLED), and a JavaScript view charts past sessions.</td>
+<td>What a grind-by-weight grinder has done: each session's weight curve, flow and latency across sessions, and how close it lands.</td>
+<td>botIQ 2.1.0 or later. It uses a display where the board has one.</td>
 </tr>
 </tbody>
 </table>
-<p>The list changes as developers publish. <a href="https://scriptohub.ai/extensions">Browse apps</a> shows what's there.</p>
+<p>Browse checks each App against your board before it installs it. The list changes as developers publish, and <strong>Browse</strong> always shows what's there now, with each App's latest version.</p>
 
 
 
