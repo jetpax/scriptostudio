@@ -1,6 +1,6 @@
 # Set Up a Board and Connect
 
-You need an ESP32-S3, ESP32-P4 or ESP32-S31 board (other ESP32 chips have no firmware), a USB cable that carries data, and Chrome or Edge, because setup uses Web Serial. Setup pairs your browser with the board, so it connects over your network with no password.
+You need an ESP32-S3, ESP32-P4 (revision 3.0 or later) or ESP32-S31 board (other ESP32 chips have no firmware), a USB cable that carries data, and Chrome or Edge, because setup uses Web Serial. Setup pairs your browser with the board, so it connects over your network with no password.
 
 ## 1. Open Studio
 

@@ -22,10 +22,12 @@ Studio reads the chip, the flash size and, on the S3, the in-package PSRAM, then
 | Chip | Builds |
 |------|--------|
 | ESP32-S3 | `ESP32_S3_8` (quad PSRAM), `ESP32_S3_8_OCT` (octal PSRAM), `ESP32_S3_16`, `ESP32_S3_32` |
-| ESP32-P4 | `ESP32_P4_16`, `ESP32_P4_32` |
+| ESP32-P4, revision 3.0 or later | `ESP32_P4_16`, `ESP32_P4_32` |
 | ESP32-S31 | `ESP32_S31_32` |
 
 The 16 MB and 32 MB S3 builds need octal PSRAM. A quad PSRAM part gets `ESP32_S3_8`, even on larger flash.
+
+An ESP32-P4 older than revision 3.0 can't run botIQ: those chips differ too much from the newer ones for one build to serve both. Studio reads the revision and says so instead of installing. Early P4 boards have revision 1 chips, so check a board's chip revision before you buy it.
 
 ## Boards
 

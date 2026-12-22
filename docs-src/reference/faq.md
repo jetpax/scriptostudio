@@ -3,7 +3,7 @@
 ## General
 
 **What boards does it run on?**
-ESP32-S3, ESP32-P4 and ESP32-S31 boards running Studio's firmware. [Setting Up a Board](../device-setup/flashing-firmware.md) lists them, and [Board Configurations](../device-setup/board-configurations.md) describes the board manifests.
+ESP32-S3, ESP32-P4 (revision 3.0 or later) and ESP32-S31 boards running Studio's firmware. [Setting Up a Board](../device-setup/flashing-firmware.md) lists them, and [Board Configurations](../device-setup/board-configurations.md) describes the board manifests.
 
 **Which browser do I need?**
 Setting up a board over USB needs Chrome or Edge, because it uses Web Serial. That browser is then paired with the board. Any modern browser can connect with the board's access password. See [Pairing and Security](../device-setup/provisioning.md).
