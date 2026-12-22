@@ -73,13 +73,23 @@
     {"img": "appliances/calmpilot-slides/send.jpg", "kind": "studio", "caption": "Books go straight from your computer to the reader over your Wi-Fi, encrypted. No cloud, no account."},
     {"img": "appliances/calmpilot-slides/pdf-drop.jpg", "kind": "studio", "caption": "Drop in a PDF, and Studio makes it ready for the reader by itself."},
     {"img": "appliances/calmpilot-slides/pdf-page.png", "kind": "reader", "caption": "Its pages fit the screen, with the margins trimmed."},
-    {"img": "appliances/calmpilot-slides/weather.png", "kind": "reader", "caption": "Weather: now, the next hours and the days ahead."},
-    {"img": "appliances/calmpilot-slides/sky.png", "kind": "reader", "caption": "Ink Sky: the night sky over you, worked out on the reader."},
-    {"img": "appliances/calmpilot-slides/chess.png", "kind": "reader", "caption": "Play chess against the reader, or with a friend."},
-    {"img": "appliances/calmpilot-slides/sokoban.png", "kind": "reader", "caption": "Puzzles and games, drawn for e-paper."},
-    {"img": "appliances/calmpilot-slides/stocks.png", "kind": "reader", "caption": "Small apps for every day. Add more from Get apps."},
     {"img": "appliances/calmpilot-slides/clock.png", "kind": "reader", "caption": "On its stand at night, it can be a large, quiet clock."},
     {"img": "appliances/calmpilot-slides/asleep.png", "kind": "reader", "caption": "Asleep, it shows a picture you choose, or your own words."}
+  ],
+  "install_slides_after": [
+    {"img": "appliances/calmpilot-slides/weather.png", "kind": "reader", "caption": "Weather: now, the next hours and the days ahead."},
+    {"img": "appliances/calmpilot-slides/sky.png", "kind": "reader", "caption": "Ink Sky: the night sky over you, worked out on the reader."},
+    {"img": "appliances/calmpilot-slides/bookpet.png", "kind": "reader", "caption": "Book Pet: a pet that grows as you read."},
+    {"img": "appliances/calmpilot-slides/chess.png", "kind": "reader", "caption": "Play chess against the reader, or with a friend."},
+    {"img": "appliances/calmpilot-slides/backgammon.png", "kind": "reader", "caption": "Backgammon, against the reader."},
+    {"img": "appliances/calmpilot-slides/sokoban.png", "kind": "reader", "caption": "Puzzles and games, drawn for e-paper."},
+    {"img": "appliances/calmpilot-slides/2048.png", "kind": "reader", "caption": "2048: slide the tiles by touch, or with the side keys."},
+    {"img": "appliances/calmpilot-slides/wordhive.png", "kind": "reader", "caption": "Word Hive: seven letters a day, and the words in them."},
+    {"img": "appliances/calmpilot-slides/tarot.png", "kind": "reader", "caption": "Tarot: a card for each day."},
+    {"img": "appliances/calmpilot-slides/graphcalc.png", "kind": "reader", "caption": "GraphCalc: curves and surfaces, plotted on the reader."},
+    {"img": "appliances/calmpilot-slides/calculator.png", "kind": "reader", "caption": "A calculator, basic or scientific."},
+    {"img": "appliances/calmpilot-slides/power.png", "kind": "reader", "caption": "Power Station: a BLUETTI station's charge and load, over Bluetooth."},
+    {"img": "appliances/calmpilot-slides/stocks.png", "kind": "reader", "caption": "Small apps for every day. Add more from Get apps."}
   ],
   "studio": { "system": ["wifi", "ntp", "settings", "about"], "developer_without": ["vpn", "telephony"], "developer_settings": ["sdcard"], "own_label": "Reader", "system_label": "Settings", "agent": "none", "board_apps": true, "parts": [{ "id": "pfc", "label": "Agent" }] }
 }
