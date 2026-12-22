@@ -2,8 +2,6 @@
 
 A ScriptO is MicroPython left on the board to stay. It runs with nobody connected and can start at boot, and it's what an agent leaves behind.
 
-![A ScriptO's row in the sidebar, with the code it runs](../assets/editor.png)
-
 ## What one is made of
 
 | Part | Where it lives | What it does |
@@ -14,19 +12,18 @@ A ScriptO is MicroPython left on the board to stay. It runs with nobody connecte
 
 A ScriptO needs at least one of `main.py` or a tool. See [Writing ScriptOs](writing-scriptos.md).
 
-## In the sidebar
+## In Files
 
-Each ScriptO has a row with its state: **Running**, **Stopped**, **Not started** or **Crashed**, and why it stopped.
+Each ScriptO has a row under **ScriptOs** in [Files](../user-guide/file-manager.md), with **Running** or **Crashed** when it is either. Hover over it for the rest: **Stopped** or **Not started**, why it stopped, and its start or stop button, and click it to open its code. Right-click it, or click its **⋯**, for:
 
-- **Start** and **Stop**
-- **At startup** to run it at boot
-- **Code** to open it in the Editor
+- **Run at startup** to run it at boot
+- **Open the code** to open it in the Editor
+- **Ask about the crash**, when it has crashed, to attach the error to your next message
 - **Remove** to delete its code. Its data stays.
-- **Ask agent**, when it has crashed, to attach the error to your next message
 
 ## At boot
 
-The board starts its boot ScriptOs before it brings up the network or the servers, so one still runs where there's no WiFi.
+The board starts its boot ScriptOs before it brings up the network or the servers, so one still runs where there's no Wi-Fi.
 
 ## What bad code can do
 

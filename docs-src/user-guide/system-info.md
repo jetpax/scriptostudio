@@ -1,6 +1,6 @@
 # About
 
-**Settings > About** shows what the connected board is. Without a board connected, it says to connect one.
+**About**, under **Settings**, shows what the connected board is. Without a board connected, it says to connect one.
 
 | Field | Meaning |
 |-------|---------|
@@ -13,18 +13,19 @@
 
 See [Board Configurations](../device-setup/board-configurations.md).
 
-About also offers what Studio can do next: a newer Studio to reload into, installing Studio as an app, or a newer botIQ for the board.
+Beneath it are **Install Studio as an app**, where this browser can install it, and Studio's version, with **Reload** once a newer one is ready. **Licenses** shows what Studio is made with.
+
+A newer botIQ for the board is in **Firmware**. See [Updates](../device-setup/flashing-firmware.md#updates).
 
 ## Status bar
 
-The bar at the bottom of Studio shows live readings:
+The bar at the bottom of Studio shows the board's address and its live readings:
 
 | Indicator | Meaning |
 |-----------|---------|
-| **RAM** | Memory in use. |
 | **TEMP** | Chip temperature. |
 | **UPTIME** | Time since boot. |
-| **RSSI** | WiFi signal strength. |
+| **RSSI** | Wi-Fi signal strength. |
 
 ## Related
 

@@ -1,28 +1,30 @@
 # Network Setup
 
-Set the WiFi network a board joins, and see its network state.
+Set the Wi-Fi network a board joins, and see its network state.
 
-## Change WiFi over USB
+## Change its Wi-Fi over USB
 
-1. Click the gear at the top of the sidebar, then **Firmware**.
-2. Plug the board in over USB and click **Connect Device**.
-3. Choose **Change WiFi**.
-4. Studio scans and lists the networks it finds.
-5. Pick your network and enter the password.
-6. The board connects and saves the settings, and Studio returns to the options screen.
+For a board that can't reach its network, after a move or a new router:
 
-Changing WiFi only updates the network settings. Run **Re-provision** if you also want a new certificate. See [Provisioning](provisioning.md).
+1. Plug the board in over USB.
+2. In **Firmware**, under **Over USB**, choose **Change its Wi-Fi**, then the board's port.
+3. Studio scans and lists the networks the board can see. Choose yours and type its password.
+4. The board joins the network and saves it. It also takes its first name, `botiq-xxxx`, again.
+5. Click **Unplug and finish**. The board restarts on the new network.
 
-The list shows each network's name (SSID), its signal strength in dBm, and a lock for networks that need a password. About -50 dBm is excellent, -70 is fair and -90 is weak.
+Each network in the list shows its signal in dBm, and **Secured** if it needs a password. About -50 dBm is excellent, -70 is fair and -90 is weak.
 
-## Networks > WiFi
+## Wi-Fi in Settings
 
-With a board connected, open **Networks > WiFi** to see its WiFi state:
+With a board connected, **Wi-Fi**, under **Settings**, shows its connection now: the network, its address, subnet mask, gateway, DNS, signal and MAC. Beneath that you can change:
 
-- **Wi-Fi Client Interface**: active or inactive, with MAC address, SSID, IP address, subnet mask, gateway, DNS server and signal strength.
-- **Wi-Fi Access Point Interface**: active or inactive, with MAC address, SSID, IP address, subnet mask, gateway, DNS server and connected clients.
+- **Use Wi-Fi**
+- **Network name** and **Password**, the network it joins
+- **Name on the network**: the board answers at this name followed by `.local`
 
-Other panels under **Networks** cover Ethernet, VPN, Bluetooth LE, WWAN, MQTT, Telephony, NTP and CAN. See [Settings](../user-guide/settings.md).
+Click **Save**. A new network or name takes effect the next time the board starts. The board's certificate is for the name it had; **Start its security afresh** over USB makes one for the new name. See [Pairing and Security](provisioning.md).
+
+**Networks**, below Settings, has the other network panels: Ethernet, Mobile data and CAN where the board's hardware calls for them, and VPN, MQTT and Telephony on every board. See [Settings](../user-guide/settings.md).
 
 ## Troubleshooting
 
@@ -30,11 +32,11 @@ Other panels under **Networks** cover Ethernet, VPN, Bluetooth LE, WWAN, MQTT, T
 
 - The network must broadcast its name. Hidden networks aren't listed.
 - Move the board closer to the router.
-- Go back and choose **Change WiFi** again to rescan.
+- Go back and choose **Change its Wi-Fi** again to scan again.
 
 **The connection fails**
 
-The status log says why, as the board reported it: the network refused it, it can't see the network, it lost the signal, or nothing answered in time.
+Studio says why, as the board reported it: the network refused it, it can't see the network, it lost the signal, or nothing answered in time.
 
 - Check the password.
 - Check for MAC filtering on your router.
@@ -43,10 +45,10 @@ The status log says why, as the board reported it: the network refused it, it ca
 
 **The wrong network was saved**
 
-Run **Change WiFi** again and pick another network.
+Run **Change its Wi-Fi** again and choose another network.
 
 ## Related
 
-- [Provisioning](provisioning.md)
-- [Flashing Firmware](flashing-firmware.md)
-- [Connection troubleshooting](../troubleshooting/connection.md)
+- [Pairing and Security](provisioning.md)
+- [Setting Up a Board](flashing-firmware.md)
+- [Connection Issues](../troubleshooting/connection.md)

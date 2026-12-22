@@ -31,7 +31,11 @@ npm install
 npm run dev
 ```
 
-Opens at `http://localhost:5173`
+Opens at `http://127.0.0.1:5173`. The frame that holds the OpenRouter key answers only that address. A Studio at 127.0.0.1 loads that frame from `http://localhost:5174`, so for Studio's agent to work, run the frame's server too, in a second terminal:
+
+```bash
+npm run frame
+```
 
 ### Run the tests
 
@@ -54,7 +58,7 @@ This runs Node's built-in test runner (`node:test`) over `test/*.test.js`.
 3. **Make changes** and test locally
 4. **Commit**: `git commit -m "Add my feature"`
 5. **Push**: `git push origin feature/my-feature`
-6. **Open PR** against `main` branch
+6. **Open PR** against the `master` branch
 
 ### PR Guidelines
 

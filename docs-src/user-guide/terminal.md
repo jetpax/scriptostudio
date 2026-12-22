@@ -6,7 +6,7 @@ Studio has one terminal, a MicroPython REPL on the connected board. It sits bene
 
 Click in the terminal and type, as you would at a MicroPython prompt. Output from **Run** in the editor appears here, along with error messages and tracebacks.
 
-**Clear** in the terminal's bar clears it. Shortcut: Ctrl+L or Cmd+L.
+**Clear** in the terminal's bar clears it.
 
 ## The Log
 

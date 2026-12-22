@@ -2,8 +2,6 @@
 
 Tell your board what to do. An agent writes the MicroPython, tries it on your real hardware and leaves it running on the board. You watch every call, and you can stop it at any moment.
 
-![Studio's agent working on a board](assets/home.png)
-
 ## Start here
 
 - [Set up a board and connect](getting-started/index.md)
@@ -23,7 +21,7 @@ Tell your board what to do. An agent writes the MicroPython, tries it on your re
 :   MicroPython left on the board to stay. It keeps running with nobody connected and can start at boot. It's what an agent leaves behind. See [ScriptOs](scriptos/index.md).
 
 **App**
-:   A ScriptO with a browser side as well, for tools that need a screen, like OpenInverter. See [Apps](apps/index.md).
+:   A ScriptO with a browser side as well, for tools that need a screen, like PFC. See [Apps](apps/index.md).
 
 **MCP**
 :   The Model Context Protocol, the open standard that agents use to call tools. It's the board's only protocol, and Studio uses it too.

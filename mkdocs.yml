@@ -47,7 +47,6 @@ nav:
     - scriptos/index.md
     - Writing ScriptOs: scriptos/writing-scriptos.md
     - Sharing the Interpreter: scriptos/vm-sharing.md
-    - UI Plugin Example: scriptos/ui-plugin-hello-world.md
   - Apps:
     - apps/index.md
     - Available Apps: apps/available-apps.md
@@ -56,8 +55,8 @@ nav:
     - Device Libraries: apps/device-libraries.md
     - Versioning: apps/versioning.md
   - Boards:
-    - Flashing Firmware: device-setup/flashing-firmware.md
-    - Provisioning: device-setup/provisioning.md
+    - Setting Up a Board: device-setup/flashing-firmware.md
+    - Pairing and Security: device-setup/provisioning.md
     - Network Setup: device-setup/network-setup.md
     - Board Configurations: device-setup/board-configurations.md
   - Using Studio:

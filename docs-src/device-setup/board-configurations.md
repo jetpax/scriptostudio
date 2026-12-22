@@ -6,10 +6,10 @@ sensors, and capabilities. The firmware uses this to set up peripherals
 without hardcoded board-specific code, so the same firmware binary can drive
 many different boards.
 
-Studio downloads the manifest for the board you pick during setup and writes
-it to `/settings/board.json` on the device. Whenever it connects, it replaces
-that copy if the published manifest has a later `identity.revision`. Python
-code reads it via `lib.sys.board`:
+Studio writes the manifest for the board you choose under **Board** during
+setup to `/settings/board.json` on the device. **Start its security afresh**
+writes it again, from the newest release. Python code reads it via
+`lib.sys.board`:
 
 ```python
 from lib.sys import board
@@ -26,7 +26,7 @@ uart_cfg = board.uart("primary")
 
 Use an existing board config when:
 
-- Your board is in the list under **Settings > Firmware**. Pick it.
+- Your board is listed under **Board** when you set it up. Choose it.
 
 Create a custom config when:
 
@@ -48,7 +48,7 @@ manifests/
 └── ...
 ```
 
-`index.json` names the boards Studio offers in its board dropdown. A manifest
+`index.json` names the boards Studio offers under **Board**. A manifest
 left out of it is still published with each release, and Studio doesn't list it.
 
 ## Adding a custom board, step by step
@@ -176,12 +176,11 @@ public list, submit a pull request against
 [jetpax/botiq](https://github.com/jetpax/botiq). It appears with the next
 release.
 
-### 4. Pick it under Settings > Firmware
+### 4. Choose it at setup
 
-After the next release, the board appears in the
-**Board Configuration** dropdown on the firmware panel when a matching chip
-is connected. Selecting it causes Studio to write the manifest to
-`/settings/board.json` on the device during provisioning.
+After the next release, the board appears under **Board** when you set up a
+board with a matching chip. Studio writes its manifest to
+`/settings/board.json` on the device as it sets the board up.
 
 ## Manifest reference
 
@@ -190,7 +189,7 @@ is connected. Selecting it causes Studio to write the manifest to
 | Section | Required | Purpose |
 |---------|----------|---------|
 | `identity` | yes | Board name, vendor, chip family |
-| `network` | no | mDNS and AP defaults |
+| `network` | no | mDNS and AP defaults (informational) |
 | `capabilities` | yes | Feature flags (display, wifi, touch, etc.) |
 | `resources` | yes | Pin assignments and bus configurations |
 | `devices` | yes | Connected peripherals and their drivers |
@@ -201,17 +200,17 @@ is connected. Selecting it causes Studio to write the manifest to
 ```json
 "identity": {
   "id": "acme_widget_s3",     // must match filename and index.json id
-  "name": "Acme Widget",      // shown in the dropdown
+  "name": "Acme Widget",      // shown under Board
   "vendor": "acme",
-  "chip": "ESP32-S3",         // ESP32, ESP32-S3, ESP32-P4
+  "chip": "ESP32-S3",         // ESP32-S3, ESP32-P4, ESP32-S31
   "revision": "1.0.0",
-  "description": "One-line summary shown under the dropdown"
+  "description": "One-line summary shown under Board"
 }
 ```
 
-Raise `revision` whenever you change a published manifest. Studio compares it
-with the copy on each board it connects to and replaces an older copy, so
-boards set up earlier get the change, along with any edits made to that copy.
+Raise `revision` whenever you change a published manifest. A board set up
+earlier gets the change when it's set up again, or when **Start its security
+afresh** writes its manifest again.
 
 ### `capabilities`
 
@@ -219,7 +218,7 @@ Boolean flags queried by firmware code via `board.has("name")`. Common keys:
 
 | Key | Meaning |
 |-----|---------|
-| `wifi` | Has WiFi hardware |
+| `wifi` | Has Wi-Fi hardware |
 | `bluetooth` | Has Bluetooth hardware |
 | `ethernet` | Has wired Ethernet PHY |
 | `usb_otg` | Has USB-OTG capable port |
@@ -286,15 +285,15 @@ it's connected to. The most important device entries are shown below.
 
 #### `display`
 
-The `interface` field dispatches to the correct init path at boot, and it must
-be set or the display silently fails to initialize.
+The `interface` field dispatches to the correct init path at boot. Without
+it, the display is taken to be SPI.
 
 ```json
 "display": {
   "type": "ST7789",            // hardware marking
-  "driver": "st7789",          // firmware driver module: st7789, spd2010, co5300, epd
+  "driver": "st7789",          // driver within the interface, see below
   "bus": "spi.lcd",            // which bus instance from resources.*
-  "interface": "spi",          // spi | qspi | epd, REQUIRED, selects init path
+  "interface": "spi",          // spi | qspi | epd, selects the init path
   "width": 240,
   "height": 240,
   "offset_x": 0,               // origin offset in the controller's RAM
@@ -311,8 +310,16 @@ be set or the display silently fails to initialize.
 }
 ```
 
-Supported driver values: `st7789` (SPI IPS LCDs), `spd2010` (QSPI
-round LCDs with touch), `co5300` (1.75" QSPI AMOLED), `epd` (e-paper).
+Supported driver values, by interface:
+
+- `qspi`: `spd2010` (round LCDs with touch, the default), `co5300`
+  (AMOLEDs), `st77922` (3.5" LCD).
+- `spi`: always the ST7789 driver, at 240×320.
+- `epd`: `freeink` (FreeInk's driver in the `ESP32_S3_16_INK` firmware, with
+  `freeink_board` naming its profile), `epd_uc8279`, or the SSD1677 driver by
+  default.
+
+See [Display Drivers](../developer/display-drivers.md).
 
 Agents read each device's `description`, so a display's should say how to
 draw on it. On the QSPI boards, boot starts LVGL on the panel, and their
@@ -369,7 +376,7 @@ Python driver module:
 
 ### `memory`
 
-Purely informational: Studio uses this to pick the right firmware variant:
+Purely informational. Studio picks the firmware variant from the chip it reads over USB:
 
 ```json
 "memory": {
@@ -384,20 +391,20 @@ Purely informational: Studio uses this to pick the right firmware variant:
 - **Pin conflicts:** the firmware doesn't check for conflicts between
   buses and devices; a wrong pin is usually a silent failure. Cross-check
   against the board's schematic.
-- **Missing `interface`:** the display init path depends on this field
-  being present; without it the boot splash is silently skipped (see
+- **Missing `interface`:** without it, the display is started as an SPI
+  ST7789, which a QSPI or e-paper panel won't answer (see
   [`lib/sys/display/display_manager.py`](https://github.com/jetpax/botiq/blob/main/device-scripts/lib/sys/display/display_manager.py)).
 - **Testing locally:** you can drop a manifest straight into
   `/settings/board.json` on the device with the Files view and reboot to try it
-  without committing the file. Keep its `identity.revision` at or above the
-  published one, or Studio replaces it the next time it connects.
+  without committing the file. Setting the board up again, or **Start its
+  security afresh**, puts the published one back.
 - **Boot log:** `boot.py` logs display and peripheral init errors. If
   something isn't working, connect to the REPL and check for
   `Display init skipped: …` or similar messages.
 
 ## Related
 
-- [Flashing Firmware](flashing-firmware.md)
-- [Provisioning](provisioning.md)
+- [Setting Up a Board](flashing-firmware.md)
+- [Pairing and Security](provisioning.md)
 - [Display Drivers](../developer/display-drivers.md)
 - [MicroPython Reference](../developer/micropython-reference.md)

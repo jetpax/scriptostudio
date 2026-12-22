@@ -11,9 +11,18 @@ Studio's agent uses models through [OpenRouter](https://openrouter.ai), billed t
 
 Free models have daily limits and vary in how well they use tools. If one struggles, try another.
 
+## Before it starts
+
+The agent opens a connection of its own to the board, over `wss`, with an agent's limits. On a board set up over USB, that needs two things, once:
+
+1. **The access password.** Open **Agent access**, under **Settings**, click **Let agents access…** and choose one. This browser keeps the agent token made from it, not the password.
+2. **The board's certificate.** Open `https://<name>.local/`, with your board's name, and proceed past your browser's warning. The page says **Certificate accepted**.
+
+Until then, the agent says what's missing beside the message box, with a button for it. In a browser connected with the access password, there's nothing to do.
+
 ## Asking
 
-Type a request and press Enter, or Shift+Enter for a new line. If a ScriptO crashes, **Ask agent** on its row attaches the error to your next message.
+Type a request and press Enter, or Shift+Enter for a new line. If a ScriptO crashes, **Ask about the crash** in its menu attaches the error to your next message.
 
 The chat shows each of the agent's calls, and hovering over one shows its full output. What it runs with `exec` also appears in the terminal.
 

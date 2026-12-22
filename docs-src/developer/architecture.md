@@ -6,7 +6,7 @@ The board is the server, and everything else is a client of it. Studio, Studio's
 
 | Repository | Holds |
 |---|---|
-| `pyDirect` | Firmware: C modules on MicroPython v1.29 and ESP-IDF 5.5.1 |
+| `pyDirect` | Firmware: C modules on a MicroPython 1.30 preview and ESP-IDF v6.1.1 |
 | `botiq` | botIQ: the device scripts (`lib/sys`), the board manifests, their tests, `ss-relay`, and the workflow that signs and publishes platform releases |
 | `scriptostudio` | This site and the built app |
 | `scripto-studio` | Studio, the browser app |
@@ -17,17 +17,17 @@ The board is the server, and everything else is a client of it. Studio, Studio's
 
 Every message lands in one dispatcher, `lib/sys/mcp.py`, whichever carrier brought it. See the [MCP tools reference](../reference/mcp-tools.md) for the tools, carriers and tokens.
 
-All Python runs on one interpreter thread, and that shapes the rest. A blocking call holds up every client and ScriptO, so anything that must work while Python is blocked is in C (`mcplink`, `wsserver`, `httpserver`): token checks, breaking a call, the output rings and CAN capture. Tools, ScriptOs and policy are Python, so they update without a reflash.
+All Python runs on one interpreter thread, and that shapes the rest. A blocking call holds up every client and ScriptO, so anything that must work while Python is blocked is in C (`mcplink`, `httpserver`, `webrtc`, `mcpble`): token checks, breaking a call, the output rings and CAN capture. Tools, ScriptOs and policy are Python, so they update without a reflash.
 
-`events.py` tells sockets holding a human token about every agent call and file write, and that's how Studio shows what an agent is doing. Its Stop button sends a control frame that C acts on at once.
+`events.py` tells held connections with a human token about every agent call and file write, and that's how Studio shows what an agent is doing. Its Stop button sends a control frame that C acts on at once.
 
 ## Studio
 
-Studio is a browser app with no server of its own, written in strict ES modules on choo and nanohtml and built with Vite. It holds its own socket to the board with the human token.
+Studio is a browser app with no server of its own, written in strict ES modules on Preact, htm and Preact signals, and built with Vite. In a browser paired with the board, it connects over WebRTC direct with the token the board gave it. A browser that isn't paired connects over `wss` with the access password's human token.
 
 ## Studio's agent
 
-The agent is a tool loop in the page. It lists the board's tools, sends them to the model with the board's own instructions, runs each call on its own socket with the agent token, and repeats until the model stops calling tools.
+The agent is a tool loop in the page. It lists the board's tools, sends them to the model with the board's own instructions, runs each call on its own `wss` connection with the agent token, which comes from the board's access password, and repeats until the model stops calling tools.
 
 **The key is kept apart.** Model calls go through an iframe on another origin, which holds the OpenRouter key, because Apps run in Studio's page and could read anything stored there. Studio can ask that frame for a reply, but can't read the key or choose where it's sent.
 
@@ -47,6 +47,7 @@ If the API still says the chat is too long or its reasoning is stale, the agent 
 
 ## Limits to design around
 
+- A board keeps one WebRTC direct connection, and the page that connects last takes it.
 - A board holds three WebSockets, and nothing is evicted.
 - Plain HTTP has no encryption or live progress.
 - A board is reached on its own network. There's no remote path from Studio.

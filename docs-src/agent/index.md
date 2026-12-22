@@ -34,7 +34,7 @@ Use [Studio's agent](studio-agent.md) to get something working on a board. Use a
 
 ## What keeps it safe
 
-Connecting takes a password, and an agent gets less than a person does. Its `exec` stops after 4 seconds where a person's can run for 60, it can only break its own call, and it can't arm CAN transmit.
+Connecting takes a token, a paired browser's own or one from the board's access password, and an agent gets less than a person does. Its `exec` stops after 4 seconds where a person's can run for 60, it can only break its own call, and it can't arm CAN transmit.
 
 That protects against accidents. It isn't a sandbox, because `exec` runs any Python. Don't give an agent a board you wouldn't trust it with, and don't connect a board to anything it could damage without someone watching.
 

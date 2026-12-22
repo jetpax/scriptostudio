@@ -40,7 +40,7 @@ An id is lowercase letters, digits and hyphens. The code is compiled before anyt
 
 ## Changing one
 
-Click **Code** on its row, edit it and save. A running ScriptO keeps running the old code until you **Stop** and **Start** it.
+Click its row in Files, or choose **Open the code** from its menu, edit it and save. A running ScriptO keeps running the old code until you **Stop** and **Start** it.
 
 !!! warning "Leave `/main.py` alone"
     The board's own `/main.py` and `/boot.py` start its server. If you break them, you can't connect. A ScriptO's code goes in its own folder under `/lib/ext/`.

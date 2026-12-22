@@ -49,4 +49,4 @@ The manifest knows what's on the board, not what you've added to it. Tell the ag
 - **Pins are checked.** `wired_add` refuses a pin the board already uses, one the chip's flash or PSRAM holds, or one something else is wired to.
 - **Default buses give way.** On a bare dev board the manifest's I2C, SPI and CAN pins are only where those buses go by default. Wire a switch to one, and that bus is left out while the switch is recorded. A sensor on the default I2C bus names the bus instead, as `i2c.i2c0`, and shares it.
 
-`wired_remove` takes something out when you disconnect it. What's wired lives apart from the manifest, so Studio's manifest updates never touch it.
+`wired_remove` takes something out when you disconnect it. What's wired lives apart from the manifest, so a new manifest never touches it.

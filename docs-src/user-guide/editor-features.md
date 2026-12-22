@@ -2,8 +2,6 @@
 
 The editor fills the top of Studio. It edits files on the board, or in a folder on your computer that you've opened in [Files](file-manager.md).
 
-![A ScriptO's code in the editor, with Files in the sidebar](../assets/editor.png)
-
 The editor is CodeMirror 6. It has Python and JSON highlighting, line numbers, folding, bracket matching, search and undo history.
 
 ## Toolbar

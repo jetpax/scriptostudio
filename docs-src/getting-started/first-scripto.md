@@ -12,8 +12,6 @@ Log the chip temperature to a file every minute
 
 ## Watch
 
-![The agent's calls and the ScriptO it left](../assets/home.png)
-
 The chat shows each call the agent makes, and the terminal shows the code it runs and what that printed.
 
 1. **It tries the hardware.** It calls `exec` to find the temperature sensor and read it.

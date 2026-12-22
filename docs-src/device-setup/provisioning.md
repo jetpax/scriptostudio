@@ -1,57 +1,62 @@
-# Provisioning
+# Pairing and Security
 
-Provisioning gives a board its HTTPS certificate and its password. A new board gets this automatically at the end of setup. You can also run it again on its own.
+A board lets in the browsers paired with it, and anything that has its access password.
 
-## What it does
+## Paired browsers
 
-- Generates a self-signed HTTPS certificate for `https://<hostname>.local`, where the hostname looks like `botiq-xxxx`.
-- Restarts the board into setup mode, where it serves a password page.
-- Sends you to Studio with the board's address filled in.
+Setting a board up over USB pairs the browser that did it. Studio in that browser connects straight to the board over WebRTC, with a token the board gave it as it paired. There's no password to type and no certificate to accept.
 
-## New board
+A board keeps one such connection at a time. If Studio has it open in another tab or on another computer, the page that connects last takes it.
 
-When you set up a new board, WiFi and the certificate happen back to back after the flash:
+## The access password
 
-1. Studio saves your WiFi settings and the hostname, then generates and installs the certificate.
-2. The board restarts on your network and serves its setup page.
-3. A dialog, **Accept Security Warning**, offers to open the board. Click the button to open `https://<hostname>.local` in a new tab.
-4. Your browser warns about the certificate. This is expected, because the certificate is self-signed. Choose **Advanced**, then **Proceed**. You do this once per browser.
-5. The page redirects from `/setup` and asks for a password. Set one (at least 4 characters).
-6. The board restarts and Studio opens with the connect dialog filled in with `wss://<hostname>/mcp`. Enter the password to connect.
+A board set up over USB has no password, so only its paired browsers can reach it, unless it has a code on its label, which works as a password until you choose one. To let agents in, open **Agent access**, under **Settings**, click **Let agents access…** and choose a password. Anything on your network that has it can run code on the board, read and change every file on it and use its tools, as Studio can. Use a password you use nowhere else.
 
-## Re-provision
+**Agent access** then shows what to give an agent. See [Other Agents](../agent/other-agents.md). **Change access password** sets a new one.
 
-Use **Re-provision** in **Settings > Firmware** to:
+Studio's own agent needs it too. See [Studio's Agent](../agent/studio-agent.md#before-it-starts).
 
-- Renew an expired certificate.
-- Make a certificate for a changed hostname.
-- Start fresh with a new certificate and a new password.
+## The certificate
 
-Connect the board over USB, choose **Re-provision**, and follow the same steps as above from the security warning on. Your WiFi settings are kept.
+Setup makes the board a certificate for its name, such as `botiq-6014.local`, signed by the board itself. Paired browsers don't use it. A connection over `wss` does: Studio's agent, and a browser connecting with the access password. Your browser warns about the certificate the first time. Open `https://botiq-6014.local/`, with your board's name, and proceed past the warning. The page says **Certificate accepted**.
 
-## Forgot Credentials
+## Another browser
 
-Choose **Forgot Credentials** in **Settings > Firmware** with the board connected over USB. It shows the board's hostname and the WiFi network it's set to join. It doesn't show the password. If you've lost the password, run **Re-provision** to set a new one.
+A phone or another computer isn't paired. It can connect with the access password: click **Connect a board**, type the board's name and the password, and accept the board's certificate when the dialog offers the link.
+
+To pair a browser, run **Start its security afresh** from it over USB. That unpairs every other browser.
+
+A reader that shows an **Add a phone** code pairs with **Scan a reader's Add a phone code**, in **Connect a board**.
+
+## Find its name
+
+**Find its name**, under **Over USB** in **Firmware**, reads the board's name on your network and the Wi-Fi network it joins, over the cable. It doesn't show the Wi-Fi password.
+
+## Start its security afresh
+
+Use **Start its security afresh**, under **Over USB** in **Firmware**, for a lost access password, a browser to pair, or a certificate for a new name. Over the cable, it:
+
+- Clears the access password and unpairs every browser.
+- Makes a new certificate for the board's name.
+- Writes the board's manifest again, from the newest release.
+- Pairs this browser and connects to the board, as setup does.
+
+Its Wi-Fi is kept. Agents get back in through **Let agents access…**.
 
 ## Troubleshooting
 
-**The board doesn't appear after the restart**
+**Studio can't connect after pairing**
 
-- Wait 10 to 15 seconds for it to join WiFi.
-- If `.local` doesn't resolve, open the board by its IP address from your router's device list.
+- Check that this computer is on the same network as the board.
+- Give the board a few seconds after it restarts to join Wi-Fi.
 
-**The certificate warning keeps appearing**
+**The certificate warning comes back**
 
-- Make sure you chose **Proceed**.
-- Run **Re-provision** to make a fresh certificate.
-
-**You can't reach the board after provisioning**
-
-- Check that it's on the same network as your computer.
-- Check that the WiFi settings are right with **Forgot Credentials**.
+- Make sure you proceeded past it on `https://<name>.local/`, with the board's name.
+- After a new name, run **Start its security afresh** to make a certificate for it.
 
 ## Related
 
-- [Flashing Firmware](flashing-firmware.md)
+- [Setting Up a Board](flashing-firmware.md)
 - [Network Setup](network-setup.md)
-- [Connection troubleshooting](../troubleshooting/connection.md)
+- [Connection Issues](../troubleshooting/connection.md)

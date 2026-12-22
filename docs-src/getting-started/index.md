@@ -1,31 +1,28 @@
 # Set Up a Board and Connect
 
-You need an ESP32 board, a USB cable, and Chrome or Edge, because flashing uses Web Serial. Once a board is set up, it connects over your network from any browser.
+You need an ESP32-S3, ESP32-P4 or ESP32-S31 board (other ESP32 chips have no firmware), a USB cable that carries data, and Chrome or Edge, because setup uses Web Serial. Setup pairs your browser with the board, so it connects over your network with no password.
 
 ## 1. Open Studio
 
-Go to [scriptostudio.com/app](https://scriptostudio.com/app/). You can install it as an app from your browser's menu.
+Go to [scriptostudio.com/app](https://scriptostudio.com/app/). To install it as an app, use **Install Studio as an app** in **About**, or your browser's menu.
 
 ## 2. Set up a new board
 
 1. Plug the board in with USB.
-2. Click the gear at the top of the sidebar, then **Firmware**.
-3. Follow the steps to flash the firmware and give the board your WiFi details. Its certificate is generated for you.
-4. Choose the board's password at `https://<host>.local/setup`. Your browser warns about the board's certificate the first time, because the board signed it itself. That's expected, so proceed to it.
-5. The board sends you back to Studio with its address filled in.
+2. Click **Set up a new board** in the sidebar. Studio opens **Firmware**, and the browser asks which port the board is on.
+3. Studio reads the chip and picks the firmware for it. Choose your board under **Board**, click **Install the firmware**, then **Go ahead**. This erases the board.
+4. Click **Give it Wi-Fi**, choose your network and type its password.
+5. Studio restarts the board, pairs this browser with it over the cable, and connects to it over Wi-Fi in the same tab.
 
-See [Flashing Firmware](../device-setup/flashing-firmware.md) and [Provisioning](../device-setup/provisioning.md) for the details.
+See [Setting Up a Board](../device-setup/flashing-firmware.md) for the details.
 
 ## 3. Connect
 
-Click **Connect a board** at the top of the sidebar. A board you've used before is listed beneath it; click it to connect again.
+The board shows at the top of the sidebar: its name on your network, such as `botiq-6014.local`, and what board it is. Its ScriptOs are in [Files](../user-guide/file-manager.md).
 
-![The connection dialog](../assets/connect-dialog.png)
+When you open Studio again, it connects to the board by itself. Boards you've used are listed under **Boards you've used**; click one to connect again.
 
-- **Address** is the board's name on your network, such as `botiq-6014.local`.
-- **Password** is the one you chose during setup. This browser keeps it for that board, so next time it's filled in.
-
-The board then shows at the top of the sidebar, with what it is and what it has, such as CAN or Bluetooth. Its ScriptOs are in [Files](../user-guide/file-manager.md).
+Only this browser is paired. For a phone or another computer, see [Pairing and Security](../device-setup/provisioning.md).
 
 ## 4. Add an API key
 
@@ -38,9 +35,16 @@ The key stays in this browser, in a separate frame that Studio's pages and Apps 
 
 If you'd rather use Claude Code or another agent, see [Other Agents](../agent/other-agents.md). You don't need a key for that.
 
-## 5. Ask for something
+## 5. Let the agent in
 
-![Studio, ready for a request](../assets/home-start.png)
+Studio's agent opens a connection of its own to the board, over `wss`. Once for each board:
+
+1. Open **Agent access**, under **Settings**. Click **Let agents access…** and choose a password.
+2. Open `https://botiq-6014.local/`, with your board's name, and proceed past your browser's warning. The board signed its certificate itself, so the warning is expected. The page says **Certificate accepted**.
+
+Until then, the agent says what's missing beside the message box, with a button for it.
+
+## 6. Ask for something
 
 In the Agent, type what the board should do, or pick a suggestion. Suggestions come from what the board says it has.
 

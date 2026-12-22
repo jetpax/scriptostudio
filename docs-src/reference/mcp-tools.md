@@ -14,8 +14,9 @@ A board is an MCP server at `/mcp`. It speaks the 2026-07-28 revision and the ol
 | Jobs | `job_start`, `job_status`, `job_cancel` | For a ScriptO's long tools |
 | Stopping | `interrupt`, `stop_user_tasks` | Separate, so an agent can end its own call without stopping anyone's ScriptOs |
 | Updates | `update_check`, `update_start`, `update_status`, `update_cancel` | The platform, from ScriptoHub. See below |
-| Wi-Fi, a person's only | `wifi_status`, `wifi_scan`, `wifi_join`, `wifi_forget` | Put a board on another network, over any carrier. See below |
-| Built in, where the board has the hardware | `can_capture` | Finds a CAN signal from what changes |
+| Wi-Fi, a person's only | `wifi_status`, `wifi_scan`, `wifi_join`, `wifi_forget` | Put a board on another network, over any held connection. See below |
+| For apps | `fs_read`, `fs_write`, `repl_input`, `repl_complete`, `stream_open`, `stream_status`, `stream_close` | Studio's and apps' own, for files in chunks and the terminal. They're listed for agents too, marked for apps only (`_meta.ui.visibility`), so a client that honours the mark, such as Claude Code, hides them |
+| Built in, where the board has the hardware | `battery`, `imu`, `can_capture` | The battery's charge, the accelerometer, and finding a CAN signal from what changes |
 | From what's installed | `<scripto>_<tool>` | Change as ScriptOs and Apps are installed |
 
 `device_info` returns everything about the board's hardware, and the same facts arrive in the server's instructions. See [What a Board Tells an Agent](../agent/board-context.md).
@@ -71,7 +72,7 @@ A release may write only botIQ's files: `main.py` and `lib/`, except `lib/ext/` 
 
 ### Wi-Fi
 
-These put a board on a new network: after a move, or a new router. CaffiPod uses them over Bluetooth, so a board with no Wi-Fi at all can be given some, and Studio can use them over any carrier. The code is `lib/sys/network/wifi.py`.
+These put a board on a new network: after a move, or a new router. CaffiPod uses them over Bluetooth, so a board with no Wi-Fi at all can be given some. The code is `lib/sys/network/wifi.py`.
 
 | Tool | What it does |
 |---|---|
@@ -89,20 +90,34 @@ These put a board on a new network: after a move, or a new router. CaffiPod uses
 
 ## Connecting
 
-| | WebSocket, `wss` or `ws` | Plain HTTP POST |
+A board takes MCP over four carriers, and accepts a connection from any origin.
+
+| Carrier | Used by | Held |
 |---|---|---|
-| **Used by** | Studio, Studio's agent, `ss-relay` | Claude Code, other HTTP clients |
+| **WebRTC direct** | Studio, in a browser paired with the board | Yes |
+| **WebSocket**, `wss` or `ws` | Studio's agent, Studio with the access password, `ss-relay` | Yes |
+| **Plain HTTP POST** | Claude Code, other HTTP clients | No |
+| **Bluetooth LE** | CaffiPod, on a phone | Yes |
+
+| | Held connection | Plain HTTP POST |
+|---|---|---|
 | **Streams and push notifications** | Yes | No |
 | **A ScriptO's long tool** | Stays open, with progress | Returns a job id to poll |
 | **The name a person sees** | The client's own | `agent` |
 | **Breaking its own blocked `exec`** | Yes | No. The 4 second timer ends it |
-| **Encryption** | With `wss` | None |
+| **Encryption** | WebRTC, `wss` and Bluetooth, yes; `ws`, no | None |
 
-A board holds three WebSockets. A fourth client is refused with a close frame saying why, and nobody is pushed off.
+A board keeps one WebRTC direct connection, and the page that connects last takes it. It holds three WebSockets. A fourth client is refused with a close frame saying why, and nobody is pushed off.
 
 ## Tokens
 
-There are two roles, and both come from the board's password. Each token is the first 32 hex characters of `sha256("ss-<role>:<password>")`, with the role `human` or `agent`.
+There are two roles, `human` and `agent`. A token comes from one of three places:
+
+- **A paired browser's own.** The board gives it to a browser as it pairs, for the `human` role, and keeps one for each paired browser.
+- **From the access password.** The password set under **Agent access** gives a token for each role: the first 32 hex characters of `sha256("ss-<role>:<password>")`.
+- **From the code on the board's label.** A board made with a code on its label has that code's token hashes from the factory, and Studio's install keeps them. They let in whoever has the code until an access password is set.
+
+The board keeps only the tokens' SHA-256. A board set up over USB has no access password, so only its paired browsers get in until one is set, unless it has a code on its label.
 
 An HTTP client sends `Authorization: Bearer <token>`. A WebSocket client offers the subprotocols `mcp` and `ss.<token>`.
 

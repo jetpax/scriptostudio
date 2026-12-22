@@ -185,7 +185,7 @@ Before committing code, verify:
 
 ### ESP32 port specifics
 
-- MicroPython v1.29 on ESP-IDF 5.5.1
+- A MicroPython 1.30 preview on ESP-IDF v6.1.1
 - Has hardware-specific modules (`machine`, `network`, etc.)
 - Every image has ulab: `from ulab import numpy as np` gives numpy-style arrays and `np.fft`, and `from ulab import scipy` gives `scipy.signal.sosfilt` for filtering.
 
@@ -193,5 +193,5 @@ Before committing code, verify:
 
 - ScriptOs and Apps run as MicroPython on the board.
 - Agents and Studio reach the board through MCP tools over `/mcp`. See the [MCP tools reference](../reference/mcp-tools.md).
-- `lib.sys.events.notify({"key": value})` sends an event to every connected client. An App's browser side hears it with `subscribe`.
+- `lib.sys.streams.app_write(name, data)` sends live data to every App listening for `name`. An App's browser side hears it with `device.listen(name, onData)`.
 - The `exec` tool runs code in `__main__` and returns what it prints.

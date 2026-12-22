@@ -8,6 +8,6 @@ This repository holds the site at [scriptostudio.com](https://scriptostudio.com)
 
 ## Install
 
-Open [scriptostudio.com/app](https://scriptostudio.com/app/) plug in a board, and click **Set up a new board**. There's nothing else to install. See [Getting Started](https://scriptostudio.com/docs/getting-started/).
+Open [scriptostudio.com/app](https://scriptostudio.com/app/) in Chrome or Edge, plug in a board, and click **Set up a new board**. There's nothing else to install. See [Getting Started](https://scriptostudio.com/docs/getting-started/).
 
 

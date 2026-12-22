@@ -32,7 +32,11 @@ An `exec` call is stopped after 4 seconds by default, because a longer block wou
 async def queue_pump():
     while True:
         if mcp.started():
-            httpserver.process_queue()   # MCP over WebSocket and HTTP, and any routes you add
+            try:
+                mcp.pump()   # MCP from every carrier, and any routes you add
+            except Exception as e:
+                log("warning", f"queue_pump: {e}", source="main")
+
             mcp.after_pump()
         await asyncio.sleep_ms(10)
         bg_tasks.feed("queue_pump")
