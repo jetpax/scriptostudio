@@ -34,7 +34,7 @@
     "background_color": "#191816",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#191816\"/><rect x=\"18\" y=\"12\" width=\"28\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#f2efe7\" stroke-width=\"4\"/><path d=\"M25 24h14 M25 32h14 M25 40h8\" stroke=\"#f2efe7\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
   },
-  "platform": { "botiq": "2.2.36", "boards": ["xteink_x4pro", "onyx_picco", "waveshare_s3_epd_3in97"] },
+  "platform": { "botiq": "2.2.36", "boards": ["xteink_x4pro", "onyx_picco", "waveshare_s3_epd_3in97", "metalio_eink4_plus"] },
   "needs_card": true,
   "which": "Which Reader is this?",
   "hardware": [
@@ -52,7 +52,11 @@
     { "board": "waveshare_s3_epd_3in97", "name": "Waveshare ePaper 3.97", "chip": "ESP32-S3", "variant": "ESP32_S3_16_INK",
       "description": "3.97-inch screen, keys on the side, no touch",
       "prepare": "Wake it first. If no port shows for it, turn it off and hold its BOOT key as you plug it in.",
-      "maker": "Waveshare" }
+      "maker": "Waveshare" },
+    { "board": "metalio_eink4_plus", "name": "Metalio E-Ink 4 Plus", "chip": "ESP32-S31", "variant": "ESP32_S31_16",
+      "description": "4.7-inch screen, touch, keys below it and on the side",
+      "prepare": "Wake it first. If no port shows for it, turn it off and hold its top right key as you turn it on.",
+      "maker": "Metalio" }
   ],
   "scriptos": [{ "id": "calmpilot" }, { "id": "pfc", "once": true }],
   "app": { "id": "calmpilot", "opens": "home", "gets": "getapps" },
