@@ -48,6 +48,7 @@ word on what each is used for. An app is under the LICENSE in its own folder.
   Tabler Icons (MIT)
   Material Symbols (Apache-2.0)
   touch-licorice-apps (MIT)
+  CrossPoint Reader (MIT)
   PaperGraphCalc (MIT)
   Book Pet (MIT)
   Sokoban levels (With the authors' permission)
@@ -79,6 +80,7 @@ word on what each is used for. An app is under the LICENSE in its own folder.
   esp-flasher-stub (MIT)
   xtcjs (MIT)
   Vermicell EPUB converters (Apache-2.0)
+  foliate-js (MIT)
   fflate (MIT)
   jpeg-js (BSD-3-Clause)
   PDF.js (Apache-2.0)
@@ -4146,6 +4148,40 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
+CrossPoint Reader
+==============================================================================
+
+Its SD-card plugins: the contract the plugin host keeps, and the host script a plugin's page runs under. MIT.
+https://github.com/crosspoint-reader/crosspoint-reader
+
+MIT License
+
+Copyright (c) 2025 CrossPoint Reader organization
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This MIT license covers original CrossPoint code, except where a file states
+other terms. Third-party code, fonts, icons, and data keep their own licenses.
+The combined firmware executable uses GPLv3 because it includes wolfSSL.
+See licenses/README.md for notices, license texts, and source instructions.
+
+==============================================================================
 PaperGraphCalc
 ==============================================================================
 
@@ -5272,6 +5308,33 @@ Its dependencies (pdfjs-dist, Apache-2.0; fflate, MIT) are installed separately 
 own licences.
 
 Under the Apache License 2.0, in full at the end.
+
+==============================================================================
+foliate-js
+==============================================================================
+
+Reading Kindle books (its mobi.js) to make EPUBs of them. MIT.
+https://github.com/johnfactotum/foliate-js
+
+Copyright (c) 2022 John Factotum
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ==============================================================================
 fflate
